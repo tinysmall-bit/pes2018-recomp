@@ -172,6 +172,19 @@
                         android:layout_height="wrap_content"
                         android:text="@string/widescreen_hint" />
 
+                    <androidx.appcompat.widget.SwitchCompat
+                        android:id="@+id/stretch_to_screen"
+                        style="@style/SettingSwitch"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/stretch_to_screen" />
+
+                    <TextView
+                        style="@style/SettingHint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/stretch_to_screen_hint" />
+
                     <TextView
                         android:id="@+id/ball_scale_label"
                         style="@style/SettingLabel"

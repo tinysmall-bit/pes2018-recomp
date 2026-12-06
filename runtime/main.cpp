@@ -144,7 +144,12 @@ namespace
     void Widen()
     {
         const double aspect = env::Real("PES17_ASPECT");
-        if (aspect <= 16.0 / 9.0 + 0.01 || aspect > 3.0) return;
+        // Stretch to Screen accepts the other direction as well: a tablet in
+        // landscape is 4:3 or 16:10, and its cameras have to be given that
+        // aspect for the pitch to keep its shape once the frame fills the
+        // panel. Widescreen keeps the original rule -- widen only.
+        static const bool stretch = env::Flag("PES17_STRETCH");
+        if (aspect <= (stretch ? 1.0 : 16.0 / 9.0 + 0.01) || aspect > 3.0) return;
         const float value = float(aspect);
         uint32_t bits;
         std::memcpy(&bits, &value, 4);

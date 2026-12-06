@@ -821,8 +821,12 @@ class GameActivity : AppCompatActivity(), NativeListener {
         NativeBridge.nativeSetOption("PES17_FPS_LIMIT", fpsOverride?.takeIf { it.isNotEmpty() } ?: fpsLimit)
         NativeBridge.nativeSetOption(
             "PES17_ASPECT",
-            if (prefs.widescreen) String.format(Locale.US, "%.4f", screenAspect()) else "",
+            if (prefs.widescreen || prefs.stretchToScreen) String.format(Locale.US, "%.4f", screenAspect()) else "",
         )
+        // Stretch to Screen: the frame covers the whole window and the cameras
+        // are given the screen's own aspect, so a tablet's 4:3 is filled without
+        // squashing the pitch. Widescreen alone stays a phone-only widen.
+        NativeBridge.nativeSetOption("PES17_STRETCH", if (prefs.stretchToScreen) "1" else "")
         NativeBridge.nativeSetOption("PES17_NO_SHADOW", if (prefs.lowMemory) "1" else "")
         // Full synchronous precompile at boot when the player asked for it in
         // Settings; otherwise the tiered instant-boot budget + background warmup.

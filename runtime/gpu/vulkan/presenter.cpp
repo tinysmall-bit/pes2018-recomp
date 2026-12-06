@@ -564,6 +564,17 @@ namespace
     // is shown at it rather than at its own 16:9.
     void Letterbox(uint32_t frameWidth, uint32_t frameHeight, VkOffset3D& from, VkOffset3D& to)
     {
+        // Stretch to Screen (PES17_STRETCH): the frame covers the window
+        // whatever its shape. The cameras were given that same shape
+        // (main.cpp's Widen), so the pitch is not squashed and there are no
+        // bars to clear.
+        static const bool stretch = env::Flag("PES17_STRETCH");
+        if (stretch)
+        {
+            from = { 0, 0, 0 };
+            to = { int32_t(g.extent.width), int32_t(g.extent.height), 1 };
+            return;
+        }
         static const double aspect = env::Real("PES17_ASPECT");
         if (aspect > 16.0 / 9.0 + 0.01 && aspect <= 3.0)
             frameWidth = std::max(uint32_t(frameHeight * aspect + 0.5), 1u);

@@ -302,6 +302,8 @@
     <string name="fsr_sharp">Sharpness: %1$.1f</string>
     <string name="widescreen">Widescreen (fill the screen)</string>
     <string name="widescreen_hint">Widens the game\'s camera to the phone\'s shape and fills the whole screen instead of showing black bars at the sides. Menus and the score bar are stretched sideways. Takes effect on the next start.</string>
+    <string name="stretch_to_screen">Stretch to Screen (tablets)</string>
+    <string name="stretch_to_screen_hint">Fills the whole screen on any shape -- a tablet\'s 4:3 or 16:10 as well as a phone\'s wide panel -- instead of leaving black bars at the sides. The cameras are given the screen\'s own aspect, so the pitch keeps its proportions and the image is not squashed; the game\'s own menus and score bar stretch with the frame. Widescreen stays the separate switch for a phone that only needs to widen. Takes effect on the next start.</string>
     <string name="fps_limit">Frame rate limit: %1$d FPS</string>
     <string name="fps_limit_off">Frame rate limit: off (60 FPS)</string>
     <string name="fps_limit_hint">Takes the match off the 60 Hz pacing and limits it to this many frames a second. Lower is cooler and longer-lasting. On a 60 Hz screen 30 gives the most even motion; 35 to 55 can judder.</string>

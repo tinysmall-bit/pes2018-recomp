@@ -94,6 +94,7 @@ class SettingsActivity : AppCompatActivity() {
         bar(R.id.resolution, R.id.resolution_label, 65, ((prefs.resolutionScale * 100f) - 35f).roundToInt(),
             { getString(R.string.resolution, it + 35) }) { prefs.resolutionScale = (it + 35) / 100f }
         switch(R.id.widescreen, prefs.widescreen) { prefs.widescreen = it }
+        switch(R.id.stretch_to_screen, prefs.stretchToScreen) { prefs.stretchToScreen = it }
         bar(R.id.ball_scale, R.id.ball_scale_label, 20, (prefs.ballScalePercent - 100) / 10,
             { getString(R.string.ball_scale, 100 + it * 10) }) { prefs.ballScalePercent = 100 + it * 10 }
         bar(R.id.scene_scale, R.id.scene_scale_label, 10, (prefs.sceneScalePercent - 50) / 5,

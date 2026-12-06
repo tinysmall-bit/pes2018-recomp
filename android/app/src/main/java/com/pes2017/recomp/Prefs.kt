@@ -147,6 +147,16 @@ class Prefs(context: Context) {
         set(value) = store.edit().putBoolean(KEY_WIDESCREEN, value).apply()
 
     /**
+     * Fill any screen shape (PES17_STRETCH): the frame is presented across the whole window and the
+     * cameras are given the screen's aspect, wider than 16:9 as Widescreen does and narrower too,
+     * which is what a tablet in landscape is (4:3, 16:10). Widescreen stays its own switch for a
+     * phone that only has to widen. Both are read at start-up, as PES17_ASPECT is.
+     */
+    var stretchToScreen: Boolean
+        get() = store.getBoolean(KEY_STRETCH_TO_SCREEN, false)
+        set(value) = store.edit().putBoolean(KEY_STRETCH_TO_SCREEN, value).apply()
+
+    /**
      * Frames a second the match is limited to (PES17_FPS_LIMIT), for heat and battery: 30 to 60
      * in steps of 5, where 60 is the console's own pacing and no limit. Before this was a
      * setting of its own, the old 30 FPS switch (cap30) stood for 30.
@@ -400,6 +410,7 @@ class Prefs(context: Context) {
         private const val KEY_CAP30 = "cap30"
         private const val KEY_FPS_LIMIT = "fpsLimit"
         private const val KEY_WIDESCREEN = "widescreen"
+        private const val KEY_STRETCH_TO_SCREEN = "stretchToScreen"
         private const val KEY_LOW_MEMORY = "lowMemory"
         private const val KEY_PENDING_FOLDER = "pendingFolder"
         const val HUD_OFF = 0
