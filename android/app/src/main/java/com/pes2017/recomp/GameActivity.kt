@@ -77,6 +77,14 @@ class GameActivity : AppCompatActivity(), NativeListener {
     private lateinit var macroButton: Button
     private var editPanel: ControlEditPanel? = null
 
+    // The pause menu while it is up. It owns the guest's paused state too, so
+    // that both ways in (the Menu button and the pad's SELECT) pause, resume
+    // and repaint the same way. SELECT is latched so one press is one toggle
+    // however many DOWN events arrive: pads repeat, and some send the DOWN
+    // twice through different sources.
+    private var pauseMenu: AlertDialog? = null
+    private var selectHeld = false
+
     private val pads = GamepadInput(this)
     private val handler = Handler(Looper.getMainLooper())
     private var vibrator: Vibrator? = null
@@ -939,14 +947,61 @@ class GameActivity : AppCompatActivity(), NativeListener {
         })
         labels.add(getString(R.string.hud_menu) to { _: android.content.DialogInterface -> pickHudLevel() })
         labels.add(getString(R.string.quit) to { _: android.content.DialogInterface -> confirmQuit() })
-        AlertDialog.Builder(this)
+        val dialog = AlertDialog.Builder(this)
             .setTitle(R.string.paused)
             .setItems(labels.map { it.first }.toTypedArray()) { dialog, which ->
                 dialog.dismiss()
                 labels[which].second(dialog)
             }
-            .setOnDismissListener { goFullscreen() }
-            .show()
+            // SELECT again closes it. The dialog has its own window, so the
+            // key never reaches dispatchKeyEvent while it is up: without this
+            // listener the second press would do nothing at all.
+            .setOnKeyListener { _, keyCode, event ->
+                handlePauseToggleKey(keyCode, event.action, event.repeatCount)
+            }
+            .setOnDismissListener { closePauseMenu() }
+            .create()
+        pauseMenu = dialog
+        // The match stops while the menu is up, as it does when the activity
+        // goes away: the guest loop is held and the mixer muted, and anything
+        // the touch pad was holding is let go rather than held into the menu.
+        overlay.releaseEverything()
+        NativeBridge.nativeSetPaused(true)
+        setGameState(playing = false)
+        dialog.show()
+    }
+
+    /** The menu was dismissed: resume, unless an action it started pauses on its own. */
+    private fun closePauseMenu() {
+        pauseMenu = null
+        // A row's action runs after the dismiss, and Edit controls pauses
+        // itself; the check is posted so that it is already true by then.
+        handler.post {
+            if (pauseMenu == null && !overlay.editing) {
+                NativeBridge.nativeSetPaused(false)
+                setGameState(playing = true)
+            }
+            goFullscreen()
+        }
+    }
+
+    /**
+     * SELECT opens the pause menu and closes it again. One press is one toggle:
+     * an autorepeat or a second DOWN without an UP is swallowed, and so is the
+     * release, which would otherwise reach the guest as BACK.
+     */
+    private fun handlePauseToggleKey(keyCode: Int, action: Int, repeat: Int): Boolean {
+        if (keyCode != KeyEvent.KEYCODE_BUTTON_SELECT) return false
+        if (action == KeyEvent.ACTION_DOWN) {
+            if (repeat == 0 && !selectHeld) {
+                selectHeld = true
+                val open = pauseMenu
+                if (open != null) open.dismiss() else showMenu()
+            }
+        } else if (action == KeyEvent.ACTION_UP) {
+            selectHeld = false
+        }
+        return true
     }
 
     /** A physical pad took over: the touch pad is out of the way until the screen is touched. */
@@ -1065,6 +1120,13 @@ class GameActivity : AppCompatActivity(), NativeListener {
     // ---- input ------------------------------------------------------------------------
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        // SELECT toggles the pause menu, and is decided here rather than in the
+        // pad layer: that layer maps it to the guest's BACK, which would be
+        // acted on while the menu is opening.
+        if (started && !overlay.editing && handlePauseToggleKey(event.keyCode, event.action, event.repeatCount)) {
+            if (event.action == KeyEvent.ACTION_DOWN) hideTouchForPad()
+            return true
+        }
         // The dialogs and the editor come first; a pad should not fire a gun
         // through a menu.
         if (started && !overlay.editing && pads.onKey(event)) {
@@ -1086,8 +1148,11 @@ class GameActivity : AppCompatActivity(), NativeListener {
         goFullscreen()
         warnIfPowerSaving()
         if (!started) return
-        NativeBridge.nativeSetPaused(false)
-        setGameState(playing = true)
+        // Coming back with the pause menu up leaves the match held: the menu
+        // is still in front of it.
+        val menuUp = pauseMenu != null
+        NativeBridge.nativeSetPaused(menuUp)
+        setGameState(playing = !menuUp)
         // A trim while the window was away may have cut the texture cache.
         // Without this it stays cut, and every texture is uploaded again on
         // every draw for the rest of the run.

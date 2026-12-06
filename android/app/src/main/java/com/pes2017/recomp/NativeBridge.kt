@@ -23,11 +23,20 @@ object NativeBridge {
     @Synchronized
     fun load(): Boolean {
         if (loaded) return true
-        // The library is built for ARMv8.2-A (inline LSE atomics for the guest's
-        // lwarx/stwcx., fp16, dot product). On an older core the first such
-        // instruction is SIGILL inside loadLibrary, which no catch below sees, so
-        // the CPU is checked first and the launcher says why.
-        missingCpuFeature()?.let { loadError = "This phone's CPU lacks $it (ARMv8.2-A is required)"; return false }
+        // The library is an ARMv8.0 baseline build (CMakeLists.txt): the guest's
+        // lwarx/stwcx. go through compiler-rt's outline-atomics helpers, which
+        // decide once, at load time, whether the core has LSE (CAS/LDADD) or has
+        // to use the exclusive-load loop. The same library therefore loads on a
+        // Cortex-A53 and keeps one-instruction atomics on a Snapdragon 8-series
+        // core, so there is nothing here to refuse. Which path was taken is
+        // logged, so a report from a phone says it without guessing.
+        cpuFeatures()?.let { features ->
+            android.util.Log.i(
+                "PES17",
+                if ("atomics" in features) "CPU: LSE atomics, the optimised path"
+                else "CPU: no LSE atomics, the exclusive-load fallback",
+            )
+        }
         return try {
             System.loadLibrary("pes17")
             loaded = true
@@ -38,13 +47,10 @@ object NativeBridge {
         }
     }
 
-    /** The first ARMv8.2 feature /proc/cpuinfo does not list, or null. */
-    private fun missingCpuFeature(): String? = try {
-        val features = java.io.File("/proc/cpuinfo").readLines()
+    /** The CPU feature flags from /proc/cpuinfo, or null if they cannot be read. */
+    private fun cpuFeatures(): Set<String>? = try {
+        java.io.File("/proc/cpuinfo").readLines()
             .firstOrNull { it.startsWith("Features") }?.substringAfter(':')?.trim()?.split(' ')?.toSet()
-        if (features == null) null            // unreadable: let the loader try
-        else listOf("atomics" to "LSE atomics", "asimddp" to "dot product", "fphp" to "half-precision FP")
-            .firstOrNull { it.first !in features }?.second
     } catch (_: Exception) { null }
 
     fun isLoaded(): Boolean = loaded
