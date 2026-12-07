@@ -627,8 +627,7 @@ class MainActivity : AppCompatActivity() {
      * is a line on the CHECK FOR UPDATES entry.
      */
     private fun autoUpdateCheck() {
-        // No automatic update check: this build has no release feed of its
-        // own, and a dialog over the menu was never wanted here.
+        checkForUpdates(manual = false)
     }
 
     /**
