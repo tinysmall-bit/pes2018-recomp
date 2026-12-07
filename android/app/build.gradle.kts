@@ -69,7 +69,7 @@ android {
         // device's largest image, the BC fallback switch, Indonesian and
         // Arabic, and the Crystal Blue palette. Installing it over 27 with the
         // same signing key keeps the app's data; a different key does not.
-        versionCode = setting("PES17_VERSION_CODE")?.toIntOrNull() ?: 28
+        versionCode = setting("PES17_VERSION_CODE")?.toIntOrNull() ?: 29
         // Which build this is, carried inside the apk. "The wrong apk" has
         // cost more than one evening, and every time the only way to settle
         // it was to guess. The launcher shows this and Android's app info
@@ -77,7 +77,7 @@ android {
         // that made it without downloading anything twice.
         // The release the build is from, which is what a report has to say to
         // be acted on. It was "1.0" -- a number no release ever had.
-        versionName = "${setting("PES17_VERSION_NAME") ?: "0.3.4-rc1"} " +
+        versionName = "${setting("PES17_VERSION_NAME") ?: "0.3.5-rc1"} " +
             "(${setting("PES17_BUILD_SHA") ?: "local"})"
         buildConfigField("String", "PES_XEX_SHA256", "\"$pesXexSha256\"")
         buildConfigField("String", "BUILD_SHA", "\"${setting("PES17_BUILD_SHA") ?: "local"}\"")
