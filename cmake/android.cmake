@@ -22,6 +22,14 @@ target_link_options(pes17 PRIVATE -Wl,-z,max-page-size=16384 -Wl,-z,common-page-
 # time (the Pinyon Shift port measured PLT stubs falling from 1.6% to 0.1% of cycles).
 target_link_options(pes17 PRIVATE -Wl,-Bsymbolic-functions)
 
+# The 160k R_AARCH64_RELATIVE records the recompiled tree needs are 24 bytes
+# each in .rela.dyn. The packed form Android's linker has read since 6.0 (API
+# 23, and this app is API 26) writes the same relocations as run-length runs
+# plus a bitmap: the loader applies them exactly as before, it just does not
+# have to read a 24-byte record per pointer. Size only; nothing is resolved
+# differently.
+target_link_options(pes17 PRIVATE -Wl,--pack-dyn-relocs=android)
+
 # The Vulkan entry points are pointers filled in while the process runs, from
 # whichever driver was opened, rather than symbols resolved against the
 # platform's libvulkan.so at load time. Only the files that call Vulkan see
@@ -69,7 +77,12 @@ if(EXISTS "${PES17_ADRENOTOOLS_DIR}/CMakeLists.txt")
     endforeach()
     message(STATUS "Custom Vulkan drivers: libadrenotools")
 else()
-    message(STATUS "Custom Vulkan drivers: off (run android/fetch_deps.sh to enable)")
+    # A warning, not a status line: an apk built this way has no custom-driver
+    # support, and 0.3.5 shipped without it because this message was easy to
+    # miss in a long configure log.
+    message(WARNING
+        "Custom Vulkan drivers: OFF -- third_party/libadrenotools is missing, so this apk "
+        "cannot load an imported driver. Run android/fetch_deps.sh before packaging.")
 endif()
 
 # ---- code generation ------------------------------------------------------

@@ -12,7 +12,13 @@ set -euo pipefail
 REPOSITORY_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TARGET="${REPOSITORY_ROOT}/third_party/libadrenotools"
 REMOTE="${ADRENOTOOLS_REMOTE:-https://github.com/bylaws/libadrenotools.git}"
-REVISION="${ADRENOTOOLS_REVISION:-c6f1d2df63e792e3be6cb3bc95ee6bb9a2503d21}"
+# Pinned to a commit that exists on the remote. The previous pin
+# (c6f1d2df63e792e3be6cb3bc95ee6bb9a2503d21) is gone from bylaws/libadrenotools --
+# "not our ref" -- so this script failed, and because cmake/android.cmake treats
+# the dependency as optional the build then carried on without it and produced an
+# apk with no custom-driver support at all. Update this deliberately, and check
+# the driver screen after a release build.
+REVISION="${ADRENOTOOLS_REVISION:-8fae8ce254dfc1344527e05301e43f37dea2df80}"
 
 if [ -d "${TARGET}/.git" ]; then
     echo "libadrenotools is already there; updating it."
