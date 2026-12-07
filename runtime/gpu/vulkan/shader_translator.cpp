@@ -131,6 +131,7 @@ namespace
         Id m_ndc = 0;
         Id m_pushBlock = 0;          // whichever of the two this stage has
         uint32_t m_scaledMember = 0; // and where the scaled slots are in it
+        Id m_copyScales = 0;         // one factor a texture slot (bindings::kCopyScales)
         Id m_position = 0;
         Id m_vertexIndex = 0;         // the index the sequencer puts in r0.x
         Id m_fragCoord = 0;           // pixel shaders: for the param gen register
@@ -395,9 +396,9 @@ namespace
         Id block = m_module.Allocate();
         std::vector<uint32_t> operands{ block };
         operands.insert(operands.end(), members.begin(), members.end());
-        // The scaled-copy mask and the two factors (bindings::kScaledPushOffset).
+        // The scaled-copy mask and the target's factor (bindings::kScaledPushOffset).
+        // Each copy's own factor is not here: it is the kCopyScales block.
         operands.push_back(m_uint);
-        operands.push_back(m_float);
         operands.push_back(m_float);
         auto& declarations = m_module.Declarations();
         declarations.push_back(Head(Op::TypeStruct, uint32_t(operands.size()) + 1));
@@ -409,7 +410,7 @@ namespace
                          { block, i, uint32_t(Decoration::Offset), offset + 4 * i });
         {
             m_scaledMember = uint32_t(members.size());
-            for (uint32_t k = 0; k < 3; k++)
+            for (uint32_t k = 0; k < 2; k++)
                 Module::Emit(m_module.Decorations(), Op::MemberDecorate,
                              { block, m_scaledMember + k, uint32_t(Decoration::Offset),
                                bindings::kScaledPushOffset + 4 * k });
@@ -435,9 +436,13 @@ namespace
         Id scaled = Emit(Op::INotEqual, m_bool,
                          { Emit(Op::BitwiseAnd, m_uint, { mask, m_module.ConstantU(1u << slot) }),
                            m_module.ConstantU(0) });
+        // The copy's own factor, from the table: one float a texture slot, 1.0 for
+        // a slot that is not a copy at another scale (bindings::kCopyScales). The
+        // slot is a constant of the program, so this is one load of a constant
+        // offset, not an index computed at run time.
         Id copyFactor = Emit(Op::Load, m_float,
-                             { Emit(Op::AccessChain, m_module.Pointer(StorageClass::PushConstant, m_float),
-                                    { m_pushBlock, m_module.ConstantU(m_scaledMember + 1) }) });
+                             { Emit(Op::AccessChain, m_module.Pointer(StorageClass::Uniform, m_float),
+                                    { m_copyScales, m_module.ConstantU(0), m_module.ConstantU(slot) }) });
         Id factor = Emit(Op::Select, m_float,
                          { scaled, copyFactor, m_module.ConstantF(1.0f) });
         return Emit(Op::VectorTimesScalar,
@@ -464,6 +469,14 @@ namespace
             m_float4, bindings::kFloatConstants, 16, bindings::kConstantSet,
             m_type == shader::Type::Pixel ? bindings::kPixelFloats : bindings::kVertexFloats,
             "constants");
+
+        // One float a texture slot: the reciprocal of the scale the resolve copy
+        // bound there was made at. A texture's size in the guest is the image's
+        // size times it (GuestSize below), and a surface fitted down to fit the
+        // device's largest image has a factor of its own.
+        m_copyScales = DeclareArrayBlock(m_float, bindings::kCopyScaleSlots, 4,
+                                         bindings::kConstantSet, bindings::kCopyScales,
+                                         "copy_scales");
 
         // Xenos can be told to skip the viewport transform, and then a vertex
         // program emits window coordinates itself -- D3D9's XYZRHW, a
@@ -2136,7 +2149,7 @@ namespace
             // In the title's pixels: the pass may be drawn smaller (scene scale).
             Id toGuest = Emit(Op::Load, m_float,
                               { Emit(Op::AccessChain, m_module.Pointer(StorageClass::PushConstant, m_float),
-                                     { m_alphaTest, m_module.ConstantU(m_scaledMember + 2) }) });
+                                     { m_alphaTest, m_module.ConstantU(m_scaledMember + 1) }) });
             Id generated = Emit(Op::CompositeConstruct, m_float4,
                                 { Emit(Op::FMul, m_float, { Emit(Op::CompositeExtract, m_float, { coord, 0 }), toGuest }),
                                   Emit(Op::FMul, m_float, { Emit(Op::CompositeExtract, m_float, { coord, 1 }), toGuest }),

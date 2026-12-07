@@ -468,7 +468,7 @@ namespace vk::renderer::detail
             float ndc[4]{};          // window -> clip, for a pre-transformed vertex
             bool ndcValid = false;
             uint32_t scaled = 0;     // the slots bound to a resolve's copy
-            float scaledFactors[2]{}; // 1/(copy scale), 1/(target scale)
+            float scaledTarget = 0;  // 1/(the target's scale), for the pixel position
             bool scaledValid = false;
             VkBuffer indexBuffer = VK_NULL_HANDLE;
             uint32_t indexOffset = 0;
@@ -894,6 +894,10 @@ namespace vk::renderer::detail
     struct ConstantOffsets
     {
         uint32_t vertexFloats, fetch, booleans, loops, pixelFloats;
+        // The copy-scale table (bindings::kCopyScales), allocated with the rest
+        // and filled by the draw once the draws' textures are bound: what scale a
+        // copy was made at is not known before its fetch is.
+        uint32_t copyScales;
         bool ok;
     };
     uint32_t Allocate(uint32_t bytes, ArenaKind kind);

@@ -133,7 +133,20 @@ namespace vk::renderer::detail
                                    uint32_t rectangles, float modelScale)
     {
         const uint32_t (&subs)[3] = program.vertexFetchSubs;
-        ConstantOffsets out{ 0, 0, 0, 0, 0, false };
+        ConstantOffsets out{};
+
+        // The copy-scale table (bindings::kCopyScales): one a texture slot, the
+        // reciprocal of the scale the resolve copy bound there was made at, and
+        // 1.0 for every slot that is not a copy at another scale. It is allocated
+        // here with the rest of the draw's constants but filled by the draw, after
+        // the textures are bound: which copy a slot holds -- and so what it was
+        // made at -- is not known until then.
+        out.copyScales = Allocate(bindings::kCopyScaleSlots * 4, kArenaConstants);
+        if (out.copyScales == UINT32_MAX) return out;
+        {
+            float* table = reinterpret_cast<float*>(g.arenaMapped + out.copyScales);
+            for (uint32_t slot = 0; slot < bindings::kCopyScaleSlots; slot++) table[slot] = 1.0f;
+        }
 
         out.vertexFloats = WriteConstantWindow(r, gpu::SQ_VS_CONST, 0,
                                                ConstantsNeeded(program));

@@ -83,6 +83,31 @@ namespace vk::scale
         return float(std::max(1.0 / 64.0, exact));
     }
 
+    // The factor a shader multiplies an image's size by to get the size the
+    // title gave the surface: the reciprocal of what the image was made at,
+    // which is the surface's own scale times the frame's (HostOf).
+    //
+    // The surface's own scale is not always the frame's: a surface whose scaled
+    // size the device's largest image cannot hold is drawn at a smaller scale of
+    // its own (FitSurfaceScale), so its resolve copy holds the title's pixels at
+    // 0.75 of 1.5x, not at 1.5x. A factor taken from the frame alone samples such
+    // a copy as though it were another size -- the texture comes out shifted,
+    // stretched or black -- which is why every bound copy carries its own.
+    inline float CopyFactor(float surfaceScale, float frameScale)
+    {
+        if (surfaceScale == 1.0f && frameScale == 1.0f) return 1.0f;
+        const double surface = double(surfaceScale) > 0.0 ? double(surfaceScale) : 1.0;
+        const double frame = double(frameScale) > 0.0 ? double(frameScale) : 1.0;
+        return float(1.0 / (surface * frame));
+    }
+
+    // What the shader works out: the size the title gave a texture, from the size
+    // of the image the renderer made for it, through CopyFactor.
+    inline double GuestSizeOf(double hostSize, float surfaceScale, float frameScale)
+    {
+        return hostSize * double(CopyFactor(surfaceScale, frameScale));
+    }
+
     // The frame scale the device can hold: the asked-for one, stepped down by
     // quarters until the title's 1280x720 -- what the window's frame and the
     // full-frame surfaces are made of -- fits an image, and never below kLeast.

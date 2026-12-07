@@ -958,9 +958,10 @@ namespace vk::renderer::detail
     }
 
     VkDescriptorSet TextureSetFor(const gpu::RegisterFile& r, uint32_t mask, const uint8_t* kinds,
-                                  uint32_t& scaled)
+                                  uint32_t& scaled, float* copyScales)
     {
         scaled = 0;
+        for (uint32_t slot = 0; slot < bindings::kCopyScaleSlots; slot++) copyScales[slot] = 1.0f;
         Stopwatch watch(g.textureNanoseconds);
         const bool hunt = FetchHunt();
         const bool probe = FetchProbeActive();
@@ -1076,7 +1077,18 @@ namespace vk::renderer::detail
                     // size back into the title's: leaving it out sampled the copy
                     // as though it were 1280x720 and the texture came out wrong or
                     // black at 0.5x and 0.75x.
-                    if (g.scale != 1.0f || newest->scale != 1.0f) scaled |= 1u << slot;
+                    //
+                    // The factor is the copy's own. A surface the device's largest
+                    // image fitted down was made at its own scale, not the frame's
+                    // -- a 3328-row atlas at 1.5x is drawn at 0.75, 1.125x of the
+                    // title's -- so a draw binding that copy beside one made at the
+                    // frame's scale is sampling two sizes, and one number for the
+                    // draw was right for at most one of them.
+                    if (g.scale != 1.0f || newest->scale != 1.0f)
+                    {
+                        scaled |= 1u << slot;
+                        copyScales[slot] = vk::scale::CopyFactor(newest->scale, g.scale);
+                    }
                     if (g.drawRecord)
                         NoteDrawTexture(slot, fetch, ids[slot], true, newest->writtenFrame, false);
                     if (hunt || probe)
@@ -1206,7 +1218,7 @@ namespace vk::renderer::detail
         uint32_t stencil[2]{};
         uint32_t push[4]{};
         uint32_t scaled = 0;
-        float scaledFactors[2]{};
+        float scaledTarget = 0;
         VkCullModeFlags cullMode = 0;
         VkFrontFace frontFace = VK_FRONT_FACE_COUNTER_CLOCKWISE;
         DepthTests depthTests{};
@@ -1228,8 +1240,8 @@ namespace vk::renderer::detail
                                    bindings::kVertexPushOffset, sizeof ndc, ndc);
             if (set & kScaled)
             {
-                uint32_t words[3] = { scaled, 0, 0 };
-                std::memcpy(&words[1], scaledFactors, sizeof scaledFactors);
+                uint32_t words[2] = { scaled, 0 };
+                std::memcpy(&words[1], &scaledTarget, sizeof scaledTarget);
                 vkCmdPushConstants(command, layout, kBoth, bindings::kScaledPushOffset, sizeof words, words);
             }
             if (set & kPipeline)
@@ -2096,10 +2108,17 @@ void vk::renderer::Draw(const gpu::RegisterFile& r, const DrawCall& call)
                        ? pixel->translation.textureKinds[s]
                        : vertex->translation.textureKinds[s];
     uint32_t scaledSlots = 0;
+    // The copy-scale table for this draw's window of the arena: what each bound
+    // copy was made at, so the shader recovers the title's texture size from the
+    // image's own.
+    float copyScales[bindings::kCopyScaleSlots];
     gpu::detail::SetCurrentDrawStage("Draw_TextureSetFor");
     VkDescriptorSet textureSet = TextureSetFor(
-        r, vertex->translation.textureMask | pixel->translation.textureMask, kinds, scaledSlots);
+        r, vertex->translation.textureMask | pixel->translation.textureMask, kinds, scaledSlots,
+        copyScales);
     if (!textureSet) { Skip("no texture descriptor set"); return; }
+    if (constants.copyScales != UINT32_MAX)
+        std::memcpy(g.arenaMapped + constants.copyScales, copyScales, sizeof copyScales);
 
     VkViewport viewport{};
     ViewportOf(r, scissor, viewport);
@@ -2228,15 +2247,17 @@ void vk::renderer::Draw(const gpu::RegisterFile& r, const DrawCall& call)
     // gave it, by how much, and how much smaller this pass is drawn: texture
     // sizes and the pixel position the shader sees are the title's.
     {
-        const float factors[2] = { 1.0f / (float(g.scale) * (g.sceneScale)), 1.0f / hostScale };
-        if (!bound.scaledValid || bound.scaled != scaledSlots ||
-            std::memcmp(bound.scaledFactors, factors, sizeof factors))
+        // One factor, for the pixel position: the pass may be drawn smaller than
+        // the title's surface (scene scale), and the shader is handed the title's
+        // coordinates. The copies' own factors went in copyScales above.
+        const float target = 1.0f / hostScale;
+        if (!bound.scaledValid || bound.scaled != scaledSlots || bound.scaledTarget != target)
         {
             op.set |= DrawOp::kScaled;
             op.scaled = scaledSlots;
-            std::memcpy(op.scaledFactors, factors, sizeof factors);
+            op.scaledTarget = target;
             bound.scaled = scaledSlots;
-            std::memcpy(bound.scaledFactors, factors, sizeof factors);
+            bound.scaledTarget = target;
             bound.scaledValid = true;
         }
     }
@@ -2345,7 +2366,7 @@ void vk::renderer::Draw(const gpu::RegisterFile& r, const DrawCall& call)
     // In binding order, which is the order the dynamic offsets are read in.
     const uint32_t dynamic[bindings::kConstantBlocks] = {
         constants.vertexFloats, constants.fetch, constants.booleans, constants.loops,
-        constants.pixelFloats };
+        constants.pixelFloats, constants.copyScales };
     if (!bound.dynamicValid || std::memcmp(bound.dynamic, dynamic, sizeof dynamic))
     {
         op.set |= DrawOp::kConstants;

@@ -133,6 +133,50 @@ int main()
         Check(std::lround(720 * 0.75 * 1.25) == 675, "and it is 675 rows");
     }
 
+    // The factor a resolve copy's image is read back through. The image is
+    // round(guest * surfaceScale * frameScale) (HostOf), so the factor is its
+    // reciprocal and a shader given the image's size gets the title's back.
+    {
+        CheckScale(vk::scale::CopyFactor(1.0f, 1.0f), 1.0f, "1x of 1x is exactly a factor of 1");
+        CheckScale(vk::scale::CopyFactor(1.0f, 1.5f), 1.0f / 1.5f,
+                   "a copy made at the frame's 1.5x is read back at 1/1.5");
+        Check(std::lround(vk::scale::GuestSizeOf(1920, 1.0f, 1.5f)) == 1280,
+              "1920 columns of a 1.5x copy are the title's 1280");
+        Check(std::lround(vk::scale::GuestSizeOf(1080, 1.0f, 1.5f)) == 720,
+              "1080 rows of a 1.5x copy are the title's 720");
+        // Below 1x the copy is smaller than the title's surface: 0.5x of 1280x720
+        // is a 640x360 image, and its factor is 2.
+        CheckScale(vk::scale::CopyFactor(1.0f, 0.5f), 2.0f, "a copy at 0.5x is read back at 2");
+        Check(std::lround(vk::scale::GuestSizeOf(360, 1.0f, 0.5f)) == 720,
+              "360 rows of a 0.5x copy are the title's 720");
+        // The scene scale is part of the product too: 0.75 of 1280x720 at 1.25x is
+        // a 1200x675 image, 0.9375 of the title's.
+        CheckScale(vk::scale::CopyFactor(0.75f, 1.25f), 1.0f / 0.9375f,
+                   "0.75 of 1.25x is a factor of 1/0.9375");
+        Check(std::lround(vk::scale::GuestSizeOf(675, 0.75f, 1.25f)) == 720,
+              "675 rows of that copy are the title's 720");
+    }
+
+    // The regression this rule exists for: a surface the device's largest image
+    // fitted down is not drawn at the frame's scale, so its copy is not read back
+    // through the frame's factor. The crowd atlas at 1.5x on a 4096-pixel device
+    // is drawn at 0.75, and a draw that binds it beside a copy made at 1.5x has
+    // two sizes in it -- the reason the factor is a table and not one number.
+    {
+        const float fitted = vk::scale::FitSurfaceScale(128, 3328, 1.0f, 1.5f, 4096);
+        CheckScale(fitted, 0.75f, "the crowd atlas is fitted to 0.75 at 1.5x on 4096");
+        const double rows = std::lround(3328.0 * double(fitted) * 1.5);
+        Check(rows == 3744.0, "its copy is 3744 rows");
+        CheckScale(vk::scale::CopyFactor(fitted, 1.5f), 1.0f / 1.125f,
+                   "its copy is read back at 1/(0.75 * 1.5), not at 1/1.5");
+        Check(std::fabs(vk::scale::GuestSizeOf(rows, fitted, 1.5f) - 3328.0) < 1.0,
+              "read back through its own factor it is the title's 3328 rows");
+        Check(std::fabs(vk::scale::GuestSizeOf(rows, 1.0f, 1.5f) - 3328.0) > 100.0,
+              "read back through the frame's factor alone it is not -- the bug fixed here");
+        Check(vk::scale::CopyFactor(fitted, 1.5f) != vk::scale::CopyFactor(1.0f, 1.5f),
+              "the fitted copy and an ordinary one take different factors in one draw");
+    }
+
     std::fprintf(stdout, "%d checks, %d failures\n", g_checks, g_failures);
     return g_failures ? 1 : 0;
 }
