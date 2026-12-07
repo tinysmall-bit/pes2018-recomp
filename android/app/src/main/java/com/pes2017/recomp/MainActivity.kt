@@ -109,6 +109,9 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // English until the player says otherwise: the LANGUAGE page's choice
+        // is stored by AppCompat and is already in force when this runs again.
+        try { Languages.ensureDefault() } catch (_: Throwable) {}
         setContentView(R.layout.activity_main)
         applySystemBars()
         prefs = Prefs(this)
@@ -204,6 +207,11 @@ class MainActivity : AppCompatActivity() {
             select(checkUpdate)
             showDetail(getString(R.string.check_for_updates), getString(R.string.update_checking))
             checkForUpdates(manual = true)
+        }
+        findViewById<Button>(R.id.language).setOnClickListener {
+            select(it as Button)
+            showDetail(getString(R.string.entry_language), getString(R.string.language_hint))
+            startActivity(Intent(this, LanguageActivity::class.java))
         }
         // The credit row sits above the strip only in the portrait layout.
         findViewById<android.view.View>(R.id.credit_row)?.setOnClickListener {

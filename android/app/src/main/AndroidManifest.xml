@@ -59,6 +59,17 @@
             android:name="android.game_mode_config"
             android:resource="@xml/game_mode_config" />
 
+        <!-- Remembers the LANGUAGE page's choice across restarts: AppCompat reads
+             it before the first screen is built. -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -70,6 +81,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- LANGUAGE: English and العربية, the PES 2017 page. -->
+        <activity
+            android:name=".LanguageActivity"
+            android:exported="false"
+            android:theme="@style/Theme.PES17.Game"
+            tools:ignore="DiscouragedApi" />
 
         <!-- The run lives in its own process. It is ended by killing that
              process, which is the only way to stop a guest that is inside

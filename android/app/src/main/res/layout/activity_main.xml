@@ -119,6 +119,11 @@
                     android:text="@string/check_for_updates" />
 
                 <Button
+                    android:id="@+id/language"
+                    style="@style/MenuEntry"
+                    android:text="@string/entry_language" />
+
+                <Button
                     android:id="@+id/entry_quit"
                     style="@style/MenuEntry"
                     android:text="@string/quit_launcher" />

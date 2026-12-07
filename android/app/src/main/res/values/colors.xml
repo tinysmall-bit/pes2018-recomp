@@ -21,4 +21,11 @@
     <color name="pes_text">#073B66</color>
     <color name="pes_muted">#5D6B86</color>
     <color name="pes_on_dark">#FFFFFF</color>
+    <!-- The LANGUAGE page, as the PES 2017 menu draws it: a deep panel, a
+         hairline outline on each row, a blue ring on the current one. -->
+    <color name="pes_menu_dark">#071A2E</color>
+    <color name="pes_menu_row">#0E2B45</color>
+    <color name="pes_menu_row_selected">#12395B</color>
+    <color name="pes_menu_line">#2C5375</color>
+    <color name="pes_menu_muted">#8FB6CE</color>
 </resources>
