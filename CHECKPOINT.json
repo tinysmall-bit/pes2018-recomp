@@ -1,0 +1,14 @@
+{
+  "created": "2026-12-07T01:00:34Z",
+  "git_branch": "fixv8.2",
+  "git_head": "eae35bda9973fc21620f21f61cfc39a609de0cb0",
+  "xex_sha256": "18d1e93ee219bd590b2558b6004b05785a36e3bcb01219ef0bccb4bab3552c5d",
+  "libpes17_prebuilt": {
+    "path": "prebuilt/arm64-v8a/libpes17.so",
+    "bytes": 375164952,
+    "sha256": "ae13f60707cfbf7193eec3d89678fe90fc095a1fd7892de75dff1dfc3b9528f0"
+  },
+  "nproc": "4",
+  "cmake": "cmake version 4.5.1",
+  "ndk": "/tmp/tools/android-ndk-r28c (28.2.13676358)"
+}

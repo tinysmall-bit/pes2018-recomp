@@ -109,3 +109,7 @@ rad_installer.exe
 /iso/
 /work/
 /log/
+ckpt/
+prebuilt/
+build-android/
+build-tests/
