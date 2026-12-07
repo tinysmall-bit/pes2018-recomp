@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="patch_import_checking">جارٍ التحقق من آخر تثبيت…</string>
+
+    <string name="patch_import_result_interrupted">قُوطِع التثبيت</string>
+    <string name="patch_import_result_interrupted_body">توقف التثبيت قبل اكتماله. يبقى التحديث المثبت سابقًا كما كان، وتُنظّف النسخة المحضّرة عند بدء التطبيق التالي.</string>
+    <string name="patch_import_interrupted_hint">جرّب التثبيت مجددًا، أو تحقّق من شاشة التحديثات قبل اللعب.</string>
+    <string name="patch_import_badge_interrupted">مقاطَع</string>
+    <string name="patch_import_result_retry">حاول مجددًا</string>
+
+    <string name="patch_install_notification_progress">%1$s · %2$d%%\n%3$s</string>
+    <string name="patch_install_notification_progress_no_file">%1$s · %2$d%%</string>
+    <string name="patch_install_stopped_by_system">أوقف Android خدمة التثبيت</string>
+    <string name="patch_install_stopped_unexpectedly">توقفت خدمة التثبيت مبكرًا</string>
+    <string name="patch_install_result_unconfirmed">تعذّر على التطبيق التأكد من انتهاء التثبيت. تحقّق من شاشة التحديثات قبل اللعب.</string>
+
+</resources>

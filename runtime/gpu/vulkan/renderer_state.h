@@ -17,6 +17,7 @@
 #include "../../diagnostics.h"
 #include "bindings.h"
 #include "dynamic_scale.h"
+#include "render_scale.h"
 #include "texture_cache.h"
 #include "pipeline.h"
 #include "recorder.h"
@@ -503,6 +504,11 @@ namespace vk::renderer::detail
         uint64_t presentSerial[kPresentImages]{};
         // The present images' size: the title's frame times the scale.
         uint32_t presentWidth = 1280, presentHeight = 720;
+        // The device's largest image, either way (maxImageDimension2D). A surface
+        // whose scaled size is over it is given a smaller surface scale rather
+        // than an image vkCreateImage refuses (render_scale.h, FitSurfaceScale),
+        // because a refused image is a surface that draws nothing at all.
+        uint32_t maxImageDimension = 4096;
 
         std::unordered_map<uint32_t, ResolveRing> resolvedTo;
         std::map<uint32_t, ResolveSurface> resolveSurfaces;
@@ -747,6 +753,15 @@ namespace vk::renderer::detail
     inline float SceneScaleFor(uint32_t width)
     {
         return (g.scale == 1.0f && width >= 1152) ? g.sceneScale : 1.0f;
+    }
+    // What that surface scale becomes once the device's largest image is taken
+    // into account: the wanted scale, or the largest one whose image
+    // (guest * scale * g.scale) fits maxImageDimension each way. Every surface
+    // goes through this, so a tall atlas at 1.5x is drawn whole at a smaller
+    // scale rather than asked for as a 4992-row image no phone will create.
+    inline float FittedScale(uint32_t width, uint32_t height, float wanted)
+    {
+        return vk::scale::FitSurfaceScale(width, height, wanted, g.scale, g.maxImageDimension);
     }
 
     inline uint32_t FindMemory(uint32_t allowed, VkMemoryPropertyFlags want)

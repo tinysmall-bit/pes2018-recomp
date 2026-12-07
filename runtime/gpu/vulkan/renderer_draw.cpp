@@ -1070,8 +1070,13 @@ namespace vk::renderer::detail
                          linearise ? " linearised" : "", ids[slot] ? (corner ? "bound (corner)" : "bound") : "NOT BOUND");
                 if (ids[slot])
                 {
-                    // Only a copy whose image is not the title's size.
-                    if (g.scale > 1 || newest->scale != 1.0f) scaled |= 1u << slot;
+                    // Only a copy whose image is not the title's size. A scale
+                    // below 1 makes copies smaller too (a 640x360 copy at 0.5x),
+                    // and the shader's guest-size factor is what turns that copy's
+                    // size back into the title's: leaving it out sampled the copy
+                    // as though it were 1280x720 and the texture came out wrong or
+                    // black at 0.5x and 0.75x.
+                    if (g.scale != 1.0f || newest->scale != 1.0f) scaled |= 1u << slot;
                     if (g.drawRecord)
                         NoteDrawTexture(slot, fetch, ids[slot], true, newest->writtenFrame, false);
                     if (hunt || probe)

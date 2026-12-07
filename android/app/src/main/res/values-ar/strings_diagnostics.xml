@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="diagnostics_share_title">إرسال التشخيص</string>
+    <string name="diagnostics_running">تصدير تشخيص جارٍ بالفعل.</string>
+    <string name="diagnostics_failed">تعذّرت كتابة zip التشخيص: %1$s</string>
+    <string name="diagnostics_no_space">لا مساحة حرة كافية لـ zip التشخيص.</string>
+    <string name="diagnostics_no_folder">تعذّر إنشاء مجلد التشخيص.</string>
+
+    <string name="diagnostics_downloads_permission">اسمح بالوصول إلى التخزين للحفظ في Downloads.</string>
+    <string name="diagnostics_downloads_failed">تعذّر الحفظ في Downloads: %1$s</string>
+
+</resources>

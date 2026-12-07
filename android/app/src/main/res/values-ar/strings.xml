@@ -1,0 +1,563 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app_name is set in build.gradle.kts. -->
+    <string name="quit_launcher">خروج</string>
+
+    <!-- launcher -->
+    <string name="graphics_driver">برنامج تشغيل الرسوميات</string>
+    <string name="settings">الإعدادات</string>
+    <string name="view_log">السجل</string>
+    <string name="close">إغلاق</string>
+    <string name="cancel">إلغاء</string>
+    <string name="reset">إعادة تعيين</string>
+    <string name="qg_menu">الرسوميات والأداء</string>
+    <string name="qg_title">الرسوميات والأداء</string>
+    <string name="qg_preset">إعداد مسبق</string>
+    <string name="qg_scene">دقة المشهد: %1$d%%</string>
+    <string name="qg_scale">الدقة الداخلية: %1$s (‏1x = 1280x720؛ الأقل أخف والأعلى أحدّ)</string>
+    <string name="qg_fps">حد معدل الإطارات: %1$d</string>
+    <string name="qg_msaa">تنعيم الحواف (MSAA)</string>
+    <string name="qg_fsr">تكبير FSR</string>
+    <string name="qg_heat">تقليل الجودة عند سخونة الهاتف</string>
+    <string name="qg_crowd">الجماهير</string>
+    <string name="qg_lowmem">وضع الذاكرة المنخفضة (بلا مخزن ظل)</string>
+    <string name="qg_apply">تطبيق وإعادة التشغيل</string>
+    <string name="qg_note">تُقرأ إعدادات الصورة عند بدء المباراة، لذا فإن تطبيقها يعيد تشغيل اللعبة (نحو وقت تشغيلها). تبقى ملفات الحفظ سليمة.</string>
+    <string name="done">تم</string>
+    <string name="share">مشاركة</string>
+    <string name="status_library_missing">تعذّر تحميل بيئة التشغيل:\n%1$s</string>
+    <string name="footer">%1$s     ●     برنامج التشغيل: %2$s     ●     البنية %3$s، %4$s     ●     منفذ معجبين غير رسمي. غير مرتبط بشركة Konami. استخدم نسختك الخاصة.</string>
+
+    <!-- installing -->
+    <string name="choose_source">تصفّح تخزين الهاتف</string>
+    <string name="begin_install">تثبيت</string>
+    <string name="no_source">لم يُختر شيء بعد.</string>
+    <string name="chosen">التثبيت من:\n%1$s</string>
+    <string name="installing">%1$s  (%2$d%%)</string>
+    <string name="install_done">تم تثبيت ملفات اللعبة.</string>
+    <string name="install_failed">لم يكتمل التثبيت:\n%1$s</string>
+    <string name="install_cancelled">أُلغي التثبيت. ما نُسخ محفوظ، فإعادة البدء تكمل من هناك.</string>
+    <string name="install_running_warning">التثبيت ما زال جاريًا. الخروج الآن يوقفه؛ ويمكن متابعته لاحقًا.</string>
+    <string name="no_space">لا توجد مساحة كافية: المتاح %1$s، والمطلوب نحو 7 غيغابايت.</string>
+
+    <string name="unknown_reason">بلا سبب مذكور</string>
+    <string name="last_crash">توقّف التطبيق في المرة السابقة</string>
+    <string name="log_empty">لم يُسجّل شيء بعد.</string>
+
+    <!-- the log screen is a summary; the log itself is a button away -->
+    <string name="log_none">لا أخطاء ولا تحذيرات في هذا التشغيل.</string>
+    <string name="log_counts">%1$d أخطاء، %2$d تحذيرات</string>
+    <string name="log_where">إلى أين وصل:</string>
+    <string name="log_stopped">توقّف التشغيل الأخير:</string>
+    <string name="log_more">و%1$d أخرى، حُسبت ولم تُعرض</string>
+    <string name="log_everything">السجل كاملًا</string>
+    <string name="log_share_note">المشاركة ترسل السجل كاملًا، لا هذا الملخص.</string>
+
+    <!-- exporting the log and the run's diagnostics -->
+    <string name="log_previous_run">التشغيل السابق</string>
+    <string name="log_whole_note">كل ملف يحمل آخر 60 كيلوبايت؛ التقرير (تصدير) يحمل كل شيء.</string>
+    <string name="diagnostics_export">تصدير التقرير</string>
+    <string name="diagnostics_export_button">تصدير التشخيص</string>
+    <string name="diagnostics_export_failed">تعذّرت كتابة التقرير: %1$s</string>
+    <string name="diagnostics_note_hint">ما الذي حدث؟ (اختياري)</string>
+    <string name="diagnostics_share_subject">تشخيص PES 2018</string>
+    <string name="advanced_switches_note">تحتفظ مفاتيح بيئة التشغيل بأسمائها PES17_* (انظر docs/switches.md).</string>
+
+    <!-- bringing a file in through the system picker -->
+    <string name="pick_with_files">اختر بتطبيق Files</string>
+    <string name="import_file">استيراد</string>
+    <string name="copying_file">نسخ %1$s (%2$d%%)</string>
+    <string name="import_explained">يسلّم تطبيق Files مستندًا لا مسارًا، لذا يُنسخ الملف إلى هذا التطبيق أولًا: %1$s الآن، ونحو 7 غيغابايت أخرى للعبة المثبتة. المتاح %2$s.\n\nإذا كانت المساحة ضيقة فاستخدم «تصفّح تخزين الهاتف» — يقرأ الملف من مكانه.</string>
+    <string name="import_explained_unknown">يسلّم تطبيق Files مستندًا لا مسارًا، لذا يُنسخ الملف إلى هذا التطبيق أولًا. صورة القرص عدة غيغابايتات، واللعبة المثبتة تحتاج نحو 7 غيغابايت أخرى.\n\nإذا كانت المساحة ضيقة فاستخدم «تصفّح تخزين الهاتف» — يقرأ الملف من مكانه.</string>
+    <string name="copying">النسخ: %1$s</string>
+
+    <!-- the file browser -->
+    <string name="up_one">..  (مستوى أعلى)</string>
+
+    <!-- the driver screen -->
+    <string name="driver_hint">يمكن لهواتف Adreno تشغيل برنامج Turnip من Mesa، وهو غالبًا أسرع بكثير من برنامج الهاتف الأصلي، وأحيانًا يرسم بشكل صحيح ما يخطئ فيه الأصلي. استورد ملف zip للبرنامج كما نُزّل؛ سيُفك إلى تخزين التطبيق.</string>
+    <string name="import_driver">استيراد برنامج تشغيل (.zip)</string>
+    <string name="driver_system">برنامج تشغيل الهاتف الأصلي</string>
+    <string name="driver_in_use">قيد الاستخدام: %1$s</string>
+    <string name="driver_imported">تم استيراد %1$s.</string>
+    <string name="driver_bad_zip">لا يبدو هذا الأرشيف برنامج تشغيل: لا يحتوي meta.json يسمّي المكتبة داخله.</string>
+    <string name="driver_not_arm64">هذا البرنامج ليس لهذا الهاتف (يلزم arm64).</string>
+    <string name="download_driver">تنزيل برنامج تشغيل</string>
+    <string name="driver_source_recommended">موصى به لهذه الرسوميات (Turnip، K11MCH1 / StevenMXZ)</string>
+    <string name="driver_source_purple">MrPurple Turnip (موحّد، Android 11+)</string>
+    <string name="driver_downloading">جارٍ تنزيل البرنامج…</string>
+    <string name="driver_none_for_gpu">لا يوجد برنامج قابل للتنزيل لرسوميات هذا الهاتف: فقط Adreno 6xx و7xx و8xx لديها واحد.</string>
+    <string name="driver_download_failed">فشل التنزيل. تحقّق من الاتصال وحاول مجددًا.</string>
+    <string name="driver_downloaded">تم تنزيل %1$s وتعيينه برنامج تشغيل.</string>
+    <string name="driver_remove">إزالة</string>
+    <string name="driver_removed">أُزيل.</string>
+    <string name="driver_api">Vulkan %1$s، لـ Android API %2$d وما بعده</string>
+
+    <!-- settings -->
+    <string name="section_storage">التخزين</string>
+    <string name="storage_computing">جارٍ القياس…</string>
+    <string name="back">◀  رجوع</string>
+    <string name="saves_files">ملفات الحفظ</string>
+    <string name="section_saves">بيانات الحفظ</string>
+    <string name="saves_summary">%1$d حزم حفظ في %2$s: %3$s</string>
+    <string name="saves_none">لا ملفات حفظ بعد في %1$s.</string>
+    <string name="backup_saves">نسخ احتياطي للحفظ…</string>
+    <string name="restore_saves">استعادة الحفظ…</string>
+    <string name="saves_backup_hint">Master League وBecome a Legend وبيانات التحرير والإعدادات، كلها في ملف zip واحد تحفظه حيث شئت (Downloads، Drive). تُؤخذ نسخة تلقائيًا أيضًا في كل مرة تبدأ من المشغّل؛ ويُحفظ آخر 5. الاستعادة تُبقي حفظك الحالي باسم saves.before-restore-… إلى جانبه.</string>
+    <string name="restore_from_file">من ملف نسخة احتياطية…</string>
+    <string name="restore_auto_entry">تلقائي: %1$s</string>
+    <string name="restore_confirm_title">استبدال ملفات حفظك؟</string>
+    <string name="restore_confirm">تُرفع ملفات الحفظ الحالية جانبًا (لا تُحذف) وتحل نسخة الاحتياطي مكانها.</string>
+    <string name="restore">استعادة</string>
+    <string name="backup_done">نُسخت %1$d ملفات احتياطيًا.</string>
+    <string name="restore_done">استُعيدت %1$d ملفات.</string>
+    <string name="backup_failed">فشل النسخ الاحتياطي: %1$s</string>
+    <string name="restore_failed">فشلت الاستعادة: %1$s</string>
+    <string name="restore_game_running">اخرج من اللعبة أولًا: لا يمكن استبدال حفظها وهي تعمل.</string>
+    <string name="storage_line">%1$s: %2$s</string>
+    <string name="clear_shaders">مسح مخزن التظليل</string>
+    <string name="clear_logs">مسح السجلات</string>
+    <string name="shaders_cleared">مُسح مخزن التظليل. تُبنى التظليلات من جديد أثناء اللعب.</string>
+    <string name="logs_cleared">مُسحت السجلات.</string>
+
+    <!-- split-screen (a physical controller means a second player) -->
+
+    <!-- shader prewarming -->
+
+    <!-- network play -->
+
+    <!-- self-update -->
+    <string name="update_title">يتوفر تحديث: %1$s</string>
+    <string name="update_message">هذا التثبيت بنية %1$d، والإصدار يحمل بنية %2$d.\n\nافتح صفحة الإصدار وثبّت APK فوق هذا — بلا إلغاء تثبيت وبلا فقدان بيانات.</string>
+    <string name="update_download">تنزيل وتثبيت</string>
+    <string name="update_downloading">جارٍ تنزيل التحديث…</string>
+    <string name="update_failed">فشل التنزيل. افتح صفحة الإصدار بدلًا من ذلك.</string>
+    <string name="open_page">صفحة الإصدار</string>
+    <string name="skip_version">تخطّي هذا الإصدار</string>
+
+    <!-- in the game -->
+    <string name="menu">القائمة</string>
+    <string name="paused">متوقفة</string>
+    <string name="resume">متابعة</string>
+    <string name="edit_controls">تحرير التحكم</string>
+    <string name="edit_controls_short">تحرير</string>
+    <string name="hide_touch_controls">إخفاء أدوات التحكم على الشاشة</string>
+    <string name="show_touch_controls">إظهار أدوات التحكم على الشاشة</string>
+    <string name="disable_gamepad">تجاهل أذرع التحكم</string>
+    <string name="enable_gamepad">استخدام أذرع التحكم</string>
+    <string name="quit">خروج</string>
+    <string name="quit_explained">تنتهي اللعبة الآن. ما لم تحفظه اللعبة نفسها يضيع.</string>
+    <string name="cannot_start">تعذّر بدء اللعبة</string>
+    <string name="error_library">تعذّر تحميل مكتبة بيئة التشغيل:\n%1$s</string>
+    <string name="error_not_installed">ملفات اللعبة غير مثبتة. ثبّتها من المشغّل أولًا.</string>
+    <string name="error_start">تعذّر بدء بيئة التشغيل. التفاصيل في السجل.</string>
+
+    <!-- the run's own notification, which is there so the process is not the
+         first thing the system reclaims (GameService.kt) -->
+    <string name="run_channel">لعبة قيد التشغيل</string>
+    <string name="run_working">قيد التشغيل. الخروج من التطبيق لا ينهي اللعبة.</string>
+
+    <!-- editing the pad -->
+    <string name="edit_pick_one">المس عنصر تحكم لاختياره. اسحب للنقل، وقرّب بإصبعين لتغيير الحجم.</string>
+    <string name="edit_selected">%1$s — اسحب للنقل، وقرّب بإصبعين لتغيير الحجم</string>
+    <string name="edit_hint">تظهر عناصر التحكم المخفية باهتة هنا كي يمكن إعادة تشغيلها.</string>
+    <string name="size">الحجم</string>
+    <string name="opacity">الشفافية</string>
+    <string name="shown">ظاهر</string>
+    <string name="toggle">يبقى مضغوطًا</string>
+    <string name="snap">محاذاة</string>
+    <string name="reset_one">إعادة تعيين هذا</string>
+    <string name="reset_all">إعادة تعيين الكل</string>
+    <string name="reset_all_explained">يعود كل عنصر تحكم إلى مكانه الأول وحجمه الأصلي.</string>
+
+    <!-- identity -->
+    <string name="wordmark">PES18 Recompiled for Android</string>
+    <string name="disclaimer">منفذ معجبين غير رسمي. غير مرتبط بشركة Konami. استخدم نسختك الخاصة.</string>
+    <string name="detail_default_title">القائمة الرئيسية</string>
+    <string name="detail_default_text">اختر بندًا: تظهر تفاصيله هنا، واختياره يُنفّذ فورًا.</string>
+
+    <string name="version_tag">%1$s \u00b7 بنية %2$d \u00b7 أوروبا</string>
+    <string name="install_and_play">تثبيت والبدء</string>
+
+    <!-- main menu entries -->
+    <string name="play">ابدأ المباراة</string>
+    <string name="entry_patches">التحديثات</string>
+    <string name="entry_select_folder">اختر مجلد اللعبة</string>
+    <string name="entry_install">تثبيت من صورة قرص</string>
+    <string name="entry_settings">الإعدادات</string>
+    <string name="direct_launch">ابدأ فورًا عند فتح التطبيق</string>
+    <string name="select_folder_hint">يبحث التطبيق أولًا عن اللعبة في هذا الهاتف بنفسه. فإن لم يجدها فأشِر إلى المجلد الذي يحوي ملفات PES 2018 (default.xex وأرشيفات .cpk). وإن لم يكن Android قد سمح للتطبيق بقراءة ذلك الجزء من التخزين، فسيطلبه أولًا.</string>
+    <string name="settings_hint">الصورة والأداء والتحكم وملفات اللعبة لهذا المنفذ.</string>
+    <string name="patches_menu_hint">حزم البيانات والبيانات المحرّرة والإصدارات السابقة؛ تُثبَّت بجانب اللعبة.</string>
+    <string name="install_game">ثبّت ملفات اللعبة</string>
+    <string name="install_hint">أشِر إلى صورة قرص (.iso) من نسختك الخاصة من PES 2018، أو إلى المجلد الذي فُكّت إليه ملفاتها (default.xex وأرشيفات .cpk). تُنسخ إلى تخزين التطبيق الملفات التي تحتاجها اللعبة فقط؛ ويلزم نحو 7 غيغابايت مساحة حرة.</string>
+    <string name="status_not_installed">لا بيانات لعبة بعد.\n\nهذا التطبيق لا يحتوي أي بيانات لعبة. ابدأ لتثبيت نسختك، أو أشِر إلى المجلد الذي فُكّت إليه.</string>
+    <string name="status_ready">المباراة جاهزة.\nمجلد اللعبة: %1$s</string>
+    <string name="status_ready_auto">المباراة جاهزة. وُجدت ملفات اللعبة في هذا الهاتف:\n%1$s</string>
+    <string name="status_folder_missing">مجلد اللعبة المختار مفقود أو غير مقروء:\n%1$s\n\nاختره مجددًا.</string>
+    <string name="status_needs_access">مجلد اللعبة محدَّد، لكن Android لم يمنح التطبيق إذن قراءته:\n%1$s</string>
+
+    <!-- choosing the game folder -->
+    <string name="pick_folder">انسخ مجلد لعبة مفكوكًا (بلا إذن)</string>
+    <string name="folder_title">مجلد اللعبة</string>
+    <string name="folder_no_xex">هذا المجلد لا يحتوي default.xex. اختر المجلد الذي يحوي default.xex وملفات .cpk.</string>
+    <string name="folder_found_inside">وُجدت اللعبة على مستوى أعمق:\n%1$s</string>
+    <string name="folder_wrong_game">هذا default.xex ليس ملف PES 2018 (أوروبا) الذي أُعيدت ترجمته إلى هذا التطبيق. قد لا يعمل.</string>
+    <string name="folder_use_anyway">استخدامه على أي حال</string>
+    <string name="folder_use_here">استخدم هذا المجلد</string>
+    <string name="folder_set">ستعمل اللعبة من:\n%1$s\n\nتُحفظ ملفات الحفظ والمخازن في مجلده الأعلى.</string>
+    <string name="folder_unreadable_path">يسلّم Android هذا المجلد مستندًا لا مسارًا، لذا لا يمكن تشغيل اللعبة من مكانه.</string>
+    <string name="folder_import_explained">نسخ %1$s من ملفات اللعبة (default.xex وأرشيفات .cpk) إلى التطبيق؟ المتاح %2$s.</string>
+    <string name="access_title">يلزم إذن التخزين</string>
+    <string name="access_explained">تقرأ اللعبة ملفاتها بالمسار، ولا يسمح Android لتطبيق بذلك خارج مجلده إلا بعد أن تمنح «الوصول إلى كل الملفات». اسمح في الشاشة التالية ثم عد: سيُتذكّر المجلد الذي اخترته.\n\nأو انسخ الملفات إلى التطبيق؛ لا يحتاج ذلك إذنًا لكنه يستهلك المساحة مرتين.</string>
+    <string name="allow_storage">السماح بالوصول إلى التخزين</string>
+    <string name="copy_instead">النسخ إلى التطبيق</string>
+    <string name="storage_granted">إذن التخزين: مسموح</string>
+    <string name="storage_not_granted">إذن التخزين: غير مسموح (يلزم للتشغيل من مجلد خارج التطبيق)</string>
+    <string name="storage_explained">لا يسمح Android لتطبيق بقراءة ملفات خارج مجلده إلا بعد أن تسمح بذلك. بلا ذلك ضع صورة القرص في Android/data/%1$s/files واخترها من هناك.</string>
+    <string name="use_this_folder">استخدم هذا المجلد</string>
+
+    <!-- settings tabs and sections -->
+    <string name="tab_graphics">الرسوميات والأداء</string>
+    <string name="tab_performance">الأداء</string>
+    <string name="tab_controls">التحكم والصوت</string>
+    <string name="tab_advanced">متقدّم</string>
+    <string name="tab_files">ملفات اللعبة</string>
+    <string name="section_preset">إعداد الجودة المسبق</string>
+    <string name="section_display">العرض</string>
+    <string name="section_image_quality">جودة الصورة</string>
+    <string name="section_frame_rate">معدل الإطارات</string>
+    <string name="section_thermal">الحرارة والبطارية</string>
+    <string name="section_rendering">العرض</string>
+    <string name="section_memory">الذاكرة والتحميل</string>
+    <string name="section_experiments">تجارب (لتعقّب العلل)</string>
+    <string name="experiments_hint">لهواتف فيها علة صورة، مثل وميض أسود أو لاعبين سود. غيّر واحدًا في كل مرة، وأعد تشغيل اللعبة، والعب مباراة، والتقط (CAPTURE) مع ما رأيته. أعد الإعداد إن لم ينفع. يسري عند البدء التالي.</string>
+    <string name="arena_hint">حجم ساحة الإطارات بالميغابايت. الهواتف ذات الذاكرة الكبيرة تستخدم حجمًا كبيرًا افتراضيًا؛ والحجم الأصغر هو ما تستخدمه الهواتف التي تبدو صورتها صحيحة.</string>
+    <string name="arena_auto">تلقائي</string>
+    <string name="exp_legacy">مسار العرض الكلاسيكي</string>
+    <string name="exp_legacy_hint">يرسم بمراحل العرض والحالة المحضّرة مسبقًا، كما تفعل الهواتف الأقدم، بدل العرض الديناميكي.</string>
+    <string name="exp_no_table">تخطّي مرحلة جدول الألوان</string>
+    <string name="exp_no_table_hint">يعرض الإطار بلا جدول ألوان العرض الخاص باللعبة.</string>
+    <string name="exp_bc_hw">فك تشفير الأنسجة بالعتاد على Adreno</string>
+    <string name="exp_bc_hw_hint">يدع معالج الرسوميات يفك أنسجة BC بنفسه بدل المعالج العام. مطفأ افتراضيًا على Qualcomm بسبب وميض قديم.</string>
+    <string name="exp_dynamic_depth">حالة العمق لكل رسم على Adreno</string>
+    <string name="exp_dynamic_depth_hint">يضبط العمق والستنسل والاستبعاد لكل رسم بدل تضمينها في خطوط المعالجة (الافتراضي على Qualcomm: مضمّنة).</string>
+    <string name="exp_sync_large">بناء خطوط المعالجة الكبيرة داخل الإطار</string>
+    <string name="exp_sync_large_hint">تجريبي، مطفأ افتراضيًا. قد يبني خط معالجة رسم كبير معطّل في الإطار الذي يحتاجه، بإيقاع وحدود لكل جلسة، ويستسلم إن طال البناء. يسري عند البدء التالي.</string>
+    <string name="section_testing">الاختبار</string>
+    <string name="section_developer">المطوّر</string>
+    <string name="developer_tools">أدوات المطوّر</string>
+    <string name="developer_tools_hint">يعرض أدوات التصحيح في المباراة: زر CAPTURE، وزر REC MACRO بجانب القائمة، وتشغيل الماكرو في قائمة الإيقاف المؤقت، وبطاقة تفاصيل HUD ووحدتها، وخيارات الاختبار أدناه. اتركه مطفأً للعب.</string>
+    <string name="section_hud">HUD الأداء</string>
+    <string name="hud_off">مطفأ</string>
+    <string name="hud_minimal">أدنى</string>
+    <string name="hud_normal">عادي</string>
+    <string name="hud_complete">كامل</string>
+    <string name="hud_level_hint">قراءة في الزاوية العليا اليسرى من المباراة. أدنى: إطارات في الثانية. عادي: يضيف زمن الإطار والحرارة. كامل: يضيف المعالج والذاكرة والأنسجة في سطر ثانٍ. وأيضًا في المباراة: أوقف مؤقتًا واختر «HUD الأداء».</string>
+    <string name="hud_menu">HUD الأداء</string>
+    <string name="button_style">تسميات الأزرار</string>
+    <string name="button_style_playstation">PlayStation (\u2715 \u25CB \u25A1 \u25B3)</string>
+    <string name="button_style_xbox">Xbox (A B X Y)</string>
+    <string name="arrange_controls">ترتيب أدوات التحكم على الشاشة</string>
+    <string name="arrange_controls_hint">اسحب عنصر التحكم لنقله، أو قرّب بإصبعين أو استخدم شريط الحجم لتغيير حجمه، وأخفِ ما لا تستخدمه. العنصر الذي يُسقط على آخر ينحّي الآخر. وأيضًا في المباراة: أوقف مؤقتًا واختر «تحرير التحكم».</string>
+    <string name="arrange_hint">المس عنصر تحكم لاختياره</string>
+    <string name="advanced_warning">للعبث بالأدوات وحلّ المشكلات. الإعدادات الافتراضية تناسب معظم الهواتف؛ ولسّابتا الرسوميات والأداء تغطيان التغييرات المعتادة.</string>
+    <string name="settings_help_strip">كل تغيير يُحفظ لحظة إجرائه، ويسري عند بدء المباراة التالية. اضغط رجوع للعودة إلى القائمة.</string>
+    <string name="preset_label">إعداد مسبق: %1$s</string>
+    <string name="preset_low">منخفض</string>
+    <string name="preset_medium">متوسط</string>
+    <string name="preset_high">مرتفع</string>
+    <string name="preset_custom">مخصّص</string>
+    <string name="preset_detected">يبدو هذا الهاتف %1$s (%2$s؛ %3$s، %4$d أنوية سريعة على %5$d ميغاهرتز، %6$.1f غيغابايت). يضبط الإعداد المسبق جودة العرض وقواعد الحرارة وحمل معالج الرسوميات وتعدد العينات وFSR وحد معدل الإطارات ووضع الذاكرة المنخفضة؛ فإذا غيّرت أيًّا منها صار الإعداد «مخصّص».</string>
+    <string name="preset_gpu_unknown">معالج رسوميات غير معروف</string>
+    <string name="section_sound">الصوت</string>
+    <string name="section_controls">التحكم</string>
+    <string name="section_files">ملفات اللعبة</string>
+    <string name="resolution">دقة العرض: %1$d%%</string>
+    <string name="resolution_hint">كم بكسلًا يُرسم على الشاشة، كنسبة منها. يكبّر العرض النتيجة. يرسم PES بدقة 1280\u00d7720 ثابتة، فهذا يقايض الحدة بالبطارية في الغالب.</string>
+    <string name="render_scale">مضاعف العرض الداخلي: %1$s</string>
+    <string name="render_scale_hint">الحجم الذي تُرسم به المباراة فعليًا، كمضاعف لـ 1280\u00d7720 الخاصة بالمنصة: ‏0.75x هو 960\u00d7540، و1.25x هو 1600\u00d7900، و1.75x هو 2240\u00d71260. الأعلى أحدّ ويحتاج معالج رسوميات أقوى؛ ابقَ على 1x إلا إذا كان بالهاتف متسع.</string>
+    <string name="bc_fallback_label">بديل أنسجة BC</string>
+    <string name="bc_fallback_auto">تلقائي</string>
+    <string name="bc_fallback_off">مطفأ</string>
+    <string name="bc_fallback_on">مشتعل</string>
+    <string name="bc_fallback_hint">ما يُفعل بأنسجة BC1\u2013BC5 (الملعب والأطقم والجماهير). تلقائي: يستخدم أخذ العينات من معالج الرسوميات حيث يعمل، ويفك بالبرنامج حيث لا يعمل؛ مشتعل: يفك بالبرنامج دائمًا (أخف على المعالج، وذاكرة أكثر)؛ مطفأ: يستخدم معالج الرسوميات دائمًا، إلا لصيغة لا يستطيع أخذ العينات منها أصلًا. الصورة واحدة في كل الحالات؛ يتغير السرعة والذاكرة فقط.</string>
+    <string name="msaa">حواف ناعمة (تعدد العينات)</string>
+    <string name="msaa_hint">يمنع خطوط الملعب الرقيقة من التقطّع. رخيص على معظم الهواتف؛ أطفئه إذا تلعثمت المباراة.</string>
+    <string name="prefer_60">تثبيت العرض على 60 هرتز</string>
+    <string name="prefer_60_hint">إطار المنصة إطار 60 هرتز. التثبيت يتجنّب إيقاعًا غير متساوٍ ويوفر البطارية على شاشات 90/120 هرتز.</string>
+    <string name="scene_scale">جودة عرض المباراة: %1$d%%</string>
+    <string name="ball_scale">حجم الكرة: %1$d%%</string>
+    <string name="ball_scale_hint" formatted="false">يرسم كرة المباراة بهذا الحجم الأكبر ليكون تتبّعها أسهل على شاشة صغيرة. 100% هو الحجم الأصلي.</string>
+    <string name="scene_scale_hint" formatted="false">مقدار كبر المشهد ثلاثي الأبعاد قبل شده إلى الإطار. 75% هو الافتراضي: نحو 44% بكسل أقل لصورة لا يميّزها معظم اللاعبين. اذهب إلى 100% على هاتف قوي.</string>
+    <string name="heat_scale">تقليل الجودة عند السخونة</string>
+    <string name="heat_scale_hint" formatted="false">تصبح جودة عرض المباراة أعلاه الحد الأقصى الذي تُرسم به الصورة. فحين يبلّغ Android عن سخونة الهاتف (معتدلة، شديدة، حرجة) تُخفَّض الصورة إلى 50% قبل خفض أداء المعالج، وتُرفع مجددًا عند البرودة. تُثبَّت الخطوات ثوانٍ؛ وتظهر الخطوة كإعادة رسم المشهد لحظة.</string>
+    <string name="load_scale">تقليل الجودة عند تأخر معالج الرسوميات</string>
+    <string name="load_scale_hint">يخفّض الصورة درجة عندما تستغرق مراحل العرض وقتًا أطول من الإطار، ويرفعها عند وجود متسع. يرى زمن مراحل الرسوميات فقط، وهو على Snapdragon 865 لم يكن سبب بطء المباراة، لذا نادرًا ما يعمل هناك. تجريبي.</string>
+    <string name="perf_hint">تلميح أداء النظام</string>
+    <string name="perf_hint_hint">يخبر Android بزمن كل إطار ليتمكّن من رفع أو خفض تردد المعالج والرسوميات. لا يفعل شيئًا على هاتف يرفضه، مثل Snapdragon 865 على Android 13؛ أطفئه إذا صار الهاتف أسخن به.</string>
+    <string name="crowd">جماهير الملعب</string>
+    <string name="crowd_hint">الإطفاء يترك المدرجات فارغة ويعفي العارض ومعالج الرسوميات من رسم الجماهير، فيبقى الهاتف أبرد قليلًا في المباراة. تظل اللعبة تحرّكهم. يسري عند بدء اللعبة التالي.</string>
+    <string name="fsr">تكبير أحدّ (FSR)</string>
+    <string name="black_guard">حارس الإطار الأسود (تجريبي)</string>
+    <string name="black_guard_hint">لهواتف تومض صورتها بالأسود في كل إطار ثالث: يُستبدل الإطار الأسود الوحيد بالإطار الذي قبله. يقرأ كل إطار رجوعًا، فيكلّف سرعة. يسري عند بدء اللعبة التالي.</string>
+    <string name="fsr_hint">يستخدم مرحلة تكبير وتحديد حدة AMD FSR بدل الشد العادي. يكلّف بعض الإطارات على هاتف ساخن.</string>
+    <string name="frame_gen">توليد الإطارات (من 30 إلى 60)</string>
+    <string name="frame_gen_hint">ترسم اللعبة 30 إطارًا في الثانية ويُملأ الفراغ بإطار مُصنَّع بين كل إطارين، فتبقى شاشة 60 هرتز سلسة بنحو نصف العمل والحرارة. قد تبدو الحركة السريعة ناعمة زائدة. يضبط حد 30 إطارًا أثناء تشغيله.</string>
+    <string name="fsr_sharp">الحدّة: %1$.1f</string>
+    <string name="widescreen">شاشة عريضة (ملء الشاشة)</string>
+    <string name="widescreen_hint">يوسّع كاميرا اللعبة حسب شكل الهاتف ويملأ الشاشة كاملة بدل أشرطة سوداء على الجانبين. تتمدد القوائم وشريط النتيجة أفقيًا. يسري عند البدء التالي.</string>
+    <string name="stretch_to_screen">الشد إلى الشاشة (الأجهزة اللوحية)</string>
+    <string name="stretch_to_screen_hint">يملأ الشاشة كاملة على أي شكل — 4:3 أو 16:10 للجهاز اللوحي وكذلك لوح الهاتف العريض — بدل ترك أشرطة سوداء على الجانبين. تُعطى الكاميرات نسبة الشاشة نفسها، فيحفظ الملعب نسبه ولا تُسحق الصورة؛ وتتمدد قوائم اللعبة وشريط النتيجة مع الإطار. تبقى «شاشة عريضة» مفتاحًا منفصلًا لهاتف يحتاج التوسيع فقط. يسري عند البدء التالي.</string>
+    <string name="fps_limit">حد معدل الإطارات: %1$d إطار/ث</string>
+    <string name="fps_limit_off">حد معدل الإطارات: مطفأ (60 إطار/ث)</string>
+    <string name="fps_limit_hint">يخرج بالمباراة من إيقاع 60 هرتز ويحدّها بهذا العدد من الإطارات في الثانية. الأقل أبرد وأطول عمرًا. على شاشة 60 هرتز يعطي 30 أهدأ حركة؛ و35 إلى 55 قد تتلجلج.</string>
+    <string name="low_memory">وضع الذاكرة المنخفضة</string>
+    <string name="low_memory_hint">يتخطى مخزن ظل الرؤوس الكبير. استخدمه على هواتف 6 غيغابايت أو أقل، أو إذا كانت المباراة تُقتل في الخلفية.</string>
+    <string name="texture_budget_auto">ذاكرة الأنسجة: مختارة لهذا الهاتف</string>
+    <string name="texture_budget">ذاكرة الأنسجة: %1$d ميغابايت</string>
+    <string name="texture_hint">ما قد يحمله مخزن الأنسجة قبل أن يتخلى عمّا لم يُرسم مؤخرًا. إذا تُرك، يختار وقت التشغيل رقمًا من ذاكرة هذا الهاتف.</string>
+    <string name="prewarm_all">بناء كل التظليلات عند الإقلاع</string>
+    <string name="prewarm_all_hint">يبني كل خط معالجة مسجّل قبل شاشة العنوان بدل بنائه أثناء اللعب. يستغرق الإقلاع دقائق بمخزن بارد، لكن المباراة تخلو بعدها من تلعثم التظليل.</string>
+    <string name="show_stats">إظهار عدّاد الإطارات</string>
+    <string name="hide_stats">إخفاء الإطارات في الثانية</string>
+    <string name="audio_on">الصوت</string>
+    <string name="touch_controls">أدوات التحكم على الشاشة</string>
+    <string name="use_gamepad">استخدام ذراع تحكم</string>
+    <string name="gamepad_p2">ذراع التحكم للاعب 2 (اختبار)</string>
+    <string name="gamepad_p2_hint">تبقى أدوات اللمس للاعب 1؛ ويقود أول ذراع تحكم اللاعب 2. يسري عند بدء المباراة.</string>
+    <string name="gamepad_hint">أطفئه لتجاهل أذرع التحكم كليًا. بعض الهواتف تُبلّغ عن ملحق كذراع تحكم بعصا غير متمركزة، فيركض اللاعب وحده.</string>
+    <string name="vibration">الاهتزاز</string>
+    <string name="edit_controls_where">يُحرَّر لوح الشاشة في المباراة: أوقف مؤقتًا واختر «تحرير التحكم».</string>
+    <string name="forget_install">تجاهل مجلد اللعبة</string>
+    <string name="forget_explained">تبقى الملفات في الهاتف؛ يتوقف التطبيق عن استخدامها فقط، ويمكن اختيار مجلد جديد. وإذا كانت الملفات في مكان يبحث فيه التطبيق فسيجدها بنفسه.</string>
+    <string name="paths_line">مجلد اللعبة:\n%1$s</string>
+    <string name="paths_none">لم يُختر مجلد لعبة بعد.</string>
+
+    <!-- controller macros -->
+    <string name="macro_record">تسجيل ماكرو الذراع</string>
+    <string name="macro_stop_record">إيقاف التسجيل</string>
+    <string name="macro_play">تشغيل الماكرو</string>
+    <string name="macro_stop_play">إيقاف الماكرو</string>
+    <string name="macro_recording">جارٍ تسجيل الذراع… اضغط STOP REC للإنهاء.</string>
+    <string name="macro_saved">حُفظت %1$d أحداث باسم «%2$s».</string>
+    <string name="macro_nothing">لم يُسجَّل شيء: اضغط شيئًا على الذراع أولًا.</string>
+    <string name="macro_none">لم تُسجَّل ماكروهات بعد.</string>
+    <string name="macro_done">ماكرو: %1$s</string>
+
+    <string name="macro_name_title">سمِّ هذا الماكرو</string>
+    <string name="macro_name_hint">اسم الماكرو</string>
+    <string name="macro_existing">محفوظ سابقًا: %1$s</string>
+    <string name="macro_save">حفظ</string>
+
+    <!-- capture button -->
+    <string name="capture_started">بدأ الالتقاط: العب، واضغط STOP عند حدوث المشكلة.</string>
+    <string name="capture_stop_title">احفظ الالتقاط</string>
+    <string name="capture_name_hint">اسم (مثل وميض-البداية)</string>
+    <string name="capture_note_hint">ما الذي حدث؟</string>
+    <string name="capture_save">حفظ</string>
+    <string name="capture_discard">تجاهل</string>
+    <string name="capture_saving">جارٍ الحفظ…</string>
+    <string name="captures_title">الالتقاطات</string>
+    <string name="captures_open">إدارة الالتقاطات</string>
+    <string name="captures_hint">اضغط التقاطًا لمشاركته أو حفظه في مجلد Downloads أو حذفه. الضغط المطوّل يحذف. كل التقاط مجلد فيه سجلات وإعدادات وتقارير المحرك والعرض وإطارات الشاشة.</string>
+    <string name="captures_none">لا التقاطات بعد. شغّل الإعدادات &gt; متقدّم &gt; أدوات المطوّر، ثم اضغط CAPTURE في مباراة.</string>
+    <string name="captures_summary">%1$d التقاطات، %2$s</string>
+    <string name="captures_row">%1$s، %2$d ملفات</string>
+    <string name="captures_save_folder">حفظ في Downloads</string>
+    <string name="captures_saved_to">حُفظ في %1$s</string>
+    <string name="captures_save_failed">تعذّر إنشاء zip أو حفظه.</string>
+    <string name="captures_delete">حذف</string>
+    <string name="captures_delete_one">حذف هذا الالتقاط من الهاتف؟</string>
+    <string name="captures_clear_all">حذف كل الالتقاطات</string>
+    <string name="captures_clear_all_body">سيُحذف كل التقاط في الهاتف. ما شاركته أو حفظته في مكان آخر لا يُمس.</string>
+    <string name="capture_saved_title">حُفظ الالتقاط</string>
+    <string name="capture_saved_body">حُفظ باسم captures/%1$s. شاركه لإرسال كل ما في المجلد (السجل، الإعدادات، تقرير المحرك والعرض، إطارات الشاشة) في zip واحد.</string>
+    <string name="capture_share">مشاركة</string>
+    <string name="capture_saved">حُفظ: captures/%1$s. أخبر Claude باسمه.</string>
+    <string name="capture_failed">فشل الالتقاط: %1$s</string>
+
+    <!-- PATCHES -->
+    <string name="patches_title">التحديثات</string>
+    <string name="patches_header_title">التحديثات</string>
+    <string name="patches_header_ready">التحديث والبيانات المحرّرة مثبّتان</string>
+    <string name="patches_header_patch_only">التحديث مثبّت</string>
+    <string name="patches_header_edit_only">البيانات المحرّرة مثبّتة</string>
+    <string name="patches_header_empty">لا تحديث ولا بيانات محرّرة</string>
+    <string name="patches_header_no_game">لا مجلد لعبة</string>
+    <string name="patches_header_game">مجلد اللعبة:\n%1$s</string>
+    <string name="patches_header_no_game_body">اختر مجلد لعبة قبل تثبيت أي تحديث.</string>
+    <string name="patches_header_system">حفظ عام · %1$s</string>
+    <string name="patches_system_untouched">لم يُمس</string>
+    <string name="patches_system_updated">حُدّث بتحديث</string>
+    <string name="patches_preview_note">تُقرأ هذه الأرقام من مجلد اللعبة. النسخة الاحتياطية هي الخانة السابقة بعد تغيير اسمها، محفوظة في patch-backups كي لا يطغى عليها وقت التشغيل ولا نسخ الحفظ.</string>
+    <string name="patches_working">جارٍ تحديث مجلد اللعبة…</string>
+    <string name="patches_help_strip">يُقرأ من مجلد اللعبة · البيانات المثبتة ونسخة احتياطية واحدة لكل خانة</string>
+    <string name="patches_section_patch">تحديث</string>
+    <string name="patches_section_edited">بيانات محرّرة</string>
+    <string name="patches_section_restore">استعادة السابق</string>
+
+    <string name="patches_status_installed">مثبّت</string>
+    <string name="patches_status_incomplete">غير كامل</string>
+    <string name="patches_status_none">غير مثبّت</string>
+    <string name="patches_patch_none_name">لا حزمة بيانات</string>
+    <string name="patches_edit_none_name">لا حفظ تحرير</string>
+    <string name="patches_patch_none">لا حزمة بيانات مثبتة. «تثبيت تحديث» يفتح مسار الاستيراد.</string>
+    <string name="patches_patch_incomplete">غير كامل · تنقص حزمة البيانات ملفات. استبدلها، أو أزلها واستخدم اللعبة كما هي.</string>
+    <string name="patches_patch_hint">حزمة البيانات تقيم في مجلد اللعبة. «استعادة» تعيد السابقة.</string>
+    <string name="patches_edit_none">لا حفظ تحرير مثبت. «بيانات محرّرة» هو حفظ التحرير، لا حفظ النظام.</string>
+    <string name="patches_edit_incomplete">غير كامل · ينقص حفظ التحرير ملفات. استبدله أو أزله.</string>
+    <string name="patches_edit_hint">EDIT00000000 · لا SYSTEM00000000</string>
+    <string name="patches_patch_meta">%1$s · ثُبّت %2$s</string>
+    <string name="patches_patch_stats">%1$d CPK · %2$s · %3$d مدخلات</string>
+    <string name="patches_edit_meta">%1$s · ثُبّت %2$s</string>
+    <string name="patches_edit_stats">v%1$d · %2$s لاعبين · %3$d فرق · %4$s</string>
+
+    <string name="patches_replace">استبدال</string>
+    <string name="patches_restore">استعادة</string>
+    <string name="patches_remove_patch">إزالة التحديث</string>
+    <string name="patches_remove_edit">إزالة البيانات المحرّرة</string>
+    <string name="patches_restore_patch">استعادة التحديث</string>
+    <string name="patches_restore_edit">استعادة البيانات المحرّرة</string>
+    <string name="patches_delete_backup">حذف النسخة الاحتياطية</string>
+    <string name="patches_no_backup">لا نسخة احتياطية في هذه الخانة</string>
+    <string name="patches_backup_hint">النسخة الاحتياطية هي الخانة السابقة بعد تغيير اسمها، لا نسخة ثانية. تُحفظ واحدة لكل خانة؛ وحذفها يحرّر مساحتها.</string>
+    <string name="patches_backup_none">لا نسخ احتياطية بعد. تظهر واحدة عند استبدال تحديث أو حفظ تحرير.</string>
+    <string name="patches_backup_meta">%1$s · %2$s</string>
+
+    <string name="patches_replace_patch_title">استبدال التحديث؟</string>
+    <string name="patches_replace_edit_title">استبدال البيانات المحرّرة؟</string>
+    <string name="patches_replace_body">تُنسخ الملفات الجديدة إلى منطقة تحضير أولًا، فتشمل المساحة القصوى التحضير والنسخة الاحتياطية وأجزاء المصدر. ماذا يحدث لـ %1$s؟\n\nاحفظ كنسخة احتياطية: تنتقل البيانات المثبتة الآن إلى «استعادة السابق».\nحرّر النسخة القديمة أولًا: تُحذف النسخة الموجودة قبل التحضير، ثم تُبقى البيانات المثبتة الآن.\nبلا نسخة احتياطية: تُهمل البيانات المثبتة الآن.</string>
+    <string name="patches_keep_backup">احفظ كنسخة احتياطية</string>
+    <string name="patches_keep_backup_note">تنتقل البيانات المثبتة الآن إلى «استعادة السابق».</string>
+    <string name="patches_free_old">حرّر النسخة القديمة أولًا</string>
+    <string name="patches_free_old_note">احذف النسخة الموجودة، ثم أبقِ البيانات المثبتة الآن.</string>
+    <string name="patches_no_backup_option">بلا نسخة احتياطية</string>
+    <string name="patches_no_backup_note">أهمل البيانات المثبتة الآن. لا يمكن استعادتها.</string>
+    <string name="patches_remove_patch_title">إزالة التحديث؟</string>
+    <string name="patches_remove_patch_body">تُزال حزمة البيانات المثبتة من مجلد اللعبة. يمكن للعبة أن تبدأ في حالتها الأصلية.</string>
+    <string name="patches_remove_patch_backup">تُزال حزمة البيانات المثبتة من مجلد اللعبة. تبقى نسخة في «استعادة السابق».</string>
+    <string name="patches_remove_edit_title">إزالة البيانات المحرّرة؟</string>
+    <string name="patches_remove_edit_body">يُزال حفظ التحرير من مجلد اللعبة.</string>
+    <string name="patches_remove_edit_backup">يُزال حفظ التحرير من مجلد اللعبة. تبقى نسخة في «استعادة السابق».</string>
+    <string name="patches_restore_patch_title">استعادة التحديث السابق؟</string>
+    <string name="patches_restore_patch_body">يُرفع التحديث المثبت الآن جانبًا كنسخة الاحتياطية الوحيدة، ويحل %1$s مكانه.</string>
+    <string name="patches_restore_edit_title">استعادة البيانات المحرّرة السابقة؟</string>
+    <string name="patches_restore_edit_body">يُرفع حفظ التحرير المثبت الآن جانبًا كنسخة الاحتياطية الوحيدة، ويحل %1$s مكانه.</string>
+    <string name="patches_delete_backup_title">حذف هذه النسخة الاحتياطية؟</string>
+    <string name="patches_delete_backup_body">هذا يحرّر %1$s. لا يمكن التراجع.</string>
+    <string name="patches_game_running">اخرج من اللعبة أولًا: لا يمكن استبدال بياناتها وهي تعمل.</string>
+    <string name="patches_removed">أُزيل (معاينة).</string>
+
+    <!-- the import flow -->
+    <string name="patch_import_title">تثبيت تحديث</string>
+    <string name="patch_import_heading">تثبيت تحديث</string>
+    <string name="patch_import_pick_hint">اختر التحديث كما نُزّل، أو المجلد الذي فُكّ إليه. يُفحص المصدر قبل كتابة أي شيء.</string>
+    <string name="patch_import_archive">أرشيف التحديث (.ZIP / .RAR / .7Z)</string>
+    <string name="patch_import_folder">مجلد تحديث مفكوك</string>
+    <string name="patch_import_multipart">مجلد متعدد الأجزاء (الجزء 1)</string>
+    <string name="patch_import_multipart_source">%1$s · %2$d أجزاء</string>
+    <string name="patch_import_folder_default">مجلد التحديث</string>
+    <string name="patch_import_unknown_source">تحديث</string>
+    <string name="patch_import_unknown_name">التحديث</string>
+    <string name="patch_import_source_none">لم يُختر مصدر.</string>
+    <string name="patch_import_source">المصدر: %1$s</string>
+    <string name="patch_import_password_title">كلمة سر الأرشيف</string>
+    <string name="patch_import_password_hint">إذا كان الأرشيف مقفلًا فاكتب كلمة سرّه. تُستخدم لهذا الاستيراد فقط ولا تُحفظ.</string>
+    <string name="patch_import_password_field">كلمة السر (اتركها فارغة إن لم توجد)</string>
+    <string name="patch_import_password_use">استخدم كلمة السر</string>
+    <string name="patch_import_password_skip">بلا كلمة سر</string>
+    <string name="patch_import_scanning">جارٍ فحص المصدر…</string>
+    <string name="patch_import_scanning_hint">يبحث عن حزمة البيانات وحفظ التحرير والملفات التي لا تنتمي إلى أي منهما.</string>
+    <string name="patch_import_ready">جاهز للتثبيت</string>
+    <string name="patch_import_summary_source">%1$s · %2$s</string>
+    <string name="patch_import_focus">استبدال %1$s · سياسة النسخ الاحتياطي: %2$s</string>
+    <string name="patch_import_patch_toggle">تحديث · حزمة بيانات — %1$d CPK، %2$s</string>
+    <string name="patch_import_edit_toggle">بيانات محرّرة · حفظ تحرير — %1$s لاعبين، %2$d فرق</string>
+    <string name="patch_import_advanced">متقدّم  ▸</string>
+    <string name="patch_import_advanced_open">متقدّم  ▾</string>
+    <string name="patch_import_system_toggle">حفظ عام · SYSTEM00000000</string>
+    <string name="patch_import_system_hint">يغيّر حفظ النظام المشترك لكل الأوضاع. اتركه مطفأً إلا إذا ذكر التحديث أنه يحتاجه.</string>
+    <string name="patch_import_system_warning">سيُستبدل الحفظ العام</string>
+    <string name="patch_system_confirm_title">استبدال الحفظ العام؟</string>
+    <string name="patch_system_confirm_body">يحوي SYSTEM00000000 إعدادات وتقدّم كل الأوضاع. تثبيته يستبدلها. تُحفظ نسخة احتياطية، لكن التقدّم لا يُدمج. اتركه مطفأً إلا إذا احتاجه التحديث.</string>
+    <string name="patch_system_confirm_positive">استبدل الحفظ العام</string>
+    <string name="patch_system_confirm_negative">أبقِ حفظي</string>
+    <string name="patch_import_skipped">تُخطّي · %1$d ملفات لا تنتمي إلى أي تحديث (readme.txt، preview.png)</string>
+    <string name="patch_import_no_dpfilelist">لا DpFileList داخل حزمة البيانات: لن ترى اللعبة ملفات CPK الجديدة.</string>
+    <string name="patch_import_peak_title">المساحة القصوى المطلوبة (ليست الحجم النهائي)</string>
+    <string name="patch_import_peak_value">%1$s</string>
+    <string name="patch_import_peak_breakdown">تحضير %1$s + نسخة احتياطية %2$s + ملف مؤقت %3$s. مع احتياطي %4$s.</string>
+    <string name="patch_import_peak_freed"> تُحرَّر النسخة القديمة أولًا: %1$s.</string>
+    <string name="patch_import_low_space">المساحة لا تكفي · المتاح %1$s، والمطلوب %2$s في الذروة. حرّر مساحة، أو اختر «حرّر النسخة القديمة أولًا» عند الاستبدال.</string>
+    <string name="patch_import_nothing">ضع علامة على «تحديث» أو «بيانات محرّرة» لتثبيت شيء.</string>
+    <string name="patch_import_install">تثبيت تحديث</string>
+    <string name="patch_import_busy">عملية تحديث أخرى جارية. انتظر انتهاءها.</string>
+    <string name="patch_import_cancel">إلغاء</string>
+    <string name="patch_import_installing">جارٍ تثبيت التحديث…</string>
+    <string name="patch_import_progress">%1$s  (%2$d%%)</string>
+    <string name="patch_import_stop">إيقاف</string>
+    <string name="patch_import_cancel_title">إيقاف التثبيت؟</string>
+    <string name="patch_import_cancel_body">تُزال النسخة المحضّرة. يبقى التحديث المثبت كما كان، ولا تتغير النسخة الاحتياطية.</string>
+    <string name="patch_import_cancel_keep">تابع التثبيت</string>
+    <string name="patch_import_cancel_stop">أوقف التثبيت</string>
+    <string name="patch_import_result_success">ثُبّت التحديث</string>
+    <string name="patch_import_result_success_body">ثُبّت %1$s. البيانات السابقة في «استعادة السابق».</string>
+    <string name="patch_import_result_cancelled">أُلغي التثبيت</string>
+    <string name="patch_import_result_cancelled_body">لم يتغير شيء. المصدر ما زال حيث تركته.</string>
+    <string name="patch_import_result_failed">فشل التثبيت</string>
+    <string name="patch_import_result_failed_body">توقف الاستيراد: %1$s</string>
+    <string name="patch_import_not_restored">تعذّرت استعادة البيانات السابقة كاملة. استخدم «استعادة السابق» في شاشة التحديثات قبل اللعب، أو استعد من patch-backups.</string>
+    <string name="patch_import_result_corrupt">المصدر تالف</string>
+    <string name="patch_import_result_corrupt_body">تعذّرت قراءة جزء من المصدر. تحقّق من التنزيل أو انقل الملفات إلى الهاتف مجددًا.</string>
+    <string name="patch_import_result_missing_part">جزء مفقود</string>
+    <string name="patch_import_result_missing_part_body">ينقص مجلد المصدر أحد أجزائه. ضع كل الأجزاء في مجلد واحد واختر الجزء 1.</string>
+    <string name="patch_import_result_wrong_title">ليس تحديث PES 2018</string>
+    <string name="patch_import_result_wrong_title_body">هذا المصدر لا يحمل بيانات عنوان PES 2018. تأكد أنك اخترت التحديث، لا إضافة ملعب أو لوحة نتائج.</string>
+    <string name="patch_import_result_no_dpfilelist">بلا DPFILELIST</string>
+    <string name="patch_import_result_no_dpfilelist_body">حزمة البيانات بلا DpFileList، فلن تحمّل اللعبة ملفات CPK الخاصة بها. استخدم حزمة تشمل القائمة.</string>
+    <string name="patch_import_result_no_packages">ليست حزمة Xbox</string>
+    <string name="patch_import_result_no_packages_body">لم تُوجد حزم Xbox 360. استخدم الحزمة كما نُزّلت؛ حزمة PC أو PES 2017 لا تعمل هنا.</string>
+    <string name="patch_import_result_done">تم</string>
+    <string name="patch_import_result_note">ثُبّت في مجلد اللعبة. البيانات السابقة في «استعادة السابق» عندما تُحفظ نسخة احتياطية.</string>
+    <string name="patch_import_badge_installed">مثبّت</string>
+    <string name="patch_import_badge_cancelled">ملغى</string>
+    <string name="patch_import_badge_failed">فشل</string>
+    <string name="patch_import_badge_warning">تحذير</string>
+    <string name="patch_import_backup_keep">احفظ كنسخة احتياطية</string>
+    <string name="patch_import_backup_free">حرّر النسخة القديمة</string>
+    <string name="patch_import_backup_none">بلا نسخة احتياطية</string>
+    <string name="patch_import_help_strip">لا يُكتب شيء قبل «تثبيت تحديث» · الإلغاء يترك اللعبة كما كانت</string>
+    <string name="patch_install_channel">تثبيت التحديث</string>
+    <string name="patch_install_notification_title">تحديث PES 2018</string>
+    <string name="patch_install_phase_preparing">إعداد الاستيراد…</string>
+    <string name="patch_install_phase_scanning">فحص المصدر…</string>
+    <string name="patch_install_phase_staging">نسخ الملفات المختارة…</string>
+    <string name="patch_install_phase_verifying">التحقق من الملفات المحضّرة…</string>
+    <string name="patch_install_phase_swapping">استبدال الملفات المثبتة…</string>
+    <string name="patch_install_phase_cleaning">التنظيف…</string>
+    <string name="patch_install_done">ثُبّت التحديث</string>
+    <string name="patch_import_stopping">الإيقاف بعد الملف الحالي…</string>
+    <!-- revision 10.1: the update check and the About screen -->
+    <string name="check_for_updates">التحقق من التحديثات</string>
+    <string name="update_checking">جارٍ التحقق من التحديثات…</string>
+    <string name="update_up_to_date">أنت على أحدث بنية (بنية %1$d).</string>
+    <string name="update_check_failed">تعذّر التحقق من التحديثات. تحقّق من اتصالك.</string>
+    <string name="update_available_entry">يتوفر تحديث: %1$s</string>
+    <string name="update_prerelease_warning">بنية اختبار: قد تتعطل. أرفق سلسلة البنية عند الإبلاغ.</string>
+    <string name="update_open_page">افتح صفحة الإصدار</string>
+    <string name="update_sha">SHA-256: %1$s</string>
+    <string name="update_no_version">يوجد إصدار أحدث لكن رقم بنيته غير مقروء. افتح صفحة الإصدار.</string>
+
+    <!-- the About screen -->
+    <string name="about_title">حول</string>
+    <string name="about_project">PES 2018 recomp — إعادة ترجمة من المعجبين لـ Pro Evolution Soccer 2018 على Android.</string>
+    <string name="about_source">أُعيدت ترجمته إلى Android</string>
+    <string name="about_by">بواسطة Typhon Lhoucine</string>
+    <string name="about_license">الرخصة</string>
+    <string name="about_not_affiliated">غير مرتبط بشركة Konami. لا تتضمن أي بيانات لعبة.</string>
+    <string name="about_credits">بُني على أعمال سابقة: mw2-recompiled لـ PaulCombal وGuruMachanica (GPL-3.0) قدّم بيئة تشغيل Xbox 360 وهيكل المشغّل الذي اقتبس منه هذا المنفذ، وdzakyraf/pes2017-recomp هو منبع منفذ PES 2017. XenonRecomp لـ hedge-dev؛ وREADME المستودع يحمل القائمة الكاملة.</string>
+    <string name="about_third_party">شعار GitHub: Octicons، رخصة MIT.</string>
+    <string name="about_octicons_license">شعار GitHub (Octicons) — رخصة MIT.\n\nCopyright (c) GitHub, Inc.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</string>
+    <string name="about_row">حول PES 2018 recomp</string>
+</resources>

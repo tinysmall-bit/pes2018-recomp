@@ -98,7 +98,16 @@ int main()
                                  std::to_string(lines.size()));
         if (!lines.empty())
         {
-            Check(lines.front().rfind("[w] ", 0) == 0, "the line keeps its level marker");
+            // A line begins with the stamps, then the marker, then the message
+            // (runtime/log.h, "2026-11-12T07:03:22.123Z 123456.789 [i] what the
+            // caller said"): the marker is kept and is in front of the message,
+            // which is what the launchers' reports search for. It is not the
+            // first thing on the line, and asserting that it was made this check
+            // fail against the format it documents.
+            Check(lines.front().find(" [w] ") != std::string::npos,
+                  "the line keeps its level marker: " + (lines.empty() ? std::string("(none)") : lines.front()));
+            Check(lines.front().find("[w] case-same:") != std::string::npos,
+                  "and the marker is in front of the message");
             Check(lines.front().find("×") == std::string::npos, "the first one carries no count");
         }
         if (lines.size() >= 2)

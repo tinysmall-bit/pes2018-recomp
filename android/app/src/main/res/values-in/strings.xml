@@ -1,0 +1,563 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app_name is set in build.gradle.kts. -->
+    <string name="quit_launcher">KELUAR</string>
+
+    <!-- launcher -->
+    <string name="graphics_driver">Driver grafis</string>
+    <string name="settings">Pengaturan</string>
+    <string name="view_log">Log</string>
+    <string name="close">Tutup</string>
+    <string name="cancel">Batal</string>
+    <string name="reset">Atur ulang</string>
+    <string name="qg_menu">Grafis &amp; performa</string>
+    <string name="qg_title">Grafis &amp; performa</string>
+    <string name="qg_preset">Preset</string>
+    <string name="qg_scene">Resolusi adegan: %1$d%%</string>
+    <string name="qg_scale">Resolusi internal: %1$s (1x = 1280x720; di bawahnya lebih ringan, di atasnya lebih tajam)</string>
+    <string name="qg_fps">Batas laju bingkai: %1$d</string>
+    <string name="qg_msaa">Anti-aliasing (MSAA)</string>
+    <string name="qg_fsr">Peningkatan skala FSR</string>
+    <string name="qg_heat">Turunkan kualitas saat ponsel panas</string>
+    <string name="qg_crowd">Penonton</string>
+    <string name="qg_lowmem">Mode memori rendah (tanpa buffer bayangan)</string>
+    <string name="qg_apply">Terapkan &amp; mulai ulang</string>
+    <string name="qg_note">Pengaturan gambar dibaca saat pertandingan dimulai, jadi menerapkannya akan memulai ulang game (kurang lebih selama memulainya). Simpanan Anda tetap aman.</string>
+    <string name="done">Selesai</string>
+    <string name="share">Bagikan</string>
+    <string name="status_library_missing">Runtime tidak dapat dimuat:\n%1$s</string>
+    <string name="footer">%1$s     ●     Driver: %2$s     ●     Build %3$s, %4$s     ●     PORT FAN TIDAK RESMI. TIDAK BERAFILIASI DENGAN KONAMI. GUNAKAN SALINAN ANDA SENDIRI.</string>
+
+    <!-- installing -->
+    <string name="choose_source">Telusuri penyimpanan ponsel</string>
+    <string name="begin_install">Pasang</string>
+    <string name="no_source">Belum ada yang dipilih.</string>
+    <string name="chosen">Memasang dari:\n%1$s</string>
+    <string name="installing">%1$s  (%2$d%%)</string>
+    <string name="install_done">Berkas game sudah terpasang.</string>
+    <string name="install_failed">Pemasangan tidak selesai:\n%1$s</string>
+    <string name="install_cancelled">Dibatalkan. Yang sudah disalin tetap disimpan, jadi memulai lagi akan melanjutkan dari sana.</string>
+    <string name="install_running_warning">Pemasangan masih berjalan. Keluar sekarang akan menghentikannya; pemasangan bisa dilanjutkan nanti.</string>
+    <string name="no_space">Ruang kosong tidak cukup: %1$s tersedia, dibutuhkan sekitar 7 GB.</string>
+
+    <string name="unknown_reason">tanpa alasan</string>
+    <string name="last_crash">Aplikasi berhenti terakhir kali</string>
+    <string name="log_empty">Belum ada yang dicatat.</string>
+
+    <!-- the log screen is a summary; the log itself is a button away -->
+    <string name="log_none">Tidak ada galat atau peringatan pada sesi ini.</string>
+    <string name="log_counts">%1$d galat, %2$d peringatan</string>
+    <string name="log_where">Sampai di mana:</string>
+    <string name="log_stopped">Sesi terakhir berhenti:</string>
+    <string name="log_more">dan %1$d lagi, dihitung tetapi tidak ditampilkan</string>
+    <string name="log_everything">Seluruh log</string>
+    <string name="log_share_note">Membagikan akan mengirim seluruh log, bukan ringkasan ini.</string>
+
+    <!-- exporting the log and the run's diagnostics -->
+    <string name="log_previous_run">sesi sebelumnya</string>
+    <string name="log_whole_note">Setiap berkas berisi 60 KB terakhir; laporan (Ekspor) memuat semuanya.</string>
+    <string name="diagnostics_export">Ekspor laporan</string>
+    <string name="diagnostics_export_button">EKSPOR DIAGNOSTIK</string>
+    <string name="diagnostics_export_failed">Laporan tidak dapat ditulis: %1$s</string>
+    <string name="diagnostics_note_hint">Apa yang salah? (opsional)</string>
+    <string name="diagnostics_share_subject">Diagnostik PES 2018</string>
+    <string name="advanced_switches_note">Tombol runtime tetap memakai nama PES17_* (lihat docs/switches.md).</string>
+
+    <!-- bringing a file in through the system picker -->
+    <string name="pick_with_files">Pilih dengan aplikasi Files</string>
+    <string name="import_file">Impor</string>
+    <string name="copying_file">Menyalin %1$s (%2$d%%)</string>
+    <string name="import_explained">Aplikasi Files menyerahkan dokumen, bukan jalur, jadi berkas disalin dulu ke aplikasi ini: %1$s sekarang, dan sekitar 7 GB lagi untuk game yang terpasang. %2$s tersedia.\n\nJika ruang sempit, gunakan “Telusuri penyimpanan ponsel” — berkas dibaca di tempatnya.</string>
+    <string name="import_explained_unknown">Aplikasi Files menyerahkan dokumen, bukan jalur, jadi berkas disalin dulu ke aplikasi ini. Citra disk berukuran beberapa gigabita, dan game yang terpasang butuh sekitar 7 GB lagi.\n\nJika ruang sempit, gunakan “Telusuri penyimpanan ponsel” — berkas dibaca di tempatnya.</string>
+    <string name="copying">Menyalin: %1$s</string>
+
+    <!-- the file browser -->
+    <string name="up_one">..  (naik satu tingkat)</string>
+
+    <!-- the driver screen -->
+    <string name="driver_hint">Ponsel Adreno dapat menjalankan driver Turnip dari Mesa, yang sering jauh lebih cepat daripada driver bawaan ponsel, dan kadang menggambar dengan benar hal yang salah pada driver bawaan. Impor berkas zip driver sebagaimana diunduh; berkas itu akan diekstrak ke penyimpanan aplikasi ini.</string>
+    <string name="import_driver">Impor driver (.zip)</string>
+    <string name="driver_system">Driver bawaan ponsel</string>
+    <string name="driver_in_use">Sedang dipakai: %1$s</string>
+    <string name="driver_imported">%1$s diimpor.</string>
+    <string name="driver_bad_zip">Arsip itu tampaknya bukan driver: tidak ada meta.json yang menyebut pustaka di dalamnya.</string>
+    <string name="driver_not_arm64">Driver itu bukan untuk ponsel ini (diperlukan arm64).</string>
+    <string name="download_driver">Unduh driver</string>
+    <string name="driver_source_recommended">Direkomendasikan untuk GPU ini (Turnip, K11MCH1 / StevenMXZ)</string>
+    <string name="driver_source_purple">MrPurple Turnip (terpadu, Android 11+)</string>
+    <string name="driver_downloading">Mengunduh driver…</string>
+    <string name="driver_none_for_gpu">Tidak ada driver yang dapat diunduh untuk GPU ponsel ini: hanya Adreno 6xx, 7xx dan 8xx yang memilikinya.</string>
+    <string name="driver_download_failed">Unduhan gagal. Periksa koneksi lalu coba lagi.</string>
+    <string name="driver_downloaded">%1$s diunduh dan dijadikan driver.</string>
+    <string name="driver_remove">Hapus</string>
+    <string name="driver_removed">Dihapus.</string>
+    <string name="driver_api">Vulkan %1$s, untuk Android API %2$d dan setelahnya</string>
+
+    <!-- settings -->
+    <string name="section_storage">Penyimpanan</string>
+    <string name="storage_computing">Mengukur…</string>
+    <string name="back">◀  Kembali</string>
+    <string name="saves_files">Simpanan</string>
+    <string name="section_saves">Data simpanan</string>
+    <string name="saves_summary">%1$d paket simpanan di %2$s: %3$s</string>
+    <string name="saves_none">Belum ada simpanan di %1$s.</string>
+    <string name="backup_saves">Cadangkan simpanan…</string>
+    <string name="restore_saves">Pulihkan simpanan…</string>
+    <string name="saves_backup_hint">Master League, Become a Legend, data suntingan dan pengaturan, semuanya dalam satu zip yang bisa Anda simpan di mana saja (Downloads, Drive). Salinan juga dibuat otomatis setiap kali Anda memulai dari peluncur; 5 salinan terakhir disimpan. Saat memulihkan, simpanan Anda sekarang disimpan sebagai saves.before-restore-… di sampingnya.</string>
+    <string name="restore_from_file">Dari berkas cadangan…</string>
+    <string name="restore_auto_entry">Otomatis: %1$s</string>
+    <string name="restore_confirm_title">Ganti simpanan Anda?</string>
+    <string name="restore_confirm">Simpanan yang ada di ponsel ini disisihkan (tidak dihapus) dan digantikan oleh simpanan dari cadangan.</string>
+    <string name="restore">Pulihkan</string>
+    <string name="backup_done">%1$d berkas dicadangkan.</string>
+    <string name="restore_done">%1$d berkas dipulihkan.</string>
+    <string name="backup_failed">Pencadangan gagal: %1$s</string>
+    <string name="restore_failed">Pemulihan gagal: %1$s</string>
+    <string name="restore_game_running">Keluar dari game dulu: simpanannya tidak dapat diganti saat game berjalan.</string>
+    <string name="storage_line">%1$s: %2$s</string>
+    <string name="clear_shaders">Hapus cache shader</string>
+    <string name="clear_logs">Hapus log</string>
+    <string name="shaders_cleared">Cache shader dihapus. Shader akan dibangun lagi saat Anda bermain.</string>
+    <string name="logs_cleared">Log dihapus.</string>
+
+    <!-- split-screen (a physical controller means a second player) -->
+
+    <!-- shader prewarming -->
+
+    <!-- network play -->
+
+    <!-- self-update -->
+    <string name="update_title">Pembaruan tersedia: %1$s</string>
+    <string name="update_message">Pemasangan ini adalah build %1$d, rilis tersebut membawa build %2$d.\n\nBuka halaman rilis dan pasang APK-nya di atas yang ini — tanpa mencopot pemasangan, tanpa kehilangan data.</string>
+    <string name="update_download">Unduh &amp; pasang</string>
+    <string name="update_downloading">Mengunduh pembaruan…</string>
+    <string name="update_failed">Unduhan gagal. Buka halaman rilis saja.</string>
+    <string name="open_page">Halaman rilis</string>
+    <string name="skip_version">Lewati versi ini</string>
+
+    <!-- in the game -->
+    <string name="menu">Menu</string>
+    <string name="paused">Jeda</string>
+    <string name="resume">Lanjutkan</string>
+    <string name="edit_controls">Sunting kontrol</string>
+    <string name="edit_controls_short">Sunting</string>
+    <string name="hide_touch_controls">Sembunyikan kontrol layar</string>
+    <string name="show_touch_controls">Tampilkan kontrol layar</string>
+    <string name="disable_gamepad">Abaikan controller fisik</string>
+    <string name="enable_gamepad">Gunakan controller fisik</string>
+    <string name="quit">Keluar</string>
+    <string name="quit_explained">Game berakhir sekarang. Apa pun yang belum disimpan oleh game akan hilang.</string>
+    <string name="cannot_start">Game tidak dapat dimulai</string>
+    <string name="error_library">Pustaka runtime tidak dapat dimuat:\n%1$s</string>
+    <string name="error_not_installed">Berkas game belum terpasang. Pasang dulu dari peluncur.</string>
+    <string name="error_start">Runtime tidak dapat dimulai. Rinciannya ada di log.</string>
+
+    <!-- the run's own notification, which is there so the process is not the
+         first thing the system reclaims (GameService.kt) -->
+    <string name="run_channel">Sebuah game sedang berjalan</string>
+    <string name="run_working">Berjalan. Keluar dari aplikasi tidak mengakhiri game.</string>
+
+    <!-- editing the pad -->
+    <string name="edit_pick_one">Sentuh kontrol untuk memilihnya. Geser untuk memindahkan, cubit untuk mengubah ukuran.</string>
+    <string name="edit_selected">%1$s — geser untuk memindahkan, cubit untuk mengubah ukuran</string>
+    <string name="edit_hint">Kontrol tersembunyi ditampilkan samar di sini agar bisa diaktifkan lagi.</string>
+    <string name="size">Ukuran</string>
+    <string name="opacity">Ketebalan</string>
+    <string name="shown">Ditampilkan</string>
+    <string name="toggle">Tetap turun</string>
+    <string name="snap">Rapatkan</string>
+    <string name="reset_one">Atur ulang ini</string>
+    <string name="reset_all">Atur ulang semua</string>
+    <string name="reset_all_explained">Setiap kontrol kembali ke tempat awalnya, pada ukuran aslinya.</string>
+
+    <!-- identity -->
+    <string name="wordmark">PES18 Recompiled for Android</string>
+    <string name="disclaimer">PORT FAN TIDAK RESMI. TIDAK BERAFILIASI DENGAN KONAMI. GUNAKAN SALINAN ANDA SENDIRI.</string>
+    <string name="detail_default_title">MENU UTAMA</string>
+    <string name="detail_default_text">Pilih satu entri: rinciannya muncul di sini, dan memilihnya langsung dijalankan.</string>
+
+    <string name="version_tag">%1$s \u00b7 build %2$d \u00b7 EROPA</string>
+    <string name="install_and_play">PASANG &amp; MULAI</string>
+
+    <!-- main menu entries -->
+    <string name="play">MULAI PERTANDINGAN</string>
+    <string name="entry_patches">PATCH</string>
+    <string name="entry_select_folder">PILIH FOLDER GAME</string>
+    <string name="entry_install">PASANG DARI CITRA DISK</string>
+    <string name="entry_settings">PENGATURAN</string>
+    <string name="direct_launch">Langsung mulai saat aplikasi dibuka</string>
+    <string name="select_folder_hint">Aplikasi mencari game di ponsel ini terlebih dahulu. Jika tidak menemukannya, arahkan ke folder yang berisi berkas PES 2018 Anda (default.xex dan arsip .cpk). Jika Android belum mengizinkan aplikasi membaca bagian penyimpanan itu, aplikasi akan memintanya dulu.</string>
+    <string name="settings_hint">Gambar, performa, kontrol dan berkas game untuk port ini.</string>
+    <string name="patches_menu_hint">Pak data, data suntingan dan versi sebelumnya; dipasang di samping game.</string>
+    <string name="install_game">Pasang berkas game</string>
+    <string name="install_hint">Arahkan ke citra disk (.iso) dari salinan PES 2018 milik Anda, atau ke folder tempat berkasnya diekstrak (default.xex dan arsip .cpk). Hanya berkas yang dibutuhkan game yang disalin ke penyimpanan aplikasi ini; diperlukan ruang kosong sekitar 7 GB.</string>
+    <string name="status_not_installed">Belum ada data game.\n\nAplikasi ini tidak berisi data game. Mulai untuk memasang salinan Anda sendiri, atau arahkan aplikasi ke folder tempat berkasnya diekstrak.</string>
+    <string name="status_ready">Siap bertanding.\nFolder game: %1$s</string>
+    <string name="status_ready_auto">Siap bertanding. Berkas game ditemukan di ponsel ini:\n%1$s</string>
+    <string name="status_folder_missing">Folder game yang dipilih hilang atau tidak terbaca:\n%1$s\n\nPilih lagi.</string>
+    <string name="status_needs_access">Folder game sudah ditetapkan, tetapi Android belum memberi aplikasi izin membacanya:\n%1$s</string>
+
+    <!-- choosing the game folder -->
+    <string name="pick_folder">Salin folder game hasil ekstrak (tanpa izin)</string>
+    <string name="folder_title">Folder game</string>
+    <string name="folder_no_xex">Folder itu tidak memiliki default.xex. Pilih folder yang berisi default.xex dan berkas .cpk.</string>
+    <string name="folder_found_inside">Game ditemukan satu tingkat di dalam:\n%1$s</string>
+    <string name="folder_wrong_game">default.xex ini bukan executable PES 2018 (Eropa) yang direkompilasi menjadi aplikasi ini. Mungkin tidak berjalan.</string>
+    <string name="folder_use_anyway">Tetap gunakan</string>
+    <string name="folder_use_here">Gunakan folder ini</string>
+    <string name="folder_set">Game akan berjalan dari:\n%1$s\n\nSimpanan dan cache disimpan di folder induknya.</string>
+    <string name="folder_unreadable_path">Android menyerahkan folder ini sebagai dokumen, bukan jalur, jadi game tidak dapat dijalankan dari tempatnya.</string>
+    <string name="folder_import_explained">Salin %1$s berkas game (default.xex, arsip .cpk) ke dalam aplikasi? %2$s tersedia.</string>
+    <string name="access_title">Perlu akses penyimpanan</string>
+    <string name="access_explained">Game membaca berkasnya lewat jalur, dan Android hanya mengizinkan aplikasi melakukannya di luar foldernya sendiri setelah Anda mengizinkan “Akses semua berkas”. Izinkan di layar berikutnya, lalu kembali: folder yang Anda pilih akan diingat.\n\nAtau salin berkasnya ke dalam aplikasi; itu tidak perlu izin tetapi memakai ruang dua kali.</string>
+    <string name="allow_storage">Izinkan akses penyimpanan</string>
+    <string name="copy_instead">Salin ke dalam aplikasi</string>
+    <string name="storage_granted">Akses penyimpanan: diizinkan</string>
+    <string name="storage_not_granted">Akses penyimpanan: tidak diizinkan (diperlukan untuk berjalan dari folder di luar aplikasi)</string>
+    <string name="storage_explained">Android hanya mengizinkan aplikasi membaca berkas di luar foldernya sendiri setelah Anda mengizinkannya. Tanpa itu, letakkan citra disk di Android/data/%1$s/files dan pilih dari sana.</string>
+    <string name="use_this_folder">Gunakan folder ini</string>
+
+    <!-- settings tabs and sections -->
+    <string name="tab_graphics">GRAFIS &amp; PERFORMA</string>
+    <string name="tab_performance">PERFORMA</string>
+    <string name="tab_controls">KONTROL &amp; SUARA</string>
+    <string name="tab_advanced">LANJUTAN</string>
+    <string name="tab_files">BERKAS GAME</string>
+    <string name="section_preset">Preset kualitas</string>
+    <string name="section_display">Tampilan</string>
+    <string name="section_image_quality">Kualitas gambar</string>
+    <string name="section_frame_rate">Laju bingkai</string>
+    <string name="section_thermal">Panas &amp; baterai</string>
+    <string name="section_rendering">Rendering</string>
+    <string name="section_memory">Memori &amp; pemuatan</string>
+    <string name="section_experiments">Eksperimen (untuk memburu bug)</string>
+    <string name="experiments_hint">Untuk ponsel dengan bug gambar, misalnya kilatan hitam atau pemain hitam. Ubah satu per satu, mulai ulang game, mainkan satu pertandingan, lalu tangkap (CAPTURE) dengan apa yang Anda lihat. Kembalikan jika tidak membantu. Berlaku pada permulaan berikutnya.</string>
+    <string name="arena_hint">Ukuran arena bingkai dalam MB. Ponsel dengan memori besar memakai yang besar secara bawaan; ukuran lebih kecil adalah yang dipakai ponsel yang gambarnya tampak benar.</string>
+    <string name="arena_auto">Otomatis</string>
+    <string name="exp_legacy">Jalur render klasik</string>
+    <string name="exp_legacy_hint">Menggambar dengan render pass dan state yang dipanggang, seperti ponsel lama, alih-alih dynamic rendering.</string>
+    <string name="exp_no_table">Lewati pass tabel warna</string>
+    <string name="exp_no_table_hint">Menampilkan bingkai tanpa tabel warna tampilan game.</string>
+    <string name="exp_bc_hw">Dekode tekstur perangkat keras di Adreno</string>
+    <string name="exp_bc_hw_hint">Membiarkan GPU mendekode tekstur BC sendiri alih-alih CPU. Bawaan mati di Qualcomm karena kedipan lama.</string>
+    <string name="exp_dynamic_depth">State kedalaman per-draw di Adreno</string>
+    <string name="exp_dynamic_depth_hint">Menyetel kedalaman, stensil dan culling per draw alih-alih memasukkannya ke pipeline (bawaan Qualcomm: dipanggang).</string>
+    <string name="exp_sync_large">Kompilasi pipeline besar di dalam bingkai</string>
+    <string name="exp_sync_large_hint">Eksperimental, bawaan mati. Mungkin membangun pipeline draw besar yang terhalang pada bingkai yang membutuhkannya, dengan tempo dan batas per sesi, dan menyerah jika pembangunan terlalu lama. Berlaku pada permulaan berikutnya.</string>
+    <string name="section_testing">Pengujian</string>
+    <string name="section_developer">Pengembang</string>
+    <string name="developer_tools">Alat pengembang</string>
+    <string name="developer_tools_hint">Menampilkan alat khusus debug saat bertanding: tombol CAPTURE, tombol REC MACRO di samping Menu, pemutaran makro di menu jeda, kartu detail dan konsol HUD, serta opsi uji di bawah. Biarkan mati untuk bermain.</string>
+    <string name="section_hud">HUD performa</string>
+    <string name="hud_off">Mati</string>
+    <string name="hud_minimal">Minimal</string>
+    <string name="hud_normal">Normal</string>
+    <string name="hud_complete">Lengkap</string>
+    <string name="hud_level_hint">Angka di sudut kiri atas saat bertanding. Minimal: bingkai per detik. Normal: menambah waktu bingkai dan suhu. Lengkap: menambah CPU, memori dan tekstur di baris kedua. Juga saat bertanding: jeda lalu pilih “HUD performa”.</string>
+    <string name="hud_menu">HUD performa</string>
+    <string name="button_style">Label tombol</string>
+    <string name="button_style_playstation">PlayStation (\u2715 \u25CB \u25A1 \u25B3)</string>
+    <string name="button_style_xbox">Xbox (A B X Y)</string>
+    <string name="arrange_controls">Atur kontrol layar</string>
+    <string name="arrange_controls_hint">Geser kontrol untuk memindahkan, cubit atau pakai penggeser ukuran untuk mengubah ukurannya, dan sembunyikan yang tidak Anda pakai. Kontrol yang dijatuhkan di atas kontrol lain akan menyingkir. Juga saat bertanding: jeda lalu pilih “Sunting kontrol”.</string>
+    <string name="arrange_hint">Sentuh kontrol untuk memilihnya</string>
+    <string name="advanced_warning">Untuk mengutak-atik dan mengatasi masalah. Bawaan cocok untuk sebagian besar ponsel; tab Grafis dan Performa mencukupi perubahan yang umum.</string>
+    <string name="settings_help_strip">Setiap perubahan langsung disimpan dan berlaku saat pertandingan berikutnya dimulai. Tekan Kembali untuk kembali ke menu.</string>
+    <string name="preset_label">Preset: %1$s</string>
+    <string name="preset_low">Rendah</string>
+    <string name="preset_medium">Sedang</string>
+    <string name="preset_high">Tinggi</string>
+    <string name="preset_custom">Khusus</string>
+    <string name="preset_detected">Ponsel ini tampak seperti %1$s (%2$s; %3$s, %4$d inti cepat pada %5$d MHz, %6$.1f GB). Preset menyetel kualitas render, aturan panas dan beban GPU, multisampling, FSR, batas laju bingkai dan mode memori rendah; ubah salah satunya setelahnya dan preset akan terbaca Khusus.</string>
+    <string name="preset_gpu_unknown">GPU tidak dikenal</string>
+    <string name="section_sound">Suara</string>
+    <string name="section_controls">Kontrol</string>
+    <string name="section_files">Berkas game</string>
+    <string name="resolution">Resolusi tampilan: %1$d%%</string>
+    <string name="resolution_hint">Berapa banyak piksel yang digambar di layar, sebagai bagian dari layar itu. Tampilan akan memperbesar hasilnya. PES menggambar pada 1280\u00d7720 tetap, jadi ini terutama menukar ketajaman dengan baterai.</string>
+    <string name="render_scale">Pengali render internal: %1$s</string>
+    <string name="render_scale_hint">Ukuran sebenarnya pertandingan digambar, sebagai kelipatan 1280\u00d7720 konsol: 0.75x adalah 960\u00d7540, 1.25x adalah 1600\u00d7900, 1.75x adalah 2240\u00d71260. Lebih tinggi lebih tajam dan lebih membebani GPU; 1x kecuali ponsel punya sisa tenaga.</string>
+    <string name="bc_fallback_label">Fallback tekstur BC</string>
+    <string name="bc_fallback_auto">Otomatis</string>
+    <string name="bc_fallback_off">Mati</string>
+    <string name="bc_fallback_on">Nyala</string>
+    <string name="bc_fallback_hint">Apa yang dilakukan pada tekstur BC1\u2013BC5 (lapangan, kostum dan penonton). Otomatis memakai sampling GPU sendiri di tempat yang bekerja dan mendekode di perangkat lunak di tempat yang tidak; Nyala selalu mendekode di perangkat lunak (lebih ringan untuk GPU, lebih banyak memori); Mati selalu memakai sampling GPU, kecuali untuk format yang sama sekali tidak dapat disampling. Gambarnya sama pada semua pilihan; hanya kecepatan dan memori yang berubah.</string>
+    <string name="msaa">Tepi halus (multisampling)</string>
+    <string name="msaa_hint">Mencegah garis lapangan tipis terputus menjadi garis putus-putus. Murah di sebagian besar ponsel; matikan jika pertandingan tersendat.</string>
+    <string name="prefer_60">Kunci tampilan pada 60 Hz</string>
+    <string name="prefer_60_hint">Bingkai konsol adalah bingkai 60 Hz. Mengunci menghindari tempo tidak rata dan menghemat baterai pada layar 90/120 Hz.</string>
+    <string name="scene_scale">Kualitas render pertandingan: %1$d%%</string>
+    <string name="ball_scale">Ukuran bola: %1$d%%</string>
+    <string name="ball_scale_hint" formatted="false">Menggambar bola pertandingan sebesar ini agar lebih mudah diikuti di layar kecil. 100% adalah ukuran aslinya.</string>
+    <string name="scene_scale_hint" formatted="false">Seberapa besar adegan 3D digambar sebelum direntangkan ke bingkai. 75% adalah bawaan: sekitar 44% piksel lebih sedikit untuk gambar yang tidak bisa dibedakan sebagian besar pemain. Naikkan ke 100% di ponsel yang kuat.</string>
+    <string name="heat_scale">Turunkan kualitas saat panas</string>
+    <string name="heat_scale_hint" formatted="false">Kualitas render pertandingan di atas menjadi batas tertinggi gambar digambar. Saat Android melaporkan ponsel memanas (sedang, berat, kritis), gambar diturunkan hingga 50% sebelum GPU diturunkan performanya, lalu dinaikkan lagi ketika dingin. Perubahan ditahan beberapa detik; satu perubahan tampak sebagai adegan yang digambar ulang sesaat.</string>
+    <string name="load_scale">Turunkan kualitas saat GPU tertinggal</string>
+    <string name="load_scale_hint">Menurunkan gambar setahap ketika render pass memakan waktu terlalu lama untuk bingkai dan menaikkannya lagi saat ada ruang. Yang dilihat hanya waktu pass GPU, yang pada Snapdragon 865 bukan penyebab pertandingan lambat, jadi jarang bekerja di sana. Eksperimental.</string>
+    <string name="perf_hint">Petunjuk performa sistem</string>
+    <string name="perf_hint_hint">Memberi tahu Android berapa lama setiap bingkai agar CPU dan GPU dapat dinaikkan atau diturunkan. Tidak berpengaruh pada ponsel yang menolaknya, seperti Snapdragon 865 di Android 13; matikan jika ponsel lebih panas karenanya.</string>
+    <string name="crowd">Penonton stadion</string>
+    <string name="crowd_hint">Mati membuat tribun kosong dan menghemat pekerjaan renderer dan GPU untuk menggambar penonton, sehingga ponsel sedikit lebih dingin saat bertanding. Game tetap menganimasikannya. Berlaku saat game dimulai berikutnya.</string>
+    <string name="fsr">Peningkatan skala lebih tajam (FSR)</string>
+    <string name="black_guard">Penjaga bingkai hitam (eksperimental)</string>
+    <string name="black_guard_hint">Untuk ponsel yang gambarnya berkedip hitam pada setiap bingkai ketiga: bingkai hitam tunggal diganti dengan bingkai sebelumnya. Membaca setiap bingkai kembali, jadi mengorbankan kecepatan. Berlaku pada permulaan game berikutnya.</string>
+    <string name="fsr_hint">Memakai pass peningkatan skala dan penajaman AMD FSR alih-alih perentangan biasa. Mengorbankan beberapa bingkai di ponsel yang panas.</string>
+    <string name="frame_gen">Pembuatan bingkai (30 ke 60)</string>
+    <string name="frame_gen_hint">Game menggambar 30 bingkai per detik dan satu bingkai buatan di antara setiap dua bingkai mengisi celahnya, sehingga layar 60 Hz tetap halus dengan sekitar separuh kerja dan panas. Gerakan cepat bisa tampak lembut. Saat aktif, batas 30 fps dipasang.</string>
+    <string name="fsr_sharp">Ketajaman: %1$.1f</string>
+    <string name="widescreen">Layar lebar (isi layar)</string>
+    <string name="widescreen_hint">Melebarkan kamera game sesuai bentuk ponsel dan mengisi seluruh layar alih-alih menampilkan bilah hitam di sisi. Menu dan bilah skor direntangkan ke samping. Berlaku saat permulaan berikutnya.</string>
+    <string name="stretch_to_screen">Rentangkan ke Layar (tablet)</string>
+    <string name="stretch_to_screen_hint">Mengisi seluruh layar pada bentuk apa pun -- 4:3 atau 16:10 tablet maupun panel lebar ponsel -- alih-alih meninggalkan bilah hitam di sisi. Kamera diberi aspek layar itu sendiri, jadi lapangan tetap proporsional dan gambar tidak gepeng; menu dan bilah skor game ikut meregang bersama bingkai. Layar lebar tetap menjadi tombol terpisah untuk ponsel yang hanya perlu melebarkan. Berlaku saat permulaan berikutnya.</string>
+    <string name="fps_limit">Batas laju bingkai: %1$d FPS</string>
+    <string name="fps_limit_off">Batas laju bingkai: mati (60 FPS)</string>
+    <string name="fps_limit_hint">Melepaskan pertandingan dari tempo 60 Hz dan membatasinya pada jumlah bingkai per detik ini. Lebih rendah lebih dingin dan lebih tahan lama. Di layar 60 Hz, 30 memberi gerakan paling rata; 35 sampai 55 bisa tersendat.</string>
+    <string name="low_memory">Mode memori rendah</string>
+    <string name="low_memory_hint">Melewati buffer bayangan vertex yang besar. Gunakan pada ponsel 6 GB atau kurang, atau jika pertandingan dihentikan di latar belakang.</string>
+    <string name="texture_budget_auto">Memori tekstur: dipilih untuk ponsel ini</string>
+    <string name="texture_budget">Memori tekstur: %1$d MB</string>
+    <string name="texture_hint">Berapa banyak yang boleh disimpan cache tekstur sebelum melepaskan tekstur yang jarang digambar. Jika dibiarkan, runtime memilih angka dari memori ponsel ini.</string>
+    <string name="prewarm_all">Kompilasi semua shader saat boot</string>
+    <string name="prewarm_all_hint">Mengompilasi setiap pipeline yang tercatat sebelum layar judul alih-alih saat bermain. Boot memakan beberapa menit pada cache kosong, tetapi pertandingan bebas dari tersendat shader setelahnya.</string>
+    <string name="show_stats">Tampilkan penghitung FPS</string>
+    <string name="hide_stats">Sembunyikan bingkai per detik</string>
+    <string name="audio_on">Suara</string>
+    <string name="touch_controls">Kontrol layar</string>
+    <string name="use_gamepad">Gunakan controller fisik</string>
+    <string name="gamepad_p2">Controller fisik adalah pemain 2 (pengujian)</string>
+    <string name="gamepad_p2_hint">Kontrol sentuh tetap pemain 1; controller fisik pertama mengendalikan pemain 2. Berlaku saat pertandingan dimulai.</string>
+    <string name="gamepad_hint">Matikan untuk mengabaikan controller sepenuhnya. Sebagian ponsel melaporkan aksesori sebagai gamepad dengan stik yang tidak di tengah, sehingga pemain berlari sendiri.</string>
+    <string name="vibration">Getaran</string>
+    <string name="edit_controls_where">Pad layar disunting saat bertanding: jeda lalu pilih “Sunting kontrol”.</string>
+    <string name="forget_install">Lupakan folder game</string>
+    <string name="forget_explained">Berkas tetap ada di ponsel; aplikasi berhenti memakainya, dan folder baru dapat dipilih. Jika berkasnya masih di tempat yang aplikasi telusuri, aplikasi akan menemukannya sendiri.</string>
+    <string name="paths_line">Folder game:\n%1$s</string>
+    <string name="paths_none">Belum ada folder game yang dipilih.</string>
+
+    <!-- controller macros -->
+    <string name="macro_record">Rekam makro controller</string>
+    <string name="macro_stop_record">Hentikan perekaman</string>
+    <string name="macro_play">Putar makro</string>
+    <string name="macro_stop_play">Hentikan makro</string>
+    <string name="macro_recording">Merekam controller… tekan STOP REC untuk selesai.</string>
+    <string name="macro_saved">%1$d peristiwa disimpan sebagai “%2$s”.</string>
+    <string name="macro_nothing">Tidak ada yang direkam: tekan sesuatu pada controller dulu.</string>
+    <string name="macro_none">Belum ada makro yang direkam.</string>
+    <string name="macro_done">Makro: %1$s</string>
+
+    <string name="macro_name_title">Beri nama makro ini</string>
+    <string name="macro_name_hint">Nama makro</string>
+    <string name="macro_existing">Sudah tersimpan: %1$s</string>
+    <string name="macro_save">Simpan</string>
+
+    <!-- capture button -->
+    <string name="capture_started">Penangkapan dimulai: mainkan, dan tekan STOP saat masalahnya terjadi.</string>
+    <string name="capture_stop_title">Simpan tangkapan</string>
+    <string name="capture_name_hint">Nama (misalnya kedip-mulai)</string>
+    <string name="capture_note_hint">Apa yang salah?</string>
+    <string name="capture_save">Simpan</string>
+    <string name="capture_discard">Buang</string>
+    <string name="capture_saving">Menyimpan…</string>
+    <string name="captures_title">Tangkapan</string>
+    <string name="captures_open">Kelola tangkapan</string>
+    <string name="captures_hint">Ketuk tangkapan untuk membagikannya, menyimpannya ke folder Downloads, atau menghapusnya. Tekan lama untuk menghapus. Setiap tangkapan adalah folder berisi log, pengaturan, laporan mesin dan tampilan serta bingkai layar.</string>
+    <string name="captures_none">Belum ada tangkapan. Aktifkan Pengaturan &gt; Lanjutan &gt; Alat pengembang, lalu tekan CAPTURE saat bertanding.</string>
+    <string name="captures_summary">%1$d tangkapan, %2$s</string>
+    <string name="captures_row">%1$s, %2$d berkas</string>
+    <string name="captures_save_folder">Simpan ke Downloads</string>
+    <string name="captures_saved_to">Disimpan ke %1$s</string>
+    <string name="captures_save_failed">Tidak dapat membuat atau menyimpan zip.</string>
+    <string name="captures_delete">Hapus</string>
+    <string name="captures_delete_one">Hapus tangkapan ini dari ponsel?</string>
+    <string name="captures_clear_all">Hapus semua tangkapan</string>
+    <string name="captures_clear_all_body">Setiap tangkapan di ponsel akan dihapus. Yang sudah Anda bagikan atau simpan di tempat lain tidak tersentuh.</string>
+    <string name="capture_saved_title">Tangkapan disimpan</string>
+    <string name="capture_saved_body">Disimpan sebagai captures/%1$s. Bagikan untuk mengirim semua isi folder (log, pengaturan, laporan mesin dan tampilan, bingkai layar) dalam satu zip.</string>
+    <string name="capture_share">Bagikan</string>
+    <string name="capture_saved">Disimpan: captures/%1$s. Beri tahu Claude namanya.</string>
+    <string name="capture_failed">Penangkapan gagal: %1$s</string>
+
+    <!-- PATCHES -->
+    <string name="patches_title">Patch</string>
+    <string name="patches_header_title">PATCH</string>
+    <string name="patches_header_ready">PATCH DAN DATA SUNTINGAN TERPASANG</string>
+    <string name="patches_header_patch_only">PATCH TERPASANG</string>
+    <string name="patches_header_edit_only">DATA SUNTINGAN TERPASANG</string>
+    <string name="patches_header_empty">TIDAK ADA PATCH ATAU DATA SUNTINGAN</string>
+    <string name="patches_header_no_game">TIDAK ADA FOLDER GAME</string>
+    <string name="patches_header_game">Folder game:\n%1$s</string>
+    <string name="patches_header_no_game_body">Pilih folder game sebelum patch dapat dipasang.</string>
+    <string name="patches_header_system">SIMPANAN GLOBAL · %1$s</string>
+    <string name="patches_system_untouched">tidak tersentuh</string>
+    <string name="patches_system_updated">diperbarui oleh patch</string>
+    <string name="patches_preview_note">Angka ini dibaca dari folder game. Cadangan adalah slot sebelumnya yang diganti nama, disimpan di patch-backups agar tidak ditimpa runtime maupun cadangan simpanan.</string>
+    <string name="patches_working">MEMPERBARUI FOLDER GAME…</string>
+    <string name="patches_help_strip">DIBACA DARI FOLDER GAME · DATA TERPASANG DAN SATU CADANGAN PER SLOT</string>
+    <string name="patches_section_patch">PATCH</string>
+    <string name="patches_section_edited">DATA SUNTINGAN</string>
+    <string name="patches_section_restore">PULIHKAN SEBELUMNYA</string>
+
+    <string name="patches_status_installed">TERPASANG</string>
+    <string name="patches_status_incomplete">TIDAK LENGKAP</string>
+    <string name="patches_status_none">TIDAK TERPASANG</string>
+    <string name="patches_patch_none_name">Tanpa pak data</string>
+    <string name="patches_edit_none_name">Tanpa simpanan suntingan</string>
+    <string name="patches_patch_none">Belum ada pak data terpasang. PASANG PATCH membuka alur impor.</string>
+    <string name="patches_patch_incomplete">TIDAK LENGKAP · Pak data kehilangan berkas. GANTI, atau hapus dan pakai game apa adanya.</string>
+    <string name="patches_patch_hint">Pak data berada di folder game. PULIHKAN mengembalikan yang sebelumnya.</string>
+    <string name="patches_edit_none">Belum ada simpanan suntingan terpasang. DATA SUNTINGAN adalah simpanan suntingan, bukan simpanan sistem.</string>
+    <string name="patches_edit_incomplete">TIDAK LENGKAP · Simpanan suntingan kehilangan berkas. GANTI, atau hapus.</string>
+    <string name="patches_edit_hint">EDIT00000000 · bukan SYSTEM00000000</string>
+    <string name="patches_patch_meta">%1$s · dipasang %2$s</string>
+    <string name="patches_patch_stats">%1$d CPK · %2$s · %3$d entri</string>
+    <string name="patches_edit_meta">%1$s · dipasang %2$s</string>
+    <string name="patches_edit_stats">v%1$d · %2$s pemain · %3$d tim · %4$s</string>
+
+    <string name="patches_replace">GANTI</string>
+    <string name="patches_restore">PULIHKAN</string>
+    <string name="patches_remove_patch">HAPUS PATCH</string>
+    <string name="patches_remove_edit">HAPUS DATA SUNTINGAN</string>
+    <string name="patches_restore_patch">PULIHKAN PATCH</string>
+    <string name="patches_restore_edit">PULIHKAN DATA SUNTINGAN</string>
+    <string name="patches_delete_backup">HAPUS CADANGAN</string>
+    <string name="patches_no_backup">Tidak ada cadangan di slot ini</string>
+    <string name="patches_backup_hint">Cadangan adalah slot sebelumnya yang diganti nama, bukan salinan kedua. Satu disimpan per slot; menghapusnya membebaskan ruangnya.</string>
+    <string name="patches_backup_none">Belum ada cadangan. Cadangan muncul saat patch atau simpanan suntingan diganti.</string>
+    <string name="patches_backup_meta">%1$s · %2$s</string>
+
+    <string name="patches_replace_patch_title">Ganti PATCH?</string>
+    <string name="patches_replace_edit_title">Ganti DATA SUNTINGAN?</string>
+    <string name="patches_replace_body">Berkas baru disalin ke staging dulu, jadi ruang puncak mencakup staging, cadangan dan bagian sumber. Apa yang harus terjadi pada %1$s?\n\nSIMPAN SEBAGAI CADANGAN: data yang terpasang sekarang pindah ke PULIHKAN SEBELUMNYA.\nBEBASKAN CADANGAN LAMA DULU: cadangan yang ada dihapus sebelum staging, lalu data yang terpasang sekarang dipertahankan.\nTANPA CADANGAN: data yang terpasang sekarang dibuang.</string>
+    <string name="patches_keep_backup">SIMPAN SEBAGAI CADANGAN</string>
+    <string name="patches_keep_backup_note">Data yang terpasang sekarang pindah ke PULIHKAN SEBELUMNYA.</string>
+    <string name="patches_free_old">BEBASKAN CADANGAN LAMA DULU</string>
+    <string name="patches_free_old_note">Hapus cadangan yang ada, lalu pertahankan data yang terpasang sekarang.</string>
+    <string name="patches_no_backup_option">TANPA CADANGAN</string>
+    <string name="patches_no_backup_note">Buang data yang terpasang sekarang. Tidak dapat dipulihkan.</string>
+    <string name="patches_remove_patch_title">Hapus patch?</string>
+    <string name="patches_remove_patch_body">Pak data yang terpasang dihapus dari folder game. Game masih dapat dimulai dalam keadaannya sendiri.</string>
+    <string name="patches_remove_patch_backup">Pak data yang terpasang dihapus dari folder game. Salinan di PULIHKAN SEBELUMNYA tetap disimpan.</string>
+    <string name="patches_remove_edit_title">Hapus data suntingan?</string>
+    <string name="patches_remove_edit_body">Simpanan suntingan dihapus dari folder game.</string>
+    <string name="patches_remove_edit_backup">Simpanan suntingan dihapus dari folder game. Salinan di PULIHKAN SEBELUMNYA tetap disimpan.</string>
+    <string name="patches_restore_patch_title">Pulihkan patch sebelumnya?</string>
+    <string name="patches_restore_patch_body">Patch yang terpasang sekarang disisihkan sebagai satu-satunya cadangan, dan %1$s menggantikannya.</string>
+    <string name="patches_restore_edit_title">Pulihkan data suntingan sebelumnya?</string>
+    <string name="patches_restore_edit_body">Simpanan suntingan yang terpasang sekarang disisihkan sebagai satu-satunya cadangan, dan %1$s menggantikannya.</string>
+    <string name="patches_delete_backup_title">Hapus cadangan ini?</string>
+    <string name="patches_delete_backup_body">Ini membebaskan %1$s. Tidak dapat dibatalkan.</string>
+    <string name="patches_game_running">Keluar dari game dulu: datanya tidak dapat diganti saat game berjalan.</string>
+    <string name="patches_removed">Dihapus (pratinjau).</string>
+
+    <!-- the import flow -->
+    <string name="patch_import_title">Pasang patch</string>
+    <string name="patch_import_heading">PASANG PATCH</string>
+    <string name="patch_import_pick_hint">Pilih patch sebagaimana diunduh, atau folder tempatnya diekstrak. Sumber dipindai sebelum apa pun ditulis.</string>
+    <string name="patch_import_archive">ARSIP PATCH (.ZIP / .RAR / .7Z)</string>
+    <string name="patch_import_folder">FOLDER PATCH HASIL EKSTRAK</string>
+    <string name="patch_import_multipart">FOLDER MULTI-BAGIAN (BAGIAN 1)</string>
+    <string name="patch_import_multipart_source">%1$s · %2$d bagian</string>
+    <string name="patch_import_folder_default">folder patch</string>
+    <string name="patch_import_unknown_source">patch</string>
+    <string name="patch_import_unknown_name">patch tersebut</string>
+    <string name="patch_import_source_none">Belum ada sumber dipilih.</string>
+    <string name="patch_import_source">Sumber: %1$s</string>
+    <string name="patch_import_password_title">Kata sandi arsip</string>
+    <string name="patch_import_password_hint">Jika arsip ini terkunci, ketik kata sandinya. Kata sandi hanya dipakai untuk impor ini dan tidak disimpan.</string>
+    <string name="patch_import_password_field">Kata sandi (kosongkan jika tidak ada)</string>
+    <string name="patch_import_password_use">PAKAI KATA SANDI</string>
+    <string name="patch_import_password_skip">TANPA KATA SANDI</string>
+    <string name="patch_import_scanning">MEMINDAI SUMBER…</string>
+    <string name="patch_import_scanning_hint">Mencari pak data, simpanan suntingan dan berkas yang bukan keduanya.</string>
+    <string name="patch_import_ready">SIAP DIPASANG</string>
+    <string name="patch_import_summary_source">%1$s · %2$s</string>
+    <string name="patch_import_focus">Mengganti %1$s · kebijakan cadangan: %2$s</string>
+    <string name="patch_import_patch_toggle">PATCH · pak data — %1$d CPK, %2$s</string>
+    <string name="patch_import_edit_toggle">DATA SUNTINGAN · simpanan suntingan — %1$s pemain, %2$d tim</string>
+    <string name="patch_import_advanced">LANJUTAN  ▸</string>
+    <string name="patch_import_advanced_open">LANJUTAN  ▾</string>
+    <string name="patch_import_system_toggle">SIMPANAN GLOBAL · SYSTEM00000000</string>
+    <string name="patch_import_system_hint">Mengubah simpanan sistem bersama untuk semua mode. Biarkan mati kecuali patch menyatakan membutuhkannya.</string>
+    <string name="patch_import_system_warning">SIMPANAN GLOBAL AKAN DIGANTI</string>
+    <string name="patch_system_confirm_title">Ganti simpanan global?</string>
+    <string name="patch_system_confirm_body">SYSTEM00000000 menyimpan pengaturan dan kemajuan untuk semua mode. Memasangnya akan menggantinya. Cadangan disimpan, tetapi kemajuan tidak digabungkan. Biarkan mati kecuali patch membutuhkannya.</string>
+    <string name="patch_system_confirm_positive">GANTI SIMPANAN GLOBAL</string>
+    <string name="patch_system_confirm_negative">PERTAHANKAN SIMPANAN SAYA</string>
+    <string name="patch_import_skipped">DILEWATI · %1$d berkas yang bukan milik patch mana pun (readme.txt, preview.png)</string>
+    <string name="patch_import_no_dpfilelist">Tidak ada DpFileList di dalam pak data: game tidak akan melihat berkas CPK baru.</string>
+    <string name="patch_import_peak_title">RUANG PUNCAK YANG DIBUTUHKAN (BUKAN UKURAN AKHIR)</string>
+    <string name="patch_import_peak_value">%1$s</string>
+    <string name="patch_import_peak_breakdown">Staging %1$s + cadangan %2$s + spool %3$s. Termasuk cadangan %4$s.</string>
+    <string name="patch_import_peak_freed"> Cadangan lama dibebaskan dulu: %1$s.</string>
+    <string name="patch_import_low_space">RUANG TIDAK CUKUP · %1$s tersedia, %2$s dibutuhkan pada puncak. Bebaskan ruang, atau pilih BEBASKAN CADANGAN LAMA saat mengganti.</string>
+    <string name="patch_import_nothing">Centang PATCH atau DATA SUNTINGAN untuk memasang sesuatu.</string>
+    <string name="patch_import_install">PASANG PATCH</string>
+    <string name="patch_import_busy">OPERASI PATCH LAIN SEDANG BERJALAN. TUNGGU HINGGA SELESAI.</string>
+    <string name="patch_import_cancel">BATAL</string>
+    <string name="patch_import_installing">MEMASANG PATCH…</string>
+    <string name="patch_import_progress">%1$s  (%2$d%%)</string>
+    <string name="patch_import_stop">STOP</string>
+    <string name="patch_import_cancel_title">Hentikan pemasangan?</string>
+    <string name="patch_import_cancel_body">Salinan staging dihapus. Patch yang sudah terpasang dibiarkan apa adanya, dan cadangan tidak diubah.</string>
+    <string name="patch_import_cancel_keep">LANJUTKAN PEMASANGAN</string>
+    <string name="patch_import_cancel_stop">HENTIKAN PEMASANGAN</string>
+    <string name="patch_import_result_success">PATCH TERPASANG</string>
+    <string name="patch_import_result_success_body">%1$s terpasang. Data sebelumnya ada di PULIHKAN SEBELUMNYA.</string>
+    <string name="patch_import_result_cancelled">PEMASANGAN DIBATALKAN</string>
+    <string name="patch_import_result_cancelled_body">Tidak ada yang diubah. Sumber masih di tempat Anda meninggalkannya.</string>
+    <string name="patch_import_result_failed">PEMASANGAN GAGAL</string>
+    <string name="patch_import_result_failed_body">Impor berhenti: %1$s</string>
+    <string name="patch_import_not_restored">Data sebelumnya tidak dapat dipulihkan sepenuhnya. Gunakan PULIHKAN SEBELUMNYA di layar PATCH sebelum bermain, atau pulihkan dari patch-backups.</string>
+    <string name="patch_import_result_corrupt">SUMBER RUSAK</string>
+    <string name="patch_import_result_corrupt_body">Salah satu bagian sumber tidak dapat dibaca. Periksa unduhannya, atau salin lagi ke ponsel.</string>
+    <string name="patch_import_result_missing_part">BAGIAN HILANG</string>
+    <string name="patch_import_result_missing_part_body">Folder sumber kehilangan salah satu bagiannya. Letakkan semua bagian dalam satu folder dan pilih bagian 1.</string>
+    <string name="patch_import_result_wrong_title">BUKAN PATCH PES 2018</string>
+    <string name="patch_import_result_wrong_title_body">Sumber ini tidak membawa data judul PES 2018. Pastikan Anda memilih patch, bukan tambahan stadion atau papan skor.</string>
+    <string name="patch_import_result_no_dpfilelist">TANPA DPFILELIST</string>
+    <string name="patch_import_result_no_dpfilelist_body">Pak data tidak memiliki DpFileList, jadi game tidak akan memuat berkas CPK-nya. Pakai pak yang menyertakan daftar itu.</string>
+    <string name="patch_import_result_no_packages">BUKAN PAK XBOX</string>
+    <string name="patch_import_result_no_packages_body">Tidak ditemukan paket Xbox 360. Pakai pak sebagaimana diunduh; pak PC atau PES 2017 tidak berfungsi di sini.</string>
+    <string name="patch_import_result_done">SELESAI</string>
+    <string name="patch_import_result_note">Dipasang ke folder game. Data sebelumnya ada di PULIHKAN SEBELUMNYA bila cadangan disimpan.</string>
+    <string name="patch_import_badge_installed">TERPASANG</string>
+    <string name="patch_import_badge_cancelled">DIBATALKAN</string>
+    <string name="patch_import_badge_failed">GAGAL</string>
+    <string name="patch_import_badge_warning">PERINGATAN</string>
+    <string name="patch_import_backup_keep">SIMPAN SEBAGAI CADANGAN</string>
+    <string name="patch_import_backup_free">BEBASKAN CADANGAN LAMA</string>
+    <string name="patch_import_backup_none">TANPA CADANGAN</string>
+    <string name="patch_import_help_strip">TIDAK ADA YANG DITULIS SEBELUM PASANG PATCH · BATAL MEMBUAT GAME TETAP SEPERTI SEMULA</string>
+    <string name="patch_install_channel">Pemasangan patch</string>
+    <string name="patch_install_notification_title">Patch PES 2018</string>
+    <string name="patch_install_phase_preparing">Menyiapkan impor…</string>
+    <string name="patch_install_phase_scanning">Memindai sumber…</string>
+    <string name="patch_install_phase_staging">Menyalin berkas yang dipilih…</string>
+    <string name="patch_install_phase_verifying">Memeriksa berkas staging…</string>
+    <string name="patch_install_phase_swapping">Mengganti berkas terpasang…</string>
+    <string name="patch_install_phase_cleaning">Membersihkan…</string>
+    <string name="patch_install_done">Patch terpasang</string>
+    <string name="patch_import_stopping">BERHENTI SETELAH BERKAS INI…</string>
+    <!-- revision 10.1: the update check and the About screen -->
+    <string name="check_for_updates">PERIKSA PEMBARUAN</string>
+    <string name="update_checking">Memeriksa pembaruan…</string>
+    <string name="update_up_to_date">Anda memakai build terbaru (build %1$d).</string>
+    <string name="update_check_failed">Tidak dapat memeriksa pembaruan. Periksa koneksi Anda.</string>
+    <string name="update_available_entry">PEMBARUAN TERSEDIA: %1$s</string>
+    <string name="update_prerelease_warning">Build uji: mungkin mogok. Sertakan string build saat melaporkan.</string>
+    <string name="update_open_page">Buka halaman rilis</string>
+    <string name="update_sha">SHA-256: %1$s</string>
+    <string name="update_no_version">Ada rilis lebih baru tetapi nomor build-nya tidak terbaca. Buka halaman rilis.</string>
+
+    <!-- the About screen -->
+    <string name="about_title">Tentang</string>
+    <string name="about_project">PES 2018 recomp — rekompilasi fan atas Pro Evolution Soccer 2018 untuk Android.</string>
+    <string name="about_source">Direkompilasi untuk Android</string>
+    <string name="about_by">Oleh Typhon Lhoucine</string>
+    <string name="about_license">Lisensi</string>
+    <string name="about_not_affiliated">Tidak berafiliasi dengan Konami. Tidak ada data game yang disertakan.</string>
+    <string name="about_credits">Dibangun di atas karya sebelumnya: mw2-recompiled oleh PaulCombal dan GuruMachanica (GPL-3.0) menyediakan runtime Xbox 360 dan kerangka peluncur yang diadaptasi port ini, dan dzakyraf/pes2017-recomp adalah hulu port PES 2017. XenonRecomp oleh hedge-dev; README repositori memuat daftar lengkapnya.</string>
+    <string name="about_third_party">Marka GitHub: Octicons, lisensi MIT.</string>
+    <string name="about_octicons_license">Marka GitHub (Octicons) — Lisensi MIT.\n\nCopyright (c) GitHub, Inc.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</string>
+    <string name="about_row">Tentang PES 2018 recomp</string>
+</resources>

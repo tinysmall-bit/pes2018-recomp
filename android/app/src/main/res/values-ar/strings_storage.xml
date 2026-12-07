@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="settings_row_patch">تحديث</string>
+    <string name="settings_row_edited">بيانات محرّرة</string>
+    <string name="settings_row_previous">السابق</string>
+    <string name="settings_row_title">%1$s \u2014 %2$s</string>
+
+    <string name="settings_change_folder">تغيير مجلد اللعبة</string>
+    <string name="settings_install_hint">ينسخ ملفات اللعبة من صورة قرصك أو من مجلد مفكوك إلى التطبيق. يلزم نحو 7 غيغابايت مساحة حرة.</string>
+
+    <string name="patch_summary_none">لا شيء \u2014 ثبّت من التحديثات</string>
+    <string name="patch_summary_hand">وُجد في مجلد اللعبة</string>
+    <string name="patch_summary_stale">تغيّر في مجلد اللعبة</string>
+    <string name="patch_summary_stats_dp">%1$d CPK \u00b7 %2$s \u00b7 DpFileList %3$s، %4$d مدخلات</string>
+    <string name="patch_summary_stats_no_dp">%1$d CPK \u00b7 %2$s \u00b7 بلا DpFileList</string>
+    <string name="edit_summary_none">لا شيء مثبّت.</string>
+    <string name="edit_summary_stats">%1$s \u00b7 %2$s \u00b7 v%3$d \u00b7 %4$s لاعبين \u00b7 %5$d فرق \u00b7 %6$s</string>
+    <string name="previous_none">لا شيء محفوظ.</string>
+    <string name="previous_patch_line">تحديث: %1$s \u00b7 %2$s \u00b7 %3$s</string>
+    <string name="previous_edit_line">محرّر: %1$s \u00b7 %2$s \u00b7 %3$s</string>
+    <string name="settings_section_patches">التحديثات (للقراءة فقط)</string>
+    <string name="patches_summary_hint">ثبّت واستعد وأزل حزم البيانات من شاشة التحديثات.</string>
+
+    <string name="storage_measuring">جارٍ القياس\u2026</string>
+    <string name="storage_unavailable">لم يُختر مجلد لعبة بعد؛ تظهر الأحجام بعد اختياره.</string>
+    <string name="storage_row_game">ملفات اللعبة</string>
+    <string name="storage_row_patch_data">بيانات التحديث (dlc)</string>
+    <string name="storage_row_saves">ملفات الحفظ</string>
+    <string name="storage_row_system">حفظ النظام (تديره اللعبة)</string>
+    <string name="storage_row_save_backups">نسخ الحفظ الاحتياطية</string>
+    <string name="storage_row_patch_backups">نسخ التحديث الاحتياطية</string>
+    <string name="storage_row_staging">منطقة تحضير (بقايا تثبيت)</string>
+    <string name="storage_row_app_data">بيانات التطبيق (تظليلات، سجلات، التقاطات)</string>
+    <string name="storage_row_free">المساحة الحرة</string>
+    <string name="storage_note">تُقاس الأحجام في الخلفية. المساحة الحرة هي ما يبلّغ عنه التخزين الذي يحوي مجلد اللعبة.</string>
+
+</resources>

@@ -6,8 +6,8 @@
         <selector>
             <item android:state_enabled="false">
                 <shape android:shape="rectangle">
-                    <solid android:color="#F2F4F8" />
-                    <stroke android:width="1dp" android:color="#C9D1DE" />
+                    <solid android:color="#F2FAFF" />
+                    <stroke android:width="1dp" android:color="#BFD8EA" />
                 </shape>
             </item>
             <item>

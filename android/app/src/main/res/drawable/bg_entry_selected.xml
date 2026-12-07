@@ -4,7 +4,7 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <gradient android:angle="0" android:startColor="#FF0A1B45" android:centerColor="#D90A1B45" android:endColor="#000A1B45" />
+            <gradient android:angle="0" android:startColor="#FF073B66" android:centerColor="#D9073B66" android:endColor="#00073B66" />
         </shape>
     </item>
     <item android:gravity="bottom" android:height="2dp">

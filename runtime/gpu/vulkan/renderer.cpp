@@ -213,15 +213,15 @@ bool vk::renderer::Initialise()
     {
         VkPhysicalDeviceProperties properties{};
         vkGetPhysicalDeviceProperties(g.physical, &properties);
+        g.maxImageDimension = properties.limits.maxImageDimension2D;
         // The menu offers quarter steps, and anything else is rounded to one so
         // that a hand-written files/env_override cannot ask for a size nothing
-        // rounds to.
-        double asked = std::round(std::clamp(env::Real("PES17_SCALE", 1.0), 0.5, 3.0) * 4.0) / 4.0;
-        g.scale = float(asked);
-        const float maxScale = float(properties.limits.maxImageDimension2D) / 4096.0f;
-        while (g.scale > 0.5f && g.scale - 0.25f >= 0.5f && g.scale > maxScale) g.scale -= 0.25f;
-        g.presentWidth = uint32_t(std::lround(1280.0 * double(g.scale)));
-        g.presentHeight = uint32_t(std::lround(720.0 * double(g.scale)));
+        // rounds to (render_scale.h). The frame scale is lowered only when the
+        // title's 1280x720 itself would not fit the device's largest image.
+        const double asked = double(vk::scale::Snap(float(env::Real("PES17_SCALE", 1.0))));
+        g.scale = vk::scale::FitFrameScale(float(asked), g.maxImageDimension);
+        g.presentWidth = vk::scale::PresentDim(1280, g.scale);
+        g.presentHeight = vk::scale::PresentDim(720, g.scale);
         if (std::fabs(double(g.scale) - asked) > 0.001)
             LOGW("renderer: PES17_SCALE=%.2gx is more than the device's %u-pixel images hold;"
                  " drawing at %.2gx", asked, properties.limits.maxImageDimension2D, double(g.scale));

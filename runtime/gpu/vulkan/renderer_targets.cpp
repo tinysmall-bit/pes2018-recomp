@@ -503,7 +503,17 @@ namespace vk::renderer::detail
         target.height = height;
         target.tile = key.baseTile;
         target.pitch = key.pitch;
-        target.scale = SceneScaleFor(width);
+        // A surface whose scaled size the device's largest image cannot hold is
+        // drawn at a smaller surface scale: a 3328-row atlas at 1.5x is 4992
+        // rows, no 4096-pixel image holds it, and the image that was refused
+        // left the surface black (render_scale.h, FitSurfaceScale).
+        const float wantedScale = SceneScaleFor(width);
+        target.scale = FittedScale(width, height, wantedScale);
+        if (target.scale < wantedScale)
+            LOGW("renderer: a %ux%u surface at %gx is %ux%u, over this device's %u-pixel images;"
+                 " drawing it at %gx", width, height, double(g.scale),
+                 HostOf(width, wantedScale), HostOf(height, wantedScale), g.maxImageDimension,
+                 double(target.scale));
         target.format = VkFormat(key.format);
         target.guestFormat = guestFormat;
         target.samples = HostSamples(key.samples);

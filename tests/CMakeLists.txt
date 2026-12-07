@@ -142,7 +142,19 @@ if(WIN32)
     target_link_options(version-test PRIVATE -static)
     target_link_options(xmp-test PRIVATE -static)
     target_link_options(skipped-keys-test PRIVATE -static)
+    target_link_options(render-scale-test PRIVATE -static)
 endif()
+
+# ---- the internal multiplier's arithmetic -----------------------------------
+# The nine sizes the launcher offers, the quarter-step rounding of a hand-written
+# scale, and the surface scale a device's largest image forces on a surface that
+# would not otherwise fit (runtime/gpu/vulkan/render_scale.h): the 3328-row crowd
+# atlas at 1.5x is 4992 rows, which a 4096-pixel image refuses, and refusing it
+# is a black surface. Header-only, so no Vulkan is needed here either.
+add_executable(render-scale-test
+    "${CMAKE_CURRENT_SOURCE_DIR}/render_scale_test.cpp")
+target_include_directories(render-scale-test PRIVATE "${PES17_RUNTIME}")
+add_test(NAME render-scale COMMAND render-scale-test)
 
 # ---- the dynamic scene scale -------------------------------------------------
 # The policy that lowers the match's render scale when its GPU time runs over

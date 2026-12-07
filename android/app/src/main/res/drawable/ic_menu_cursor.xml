@@ -4,12 +4,12 @@
     <item android:width="18dp" android:height="18dp">
         <shape android:shape="oval">
             <stroke android:width="2dp" android:color="#EDBB00" />
-            <solid android:color="#0A1B45" />
+            <solid android:color="#073B66" />
         </shape>
     </item>
     <item android:width="8dp" android:height="8dp" android:gravity="center">
         <shape android:shape="oval">
-            <solid android:color="#DC0014" />
+            <solid android:color="#00A6C9" />
         </shape>
     </item>
 </layer-list>

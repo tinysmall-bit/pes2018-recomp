@@ -5,8 +5,8 @@
         <item name="android:windowBackground">@color/pes_page</item>
         <item name="colorPrimary">@color/pes_navy</item>
         <item name="colorPrimaryDark">@color/pes_navy</item>
-        <item name="colorAccent">@color/pes_red</item>
-        <item name="colorControlActivated">@color/pes_red</item>
+        <item name="colorAccent">@color/pes_crystal</item>
+        <item name="colorControlActivated">@color/pes_crystal</item>
         <item name="android:textColorPrimary">@color/pes_text</item>
         <item name="android:textColorSecondary">@color/pes_muted</item>
         <item name="buttonStyle">@style/PanelButton</item>
@@ -23,11 +23,11 @@
     <!-- The run: black behind the surface, and the dark pad editor over it. -->
     <style name="Theme.PES17.Game" parent="Theme.AppCompat.NoActionBar">
         <item name="android:windowBackground">@android:color/black</item>
-        <item name="colorPrimary">#0E1A36</item>
-        <item name="colorPrimaryDark">#070D1C</item>
+        <item name="colorPrimary">#0A2A47</item>
+        <item name="colorPrimaryDark">#04182B</item>
         <item name="colorAccent">@color/pes_gold</item>
-        <item name="android:textColorPrimary">#EAF1FF</item>
-        <item name="android:textColorSecondary">#8FA0C2</item>
+        <item name="android:textColorPrimary">#EAF7FF</item>
+        <item name="android:textColorSecondary">#8FB6CE</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
         <item name="android:statusBarColor">@android:color/black</item>
@@ -43,8 +43,8 @@
     <style name="Theme.PES17.Dialog" parent="Theme.AppCompat.Light.Dialog.Alert">
         <item name="colorPrimary">@color/pes_navy</item>
         <item name="colorPrimaryDark">@color/pes_navy</item>
-        <item name="colorAccent">@color/pes_red</item>
-        <item name="colorControlActivated">@color/pes_red</item>
+        <item name="colorAccent">@color/pes_crystal</item>
+        <item name="colorControlActivated">@color/pes_crystal</item>
         <item name="android:textColorPrimary">@color/pes_text</item>
         <item name="android:textColorSecondary">@color/pes_muted</item>
         <item name="alertDialogStyle">@style/PES17.AlertDialog</item>
