@@ -275,8 +275,11 @@ namespace vk::renderer::detail
         // EDRAM surface and resolve copy is. The title is not told: a Target's
         // and a Resolved's sizes, and every rectangle worked out from the
         // registers, stay the title's, and are multiplied where they are
-        // handed to Vulkan (Scaled).
-        uint32_t scale = 1;
+        // handed to Vulkan (Scaled). The multiplier is fractional as well as
+        // whole -- 0.75x, 1.25x and 1.75x are real sizes (960x540, 1600x900,
+        // 2240x1260), rounded per coordinate from the title's, not a stretch of
+        // a 1x frame.
+        float scale = 1.0f;
         // PES17_SCENE_SCALE (0.5-1): the full-frame surfaces are drawn this much
         // smaller each way and everything that reads them follows; the present
         // stretches the frame back. Only with scale 1.
@@ -712,13 +715,15 @@ namespace vk::renderer::detail
     constexpr VkPipelineStageFlags kShaderStages =
         VK_PIPELINE_STAGE_VERTEX_SHADER_BIT | VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT;
 
-    // The title's pixels as the images': State::scale (whole numbers, every
+    // The title's pixels as the images': State::scale (fractional, every
     // surface) times a surface's own scale (the scene render scale, below 1,
-    // only for full-frame surfaces).
+    // only for full-frame surfaces). Every coordinate and extent goes through
+    // here, so a 1.25x frame and the viewport, scissor and resolve rectangles
+    // inside it are rounded from the same product and cannot drift apart.
     inline int32_t HostCoord(int32_t guest, float scale = 1.0f)
     {
-        return scale == 1.0f ? guest * int32_t(g.scale)
-                             : int32_t(std::lround(double(guest) * scale)) * int32_t(g.scale);
+        if (scale == 1.0f && g.scale == 1.0f) return guest;
+        return int32_t(std::lround(double(guest) * double(scale) * double(g.scale)));
     }
     inline uint32_t HostOf(uint32_t guest, float scale = 1.0f)
     {
@@ -741,7 +746,7 @@ namespace vk::renderer::detail
     // effect buffers and kit compositions keep their sizes.
     inline float SceneScaleFor(uint32_t width)
     {
-        return (g.scale == 1 && width >= 1152) ? g.sceneScale : 1.0f;
+        return (g.scale == 1.0f && width >= 1152) ? g.sceneScale : 1.0f;
     }
 
     inline uint32_t FindMemory(uint32_t allowed, VkMemoryPropertyFlags want)

@@ -33,12 +33,40 @@ class Prefs(context: Context) {
         set(value) = store.edit().putFloat(KEY_RESOLUTION, value.coerceIn(0.35f, 1.0f)).apply()
 
     /**
-     * Internal Vulkan render scale multiplier (PES17_SCALE):
-     * 1 = 1x native base dimensions, 2 = 2x multiplier, 3 = 3x multiplier.
+     * Internal render multiplier (PES17_SCALE): the match is drawn this many times the
+     * console's 1280x720, so 0.75x is 960x540, 1.25x is 1600x900 and 1.75x is 2240x1260.
+     * These are real sizes -- the runtime allocates every surface at them -- not a stretch
+     * of a 1x frame. Stored as a float under its own key, so a phone that had 2x stored
+     * under the old whole-number key still starts at 2x.
      */
-    var renderScale: Int
-        get() = store.getInt(KEY_RENDER_SCALE, 1).coerceIn(1, 3)
-        set(value) = store.edit().putInt(KEY_RENDER_SCALE, value.coerceIn(1, 3)).apply()
+    var renderScale: Float
+        get() = store.getFloat(
+            KEY_RENDER_SCALE_F,
+            store.getInt(KEY_RENDER_SCALE, 1).toFloat(),
+        ).coerceIn(RENDER_SCALES.first(), RENDER_SCALES.last())
+        set(value) = store.edit()
+            .putFloat(KEY_RENDER_SCALE_F, value.coerceIn(RENDER_SCALES.first(), RENDER_SCALES.last()))
+            .apply()
+
+    /** Which step of [RENDER_SCALES] the settings slider shows, nearest to the stored value. */
+    var renderScaleStep: Int
+        get() {
+            val stored = renderScale
+            return RENDER_SCALES.indices.minByOrNull { kotlin.math.abs(RENDER_SCALES[it] - stored) } ?: 2
+        }
+        set(value) { renderScale = RENDER_SCALES[value.coerceIn(0, RENDER_SCALES.size - 1)] }
+
+    /**
+     * BC texture fallback (PES17_BC_FALLBACK): whether a BC1-BC5 texture is decoded in
+     * software when the GPU can sample it. AUTO keeps the driver's sampling where it is
+     * correct and decodes where it is not (or where the device cannot sample the format at
+     * all); OFF uses the driver for every format it really supports; ON always decodes.
+     * All three go through the same decoder, so a texture's colour and alpha do not change
+     * with the choice -- only which format reaches the sampler.
+     */
+    var bcFallback: Int
+        get() = store.getInt(KEY_BC_FALLBACK, BC_AUTO).coerceIn(BC_AUTO, BC_ON)
+        set(value) = store.edit().putInt(KEY_BC_FALLBACK, value.coerceIn(BC_AUTO, BC_ON)).apply()
 
     /**
      * How large the 3D scene is drawn, in percent of 1280x720 (PES17_SCENE_SCALE,
@@ -419,6 +447,20 @@ class Prefs(context: Context) {
         const val HUD_COMPLETE = 3
 
         private const val KEY_RENDER_SCALE = "renderScale"
+        private const val KEY_RENDER_SCALE_F = "renderScaleFloat"
+        private const val KEY_BC_FALLBACK = "bcFallback"
+
+        /** The internal render multipliers the menu offers, smallest first. */
+        val RENDER_SCALES = floatArrayOf(0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f, 2.5f, 3f)
+
+        /** PES17_BC_FALLBACK: Auto, Off, On, in the order the settings row shows them. */
+        const val BC_AUTO = 0
+        const val BC_OFF = 1
+        const val BC_ON = 2
+
+        /** "0.75x", "1x", "2.5x": a multiplier as the settings show it. */
+        fun scaleLabel(scale: Float): String =
+            String.format(java.util.Locale.US, "%.2f", scale).trimEnd('0').trimEnd('.') + "x"
         private const val KEY_MSAA = "multisampling"
         private const val KEY_TEXTURE_MB = "textureBudgetMB"
         private const val KEY_SHOW_STATS = "showStats"

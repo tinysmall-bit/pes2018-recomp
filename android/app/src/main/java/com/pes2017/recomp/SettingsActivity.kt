@@ -145,8 +145,15 @@ class SettingsActivity : AppCompatActivity() {
         switch(R.id.audio, prefs.audioEnabled) { prefs.audioEnabled = it }
 
         // ---- advanced: rendering, memory, testing ----
-        bar(R.id.render_scale, R.id.render_scale_label, 2, prefs.renderScale - 1,
-            { getString(R.string.render_scale, it + 1) }) { prefs.renderScale = it + 1 }
+        bar(R.id.render_scale, R.id.render_scale_label, Prefs.RENDER_SCALES.size - 1, prefs.renderScaleStep,
+            { getString(R.string.render_scale, Prefs.scaleLabel(Prefs.RENDER_SCALES[it])) }) {
+            prefs.renderScaleStep = it; presetTouched()
+        }
+        // BC texture fallback: Auto (the default), Off, On, in Prefs.BC_* order.
+        val bcChoices = intArrayOf(R.id.bc_fallback_auto, R.id.bc_fallback_off, R.id.bc_fallback_on)
+        val bcFallback: android.widget.RadioGroup = findViewById(R.id.bc_fallback)
+        bcFallback.check(bcChoices[prefs.bcFallback])
+        bcFallback.setOnCheckedChangeListener { _, id -> prefs.bcFallback = bcChoices.indexOf(id).coerceAtLeast(0) }
         switch(R.id.load_scale, prefs.loadScale) { prefs.loadScale = it; presetTouched() }
         switch(R.id.low_memory, prefs.lowMemory) { prefs.lowMemory = it; presetTouched() }
         // 0 means "let the runtime decide"; then 128 MB steps to 2 GB.

@@ -19,6 +19,20 @@ namespace vk::bc
     enum class AdrenoBC { kAll, kHardware, kDxt1Only };
     AdrenoBC AdrenoMode();
 
+    // PES17_BC_FALLBACK, the player's choice in Settings > Graphics, read by
+    // texture_cache.cpp's DecodeInSoftware:
+    //   kAuto -- the driver's own sampling for a format it really supports and
+    //            gets right, the software decoder for one it does not (the
+    //            per-format vkGetPhysicalDeviceFormatProperties probe in
+    //            pipeline.cpp) and for the Snapdragon driver the workaround is
+    //            about
+    //   kOff  -- the driver's sampling for every format it really supports; a
+    //            format it does not support has no other path, so that one is
+    //            still decoded rather than sampled as black
+    //   kOn   -- every BC texture is decoded in software
+    enum class BcFallback { kAuto, kOff, kOn };
+    BcFallback FallbackMode();
+
     // Decompress a BC texture into uncompressed formats (RGBA8, R8, RG8).
     // Returns true on success and updates outVulkanFormat to the uncompressed VkFormat.
     bool Decompress(const gpu::TextureData& src, uint32_t xenosFormat,

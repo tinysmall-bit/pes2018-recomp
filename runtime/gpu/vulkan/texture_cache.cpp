@@ -129,6 +129,25 @@ namespace
         if (!vk::bc::IsBCFormat(xenosFormat)) return false;
         static const bool force = std::getenv("PES17_FORCE_BC_DECOMPRESS") != nullptr;
         if (force) return true;
+        // PES17_BC_FALLBACK (Settings > Graphics, or a PES17_BC_FALLBACK line in
+        // files/env_override). Auto is the behaviour this always had: the
+        // driver samples what it really supports and gets right, and the
+        // software decoder takes the rest. Off trusts the driver for every
+        // format it probes as supported, but a format it does not support has
+        // no hardware path at all -- sampling it would bind an image the device
+        // cannot use and draw it black -- so that one still decodes. On decodes
+        // everything. Whichever is chosen, the decoder itself is the same, so a
+        // texture's channels and alpha do not change with the switch.
+        switch (vk::bc::FallbackMode())
+        {
+        case vk::bc::BcFallback::kOn:
+            return true;
+        case vk::bc::BcFallback::kOff:
+            return !vk::pipeline::BcFormatSampled(xenosFormat);
+        case vk::bc::BcFallback::kAuto:
+        default:
+            break;
+        }
         if (!vk::pipeline::TextureCompressionBC()) return true;
         if (!vk::pipeline::BcFormatSampled(xenosFormat)) return true;
         if (vk::bc::AdrenoMode() != vk::bc::AdrenoBC::kDxt1Only) return false;

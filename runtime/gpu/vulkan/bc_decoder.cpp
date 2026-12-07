@@ -28,6 +28,24 @@ namespace vk::bc
     }
 
     // Cached, because the environment does not change under a run.
+    BcFallback FallbackMode()
+    {
+        static const BcFallback mode = []
+        {
+            const char* value = env::Text("PES17_BC_FALLBACK");
+            if (!value || !*value) return BcFallback::kAuto;
+            if (!std::strcmp(value, "on") || !std::strcmp(value, "1") || !std::strcmp(value, "true"))
+                return BcFallback::kOn;
+            if (!std::strcmp(value, "off") || !std::strcmp(value, "0") || !std::strcmp(value, "false"))
+                return BcFallback::kOff;
+            if (std::strcmp(value, "auto"))
+                LOGW("vulkan: PES17_BC_FALLBACK=%s is not auto, off or on; using auto", value);
+            return BcFallback::kAuto;
+        }();
+        return mode;
+    }
+
+    // Cached, because the environment does not change under a run.
     AdrenoBC AdrenoMode()
     {
         static const AdrenoBC mode = []

@@ -14,7 +14,7 @@
     <string name="qg_title">Graphics &amp; performance</string>
     <string name="qg_preset">Preset</string>
     <string name="qg_scene">Scene resolution: %1$d%%</string>
-    <string name="qg_scale">Internal resolution: %1$dx (1x = 1280x720; 2x or 3x for powerful GPUs)</string>
+    <string name="qg_scale">Internal resolution: %1$s (1x = 1280x720; below is lighter, above is sharper)</string>
     <string name="qg_fps">Frame rate limit: %1$d</string>
     <string name="qg_msaa">Anti-aliasing (MSAA)</string>
     <string name="qg_fsr">FSR upscaler</string>
@@ -275,8 +275,13 @@
     <string name="section_files">Game files</string>
     <string name="resolution">Display resolution: %1$d%%</string>
     <string name="resolution_hint">How many pixels are drawn on the screen, as a share of it. The display scales the result up. PES draws at a fixed 1280\u00d7720, so this mostly trades sharpness for battery.</string>
-    <string name="render_scale">Internal render multiplier: %1$dx</string>
-    <string name="render_scale_hint">Draws the match at 2x or 3x the console\u2019s 1280\u00d7720. Needs a lot of GPU; leave at 1x unless the phone has room to spare.</string>
+    <string name="render_scale">Internal render multiplier: %1$s</string>
+    <string name="render_scale_hint">The size the match is really drawn at, as a multiple of the console\u2019s 1280\u00d7720: 0.75x is 960\u00d7540, 1.25x is 1600\u00d7900, 1.75x is 2240\u00d71260. Higher is sharper and needs more GPU; 1x unless the phone has room to spare.</string>
+    <string name="bc_fallback_label">BC texture fallback</string>
+    <string name="bc_fallback_auto">Auto</string>
+    <string name="bc_fallback_off">Off</string>
+    <string name="bc_fallback_on">On</string>
+    <string name="bc_fallback_hint">What to do with BC1\u2013BC5 textures (the pitch, kits and crowd). Auto uses the GPU\u2019s own sampling where it works and decodes in software where it does not; On always decodes in software (lighter on the GPU, more memory); Off always uses the GPU\u2019s sampling, except for a format it cannot sample at all. The picture is the same either way; only speed and memory change.</string>
     <string name="msaa">Smooth edges (multisampling)</string>
     <string name="msaa_hint">Keeps thin pitch lines from breaking into dashes. Cheap on most phones; turn it off if the match stutters.</string>
     <string name="prefer_60">Lock display to 60 Hz</string>

@@ -1,14 +1,54 @@
 {
-  "created": "2026-12-07T01:00:34Z",
+  "created": "2026-12-07T02:55:00Z",
   "git_branch": "fixv8.2",
-  "git_head": "eae35bda9973fc21620f21f61cfc39a609de0cb0",
+  "git_head_at_session_start": "ef2154f0664a5c6aa46c294ae46c0b3d086ff11e",
   "xex_sha256": "18d1e93ee219bd590b2558b6004b05785a36e3bcb01219ef0bccb4bab3552c5d",
-  "libpes17_prebuilt": {
+  "checkpoint_parts": {
+    "part-00": { "bytes": 419430400, "md5": "856245cf29f1ea1a9eb6efe429ca2753", "sha256": "24e7c536ef9ea091765fa6cae7e5af73054b8cfced405b41f0382feb06471973" },
+    "part-01": { "bytes": 419430400, "md5": "b45f207a3a66b621d3b4e45328fc01cf", "sha256": "31340eff5a41999bd58b4245c488ea051a153528a83406c8807277e51fe65abc" },
+    "part-02": { "bytes": 419430400, "md5": "09fbefad31eaeb7b59fc9800686cddc6", "sha256": "55e51af67157cb5e83223d09239bc6ec65c17f8b3b36157f9df3efe43c8195b6" },
+    "part-03": { "bytes": 285068020, "md5": "b617cd96b782ece1ed4bf330128498eb", "sha256": "10f8797ccbcf65616b57e996d358bf5e9f3b498085d2425092e21d8928995b3c" }
+  },
+  "checkpoint_archive": { "format": "zstd (tar.zst)", "bytes": 1543359220 },
+  "checkpoint_lib_verified": {
     "path": "prebuilt/arm64-v8a/libpes17.so",
     "bytes": 375164952,
     "sha256": "ae13f60707cfbf7193eec3d89678fe90fc095a1fd7892de75dff1dfc3b9528f0"
   },
-  "nproc": "4",
-  "cmake": "cmake version 4.5.1",
-  "ndk": "/tmp/tools/android-ndk-r28c (28.2.13676358)"
+  "rebuild": {
+    "libpes17_unstripped": {
+      "bytes": 376683848,
+      "sha256": "a932095c83825ba1d6e101db563371406a39037432aebc13f3309ad772be4132"
+    },
+    "libpes17_stripped": {
+      "bytes": 104544376,
+      "sha256": "301aab9bf249c6843071d36575b200eca4eb2434bc30b9d8efa365fb8f1ca6e4"
+    },
+    "libcxx_shared_stripped": {
+      "bytes": 1253544,
+      "sha256": "cd61762848882a16c8244c964a6f396c0caa0b440588a210ce9cc4ab0e6d9f0c"
+    }
+  },
+  "apk": {
+    "name": "PES2018-recomp-0.3.3-rc1-ef2154f.apk",
+    "bytes": 50029527,
+    "sha256": "846476be4fd929b449bb6d3b45c69ed4dc3715c6b408715aec28090775602331",
+    "md5": "f66695879bb27c05b616731c3a642b38",
+    "versionCode": 27,
+    "versionName": "0.3.3-rc1 (local)",
+    "gofile": "https://gofile.io/d/UApOSQqB",
+    "signed": "debug key"
+  },
+  "env": {
+    "nproc": "2",
+    "ram": "4 GB",
+    "tmp_disk": "10 GB",
+    "workspace_disk": "8 GB",
+    "jdk": "/tmp/tools/jdk",
+    "sdk": "/tmp/tools/sdk",
+    "ndk": "/tmp/tools/android-ndk-r28c (28.2.13676358)",
+    "cmake": "4.5.1 (pip)",
+    "gradle": "8.11.1, GRADLE_USER_HOME=<checkpoint>/gradle-home"
+  },
+  "host_tests": "8 of 9 pass; `log` fails with the pre-existing 'the line keeps its level marker'"
 }

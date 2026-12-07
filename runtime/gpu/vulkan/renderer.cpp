@@ -120,7 +120,7 @@ static void RollbackInitialise()
     vk::textures::Shutdown();
     g.presentWidth = 1280;
     g.presentHeight = 720;
-    g.scale = 1;
+    g.scale = 1.0f;
     g.depthFormat = VK_FORMAT_UNDEFINED;
     g.command = VK_NULL_HANDLE;
     g.ready = false;
@@ -205,22 +205,28 @@ bool vk::renderer::Initialise()
                      : "the device draws at 1x only");
     }
 
-    // PES17_SCALE=2 or 3 draws everything that many times wider and taller. A
-    // surface is at most 4096 of the title's pixels either way, and the scale
-    // is lowered until that fits an image of the device's.
+    // PES17_SCALE draws everything that many times wider and taller than the
+    // title's 1280x720: 1x, 2x and 3x, and the fractional steps between them
+    // (0.5, 0.75, 1.25, 1.5, 1.75, 2.5). A surface is at most 4096 of the
+    // title's pixels either way, and the scale is lowered until that fits an
+    // image of the device's.
     {
         VkPhysicalDeviceProperties properties{};
         vkGetPhysicalDeviceProperties(g.physical, &properties);
-        const uint32_t asked = uint32_t(std::clamp<uint64_t>(env::Number("PES17_SCALE", 1), 1, 3));
-        g.scale = asked;
-        while (g.scale > 1 && 4096 * g.scale > properties.limits.maxImageDimension2D) g.scale--;
-        g.presentWidth *= g.scale;
-        g.presentHeight *= g.scale;
-        if (g.scale != asked)
-            LOGW("renderer: PES17_SCALE=%u is more than the device's %u-pixel images hold",
-                 asked, properties.limits.maxImageDimension2D);
-        if (g.scale > 1)
-            LOGI("renderer: drawing at %ux the title's sizes, a %ux%u frame", g.scale,
+        // The menu offers quarter steps, and anything else is rounded to one so
+        // that a hand-written files/env_override cannot ask for a size nothing
+        // rounds to.
+        double asked = std::round(std::clamp(env::Real("PES17_SCALE", 1.0), 0.5, 3.0) * 4.0) / 4.0;
+        g.scale = float(asked);
+        const float maxScale = float(properties.limits.maxImageDimension2D) / 4096.0f;
+        while (g.scale > 0.5f && g.scale - 0.25f >= 0.5f && g.scale > maxScale) g.scale -= 0.25f;
+        g.presentWidth = uint32_t(std::lround(1280.0 * double(g.scale)));
+        g.presentHeight = uint32_t(std::lround(720.0 * double(g.scale)));
+        if (std::fabs(double(g.scale) - asked) > 0.001)
+            LOGW("renderer: PES17_SCALE=%.2gx is more than the device's %u-pixel images hold;"
+                 " drawing at %.2gx", asked, properties.limits.maxImageDimension2D, double(g.scale));
+        if (g.scale != 1.0f)
+            LOGI("renderer: drawing at %.2gx the title's sizes, a %ux%u frame", double(g.scale),
                  g.presentWidth, g.presentHeight);
         // PES17_BALL_SCALE: the ball model drawn this many times larger (1 = off).
         double ballAsked = env::Real("PES17_BALL_SCALE", 1.0);
@@ -238,7 +244,7 @@ bool vk::renderer::Initialise()
         // PES17_SCENE_SCALE: the full-frame surfaces drawn smaller (renderer_state.h
         // SceneScaleFor). Rounded to a sixteenth, so 1280 lands on whole pixels.
         g.sceneScale = 1.0f;
-        if (g.scale == 1)
+        if (g.scale == 1.0f)
         {
             double asked = env::Real("PES17_SCENE_SCALE", 1.0);
 #ifdef PES17_ANDROID
@@ -537,8 +543,8 @@ bool vk::renderer::Initialise()
     {
         Target image;
         image.format = VK_FORMAT_R8G8B8A8_UNORM;
-        image.width = g.presentWidth / g.scale;     // MakeImage scales
-        image.height = g.presentHeight / g.scale;
+        image.width = 1280;     // the console's frame; MakeImage multiplies by g.scale
+        image.height = 720;
         // STORAGE so the display's colour table can be applied to it in place; SAMPLED so the
         // window's upscaler (upscaler.cpp) can read it.
         if (!MakeImage(image, VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT |

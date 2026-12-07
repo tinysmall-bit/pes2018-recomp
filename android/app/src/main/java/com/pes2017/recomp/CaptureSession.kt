@@ -399,7 +399,7 @@ class CaptureSession(private val activity: Activity, private val prefs: Prefs) {
         info.append("settings:\n")
         info.append("  performance preset ${prefs.preset.ifEmpty { "none" }}, heat scale ${prefs.heatScale}, " +
             "load scale ${prefs.loadScale}, performance hint ${prefs.perfHint}\n")
-        info.append("  display resolution ${(prefs.resolutionScale * 100).toInt()}%, internal scale ${prefs.renderScale}x, " +
+        info.append("  display resolution ${(prefs.resolutionScale * 100).toInt()}%, internal scale ${Prefs.scaleLabel(prefs.renderScale)}, " +
             "scene ${prefs.sceneScalePercent}%\n")
         info.append("  msaa ${prefs.multisampling}, 60 Hz lock ${prefs.prefer60Hz}, fsr ${prefs.fsr} (sharpness ${prefs.fsrSharpness}), " +
             "fps limit ${prefs.fpsLimit}, low memory ${prefs.lowMemory}\n")

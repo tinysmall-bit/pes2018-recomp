@@ -44,7 +44,7 @@ object QuickGraphics {
     /** Shows the dialog; `onApply` runs after the relaunch has been requested. */
     fun show(activity: Activity, prefs: Prefs, onApply: () -> Unit, onClose: () -> Unit) {
         val v = Values(
-            prefs.sceneScalePercent, prefs.renderScale, prefs.multisampling, prefs.fsr, prefs.fpsLimit,
+            prefs.sceneScalePercent, prefs.renderScaleStep, prefs.multisampling, prefs.fsr, prefs.fpsLimit,
             prefs.heatScale, prefs.loadScale, prefs.crowd, prefs.lowMemory, prefs.preset,
         )
         val dp = activity.resources.displayMetrics.density
@@ -69,7 +69,7 @@ object QuickGraphics {
         val sceneText = label("")
         val scene = SeekBar(activity).apply { max = 10 }
         val scaleText = label("")
-        val scale = SeekBar(activity).apply { max = 2 }
+        val scale = SeekBar(activity).apply { max = Prefs.RENDER_SCALES.size - 1 }
         val fpsText = label("")
         val fps = SeekBar(activity).apply { max = 6 }
         fun switch(text: String) = SwitchCompat(activity).apply { this.text = text; setPadding(0, px(6), 0, px(6)) }
@@ -82,9 +82,9 @@ object QuickGraphics {
         fun refresh() {
             sceneText.text = activity.getString(R.string.qg_scene, v.scene)
             fpsText.text = activity.getString(R.string.qg_fps, v.fps)
-            scaleText.text = activity.getString(R.string.qg_scale, v.scale)
-            scale.progress = v.scale - 1
-            scene.isEnabled = v.scale == 1
+            scaleText.text = activity.getString(R.string.qg_scale, Prefs.scaleLabel(Prefs.RENDER_SCALES[v.scale]))
+            scale.progress = v.scale
+            scene.isEnabled = Prefs.RENDER_SCALES[v.scale] == 1f
             scene.progress = (v.scene - 50) / 5
             fps.progress = (v.fps - 30) / 5
             msaa.isChecked = v.msaa; fsr.isChecked = v.fsr; heat.isChecked = v.heat
@@ -96,7 +96,7 @@ object QuickGraphics {
         tierButtons.forEachIndexed { i, button ->
             button.setOnClickListener {
                 val p = DeviceProfile.preset(tiers[i])
-                v.scene = p.sceneScalePercent; v.scale = 1; v.msaa = p.multisampling; v.fsr = p.fsr; v.fps = p.fpsLimit
+                v.scene = p.sceneScalePercent; v.scale = Prefs.RENDER_SCALES.indexOfFirst { it == 1f }; v.msaa = p.multisampling; v.fsr = p.fsr; v.fps = p.fpsLimit
                 v.heat = p.heatScale; v.loadScale = p.loadScale; v.lowMemory = p.lowMemory
                 v.preset = tiers[i].name
                 quiet = true; refresh(); quiet = false
@@ -114,9 +114,9 @@ object QuickGraphics {
         scale.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(bar: SeekBar, value: Int, fromUser: Boolean) {
                 if (!fromUser) return
-                v.scale = value + 1
-                scaleText.text = activity.getString(R.string.qg_scale, v.scale)
-                scene.isEnabled = v.scale == 1
+                v.scale = value
+                scaleText.text = activity.getString(R.string.qg_scale, Prefs.scaleLabel(Prefs.RENDER_SCALES[v.scale]))
+                scene.isEnabled = Prefs.RENDER_SCALES[v.scale] == 1f
                 touched()
             }
             override fun onStartTrackingTouch(bar: SeekBar) = Unit
@@ -168,7 +168,7 @@ object QuickGraphics {
         intent.removeExtra(EXTRA_RELAUNCH)
         if (intent.hasExtra(X_SCENE)) {
             prefs.sceneScalePercent = intent.getIntExtra(X_SCENE, prefs.sceneScalePercent)
-            prefs.renderScale = intent.getIntExtra(X_SCALE, prefs.renderScale)
+            prefs.renderScaleStep = intent.getIntExtra(X_SCALE, prefs.renderScaleStep)
             prefs.multisampling = intent.getBooleanExtra(X_MSAA, prefs.multisampling)
             prefs.fsr = intent.getBooleanExtra(X_FSR, prefs.fsr)
             prefs.fpsLimit = intent.getIntExtra(X_FPS, prefs.fpsLimit)

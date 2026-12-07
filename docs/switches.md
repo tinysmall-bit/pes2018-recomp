@@ -105,7 +105,7 @@ reached before the run ends.
 
 | switch | | effect |
 |---|---|---|
-| `PES17_SCALE=<2 or 3>` | R | draws every surface that many times wider and taller than the title's: a 2560x1440 or 3840x2160 frame. The launcher's RESOLUTION entry sets it in the settings file ([rendering.md](rendering.md#resolution-scale)) |
+| `PES17_SCALE=<n>` | R | draws every surface that many times wider and taller than the title's. Whole and fractional steps are real sizes, rounded per coordinate: 0.5x is 640x360, 0.75x is 960x540, 1.25x is 1600x900, 1.5x is 1920x1080, 1.75x is 2240x1260, 2x is 2560x1440 and 3x is 3840x2160. Anything else is rounded to a quarter step, and the scale is lowered if 4096 of the title's pixels times it would not fit the device's largest image. The app's Internal render multiplier sets it |
 | `PES17_ASPECT=<w/h>` | R | a screen wider than 16:9 (up to 3): the title's cameras are given that aspect (the 16:9 floats at `T_DATA_Aspect16x9`/`b`, `title.h`) and the 1280x720 frame is shown stretched to it, so the view is wider and the pitch keeps its shape; the interface is stretched. The Android app sets it from the screen under Settings > Widescreen |
 | `PES17_FPS_LIMIT=<n>` | R | how many frames a second the title draws at most. Unset or 60 is the console's pacing, a frame at every blank. Any other number takes the title off the blank, with that number as its own limiter's; 0 is no limit. The limiter counts whole milliseconds a frame, so 120 gives 125 and 144 gives 166. The launcher's FPS LIMIT entry sets it in the settings file ([rendering.md](rendering.md#more-than-60-frames-a-second)) |
 | `PES17_MSAA=<n>` | R | draws every surface the title multisamples at n samples, rounded down to what the device offers |
@@ -142,6 +142,7 @@ reached before the run ends.
 
 | switch | effect |
 |---|---|
+| `PES17_BC_FALLBACK=<auto or off or on>` | R | whether a BC1–BC5 texture is decoded in software when the GPU can sample it. `auto` (unset) keeps the driver's sampling for a format it really supports and gets right, and decodes where it does not; `off` uses the driver for every format it supports (a format it cannot sample is still decoded — there is no other path); `on` always decodes. The decoder is the same in all three, so colour and alpha do not change. Settings > Graphics > BC texture fallback |
 | `PES17_BC_ASTC` | where the GPU samples ASTC 4x4 LDR and does not sample BC, BC1/BC2/BC3 are converted to ASTC 4x4 instead of RGBA8: a quarter of the memory and of the bytes staged. It is on by default on those devices; `PES17_BC1_ASTC` is the same switch under its older name, and setting either is the same as leaving it |
 | `PES17_NO_BC_ASTC=1` | turns that conversion off, leaving the software decode to RGBA8. This is the side to use in an A/B of the conversion |
 | `PES17_TEXTURE_STORE=<file>` | the file the converted textures are kept in between runs. The app sets `<internal files>/texture_store.bin`; unset leaves the store closed, and it is only written while BC to ASTC is on ([textures.md](textures.md)) |

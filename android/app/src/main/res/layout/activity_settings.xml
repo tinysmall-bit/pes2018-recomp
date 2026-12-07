@@ -230,6 +230,50 @@
                         android:text="@string/render_scale_hint" />
 
                     <TextView
+                        style="@style/SettingLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/bc_fallback_label" />
+
+                    <RadioGroup
+                        android:id="@+id/bc_fallback"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingStart="6dp">
+
+                        <RadioButton
+                            android:id="@+id/bc_fallback_auto"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/bc_fallback_auto"
+                            android:textColor="@color/pes_text" />
+
+                        <RadioButton
+                            android:id="@+id/bc_fallback_off"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/bc_fallback_off"
+                            android:textColor="@color/pes_text" />
+
+                        <RadioButton
+                            android:id="@+id/bc_fallback_on"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="@string/bc_fallback_on"
+                            android:textColor="@color/pes_text" />
+                    </RadioGroup>
+
+                    <TextView
+                        style="@style/SettingHint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/bc_fallback_hint" />
+
+                    <TextView
                         android:id="@+id/scene_scale_label"
                         style="@style/SettingLabel"
                         android:layout_width="match_parent"

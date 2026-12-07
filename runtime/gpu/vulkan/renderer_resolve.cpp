@@ -1195,15 +1195,15 @@ void vk::renderer::Resolve(const gpu::RegisterFile& r)
                                  surfaceWidth <= 2048 && surfaceHeight <= 2048 &&
                                  uint64_t(surfaceWidth) * surfaceHeight <= 1024u * 1024u &&
                                  into.scale == 1.0f;
-    if (composableShape && (g.scale == 1 || composed))
+    if (composableShape && (g.scale == 1.0f || composed))
     {
         // One line per destination that reached this gate, only in a hunt: the
         // gate is what the 2x fix changed, and the image size says the copy the
         // write-back reads was the 256x256 one, not a scaled one.
         if (FetchHunt() && g_kitScaleTold.size() < kMostKitScaleLines &&
             g_kitScaleTold.insert(destination).second)
-            KitLog("kitwb-scale %08X frame %llu scale %d guest %ux%u img %ux%u", destination,
-                   (unsigned long long)g.frames, int(g.scale), into.width, into.height,
+            KitLog("kitwb-scale %08X frame %llu scale %g guest %ux%u img %ux%u", destination,
+                   (unsigned long long)g.frames, double(g.scale), into.width, into.height,
                    HostOf(into.width, into.scale), HostOf(into.height, into.scale));
         // The first 64 resolves of a destination. The kits reuse their scratch
         // destinations player after player -- a few dozen times in a load, in
