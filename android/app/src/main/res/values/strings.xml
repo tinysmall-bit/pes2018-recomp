@@ -547,7 +547,8 @@
     <!-- the About screen -->
     <string name="about_title">About</string>
     <string name="about_project">PES 2018 recomp — a fan recompilation of Pro Evolution Soccer 2018 for Android.</string>
-    <string name="about_source">Source code for this build</string>
+    <string name="about_source">Recompiled for Android</string>
+    <string name="about_by">By Typhon Lhoucine</string>
     <string name="about_license">License</string>
     <string name="about_not_affiliated">Not affiliated with Konami. No game data is included.</string>
     <string name="about_credits">Built on earlier work: mw2-recompiled by PaulCombal and GuruMachanica (GPL-3.0) supplied the Xbox 360 runtime and launcher scaffold this port was adapted from, and dzakyraf/pes2017-recomp is the PES 2017 port upstream. XenonRecomp is by hedge-dev; the repository README carries the full list.</string>

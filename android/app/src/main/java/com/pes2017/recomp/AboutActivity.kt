@@ -22,10 +22,9 @@ class AboutActivity : AppCompatActivity() {
         applySystemBars()
         title = getString(R.string.about_title)
 
-        findViewById<View>(R.id.about_source_link).setOnClickListener { openSource() }
-
-        val source = sourceUrl()
-        findViewById<TextView>(R.id.about_source_link).text = source
+        // The repository link is gone: a build carries its credit, not a URL a
+        // player is invited to follow.
+        findViewById<TextView>(R.id.about_source_link).text = getString(R.string.about_by)
 
         val version = findViewById<TextView>(R.id.about_version)
         // The build line of the launcher: the version name already carries the
@@ -56,35 +55,7 @@ class AboutActivity : AppCompatActivity() {
         }
     }
 
-    private fun openSource() {
-        try {
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(sourceUrl())))
-        } catch (_: Throwable) {
-            // A phone with no browser to open it: the URL is still on screen.
-        }
-    }
-
-    /**
-     * The repository at the exact commit this apk was built from. BuildConfig
-     * carries it, and the version name carries the same string in parentheses;
-     * a local build has no commit, so the repository root is the honest link.
-     */
-    private fun sourceUrl(): String {
-        val sha = BuildConfig.BUILD_SHA.trim().takeIf { it.isNotEmpty() && it != "local" }
-            ?: versionNameSha()
-        return if (sha == null) SOURCE_REPO else "$SOURCE_REPO/tree/$sha"
-    }
-
-    private fun versionNameSha(): String? = try {
-        val name = packageManager.getPackageInfo(packageName, 0).versionName ?: ""
-        Regex("\\(([^)]+)\\)").find(name)?.groupValues?.get(1)
-            ?.trim()?.takeIf { it.isNotEmpty() && it != "local" }
-    } catch (_: Throwable) {
-        null
-    }
-
     companion object {
-        private const val SOURCE_REPO = "https://github.com/sharifhidayatulloh/pes2018-recomp"
         private const val LICENSE_ASSET = "LICENSE"
     }
 }
