@@ -5,12 +5,27 @@
   "head_before_session_2": "01f48b5d3b60072cce792c640f2699213c5bd984",
   "xex_sha256": "18d1e93ee219bd590b2558b6004b05785a36e3bcb01219ef0bccb4bab3552c5d",
   "checkpoint_parts": {
-    "part-00": { "bytes": 419430400, "md5": "856245cf29f1ea1a9eb6efe429ca2753" },
-    "part-01": { "bytes": 419430400, "md5": "b45f207a3a66b621d3b4e45328fc01cf" },
-    "part-02": { "bytes": 419430400, "md5": "09fbefad31eaeb7b59fc9800686cddc6" },
-    "part-03": { "bytes": 285068020, "md5": "b617cd96b782ece1ed4bf330128498eb" }
+    "part-00": {
+      "bytes": 419430400,
+      "md5": "856245cf29f1ea1a9eb6efe429ca2753"
+    },
+    "part-01": {
+      "bytes": 419430400,
+      "md5": "b45f207a3a66b621d3b4e45328fc01cf"
+    },
+    "part-02": {
+      "bytes": 419430400,
+      "md5": "09fbefad31eaeb7b59fc9800686cddc6"
+    },
+    "part-03": {
+      "bytes": 285068020,
+      "md5": "b617cd96b782ece1ed4bf330128498eb"
+    }
   },
-  "checkpoint_archive": { "format": "zstd (tar.zst)", "bytes": 1543359220 },
+  "checkpoint_archive": {
+    "format": "zstd (tar.zst)",
+    "bytes": 1543359220
+  },
   "rebuild_session_2": {
     "targets": 704,
     "command": "ninja -C build-android -j4 pes17",
@@ -39,7 +54,11 @@
     "signer_same_as_build_27": true,
     "install_over_27_keeps_data": true
   },
-  "localization": { "indonesian_entries": 587, "arabic_entries": 587, "keys_match_values": true },
+  "localization": {
+    "indonesian_entries": 587,
+    "arabic_entries": 587,
+    "keys_match_values": true
+  },
   "host_tests": "10/10 pass (durable, log, bc, volume, version, xmp, texture-store, skipped-keys, render-scale, dynamic-scale)",
   "armv8_baseline": {
     "flags": "-march=armv8-a -moutline-atomics (PES_ARMV82=OFF)",
@@ -56,5 +75,67 @@
     "ndk": "/tmp/tools/android-ndk-r28c (28.2.13676358)",
     "gradle": "8.11.1, GRADLE_USER_HOME=<checkpoint>/gradle-home"
   },
-  "device_verification": "none (no device, emulator or adb in this workspace)"
+  "device_verification": "none (no device, emulator or adb in this workspace)",
+  "session_4_checkpoint": {
+    "created": "2026-12-07T10:21:41Z",
+    "git_branch": "fixv8.3",
+    "git_head": "5911f9bc40b355a977a3defe70cea3e8c205522b",
+    "build_tree_path": "/tmp/ckpt",
+    "archive": {
+      "format": "zstd (tar.zst)",
+      "bytes": 1789359173,
+      "sha256": "8ffbacd8041faa49aae422b0f4094bb006152133b8f959e40e2896e55a72de73",
+      "uncompressed_bytes": 5198428160,
+      "part_bytes": 419430400,
+      "parts": [
+        {
+          "name": "part-00",
+          "bytes": 419430400,
+          "md5": "36c2215b66180b53afb4ff297407afa1",
+          "link": "https://gofile.io/d/STB0b5tb"
+        },
+        {
+          "name": "part-01",
+          "bytes": 419430400,
+          "md5": "7627074666195ff2592f8bad33317728",
+          "link": "https://gofile.io/d/xrJV87ti"
+        },
+        {
+          "name": "part-02",
+          "bytes": 419430400,
+          "md5": "7712ae91e8468a0a8dacd2cd3a38e907",
+          "link": "https://gofile.io/d/KIvcjucH"
+        },
+        {
+          "name": "part-03",
+          "bytes": 419430400,
+          "md5": "8e8809cc15f15330f78ee69fd8ed2998",
+          "link": "https://gofile.io/d/bW2rK2HN"
+        },
+        {
+          "name": "part-04",
+          "bytes": 111637573,
+          "md5": "914c27c1fcfbc9963ccd6ec41d015af3",
+          "link": "https://gofile.io/d/C5ZwrvTX"
+        }
+      ]
+    },
+    "libpes17_stripped": {
+      "bytes": 101105552,
+      "sha256": "27077e55c4db8c78e9eb21de069af817819d24e392dff5c243d8d819bcb54b67"
+    },
+    "libpes17_unstripped": {
+      "bytes": 373420696,
+      "sha256": "c89621d4fbfd7578972d4c4c09a7f13c9ec06064124ecc4ebab27a584962d56a"
+    },
+    "apk": {
+      "name": "PES2018-recomp-0.3.6-rc1-30.apk",
+      "bytes": 49623285,
+      "sha256": "1bc40a3ce5885f181b96505e394a4861f1218e92606b068e1fe95bba38318ca3",
+      "md5": "32114a97ec085b9580f32f851cc38e56",
+      "gofile": "https://gofile.io/d/0zNjjVw4"
+    },
+    "host_tests": "10/10 pass",
+    "device_verification": "none"
+  }
 }
