@@ -738,3 +738,164 @@ was copied from that APK.
 * Download: https://gofile.io/d/vlTnwiGb (GoFile). The server's reply reports
   `size 131924367`, `md5 71afa57ee042dd471d048cf88f30d221`, which is the APK built
   and hashed above; the 0.3.4 build (https://gofile.io/d/PoXDIC9G) was left in place.
+
+## 14. Session 4 (branch `fixv8.3`): the 104 MB library, and Adreno Tools that was not there
+
+Two defects were found before any size work, both in the build rather than in the code.
+
+### 14.1 Adreno Tools was missing from 0.3.5 (VERIFIED, now fixed)
+
+`libadrenotools` is optional in `cmake/android.cmake`: if `third_party/libadrenotools` is not
+present the target links without `PES17_HAVE_ADRENOTOOLS` and only prints a `STATUS` line into
+a configure log hundreds of lines long. `android/fetch_deps.sh` pins commit
+`c6f1d2df63e792e3be6cb3bc95ee6bb9a2503d21`, and that commit is **no longer on the remote**:
+
+```
+$ git fetch --depth 1 origin c6f1d2df63e792e3be6cb3bc95ee6bb9a2503d21
+fatal: remote error: upload-pack: not our ref c6f1d2df...
+```
+
+So fetch_deps failed, the build silently went ahead without the dependency, and the apk shipped:
+
+* `libpes17.so` in 0.3.5 has **0** symbols matching `adrenotools` (now: 7).
+* Its `lib/arm64-v8a/` holds only `libpes17.so`, `libarchive-jni.so` and `libc++_shared.so`.
+  The three hook libraries `adrenotools_open_libvulkan` dlopens by name
+  (`runtime/android/driver.cpp`: `libmain_hook.so`, `libhook_impl.so`, and
+  `libfile_redirect_hook.so` for `ADRENOTOOLS_DRIVER_FILE_REDIRECT`) were **not in the apk**.
+  An imported Turnip driver could not have loaded on 0.3.5; the driver screen would have shown
+  `driver: ... is missing -- it is not in this apk`.
+* The Turbo, user-memory and CPU/GPU-mapping entry points (`adrenotools_set_turbo`,
+  `adrenotools_import_user_mem`, `adrenotools_mem_cpu_map`, `adrenotools_mem_gpu_allocate`,
+  `adrenotools_validate_gpu_mapping`) were absent from the library for the same reason.
+
+What is packaged now, and how it is reached:
+
+| Piece | Where it comes from | Present in 0.3.6 |
+|---|---|---|
+| libadrenotools | bylaws/libadrenotools, **BSD-2-Clause**, commit `8fae8ce254dfc1344527e05301e43f37dea2df80`, submodule `lib/linkernsbypass` `aa3975893d83ef1bc84c321ec60c65fbf1287887` | linked into `libpes17.so` (`PES17_HAVE_ADRENOTOOLS=1`, 7 exported symbols) |
+| `libmain_hook.so` | built from the same subdirectory (`CMakeLists` target `main_hook`) | 3,968 B, in the apk |
+| `libhook_impl.so` | target `hook_impl` | 38,488 B, in the apk |
+| `libfile_redirect_hook.so` | target `file_redirect_hook` | 3,752 B, in the apk |
+| Driver downloads | `java/com/pes2017/recomp/DriverDownloader.kt`, K11MCH1 AdrenoToolsDrivers (Turnip v26.0.0 R8) | unchanged |
+
+Initialisation path (unchanged, now actually compiled in): Kotlin `NativeBridge` passes the
+unpacked driver directory and library name → `android::driver::Select` → `android::driver::Open`
+→ `adrenotools_open_libvulkan(..., ADRENOTOOLS_DRIVER_CUSTOM | ADRENOTOOLS_DRIVER_FILE_REDIRECT,
+cache/driver_tmp/, nativeLib, driverDir, name, files/driver_files/, nullptr)`. The hooks are
+`dlopen`ed by plain name out of the apk's own library directory, which is why the apk must install
+extracted (`useLegacyPackaging = true`) and why they have to sit beside `libpes17.so`.
+**No driver selected** (the default, and every Mali device) still goes straight to the system
+Vulkan driver: adrenotools is not a startup dependency, so nothing about Mali loading changed.
+
+`android/fetch_deps.sh` now pins `8fae8ce…`, and a build without the directory prints a
+`WARNING` rather than a `STATUS` line.
+
+### 14.2 The 0.3.5 apk carried 81.77 MB of zip padding (VERIFIED, now fixed)
+
+The published 0.3.5 file is 131,924,367 B while its 449 entries compress to 50,039,214 B. Walking
+its local headers finds 1,698 records: the 449 real ones plus **1,249 zero-length records whose
+extra field is 65,505 B**, an unreferenced dead strip between the last file and the central
+directory. 81,766,155 B — 62% of the download — was nothing. (Both apks pass
+`zipalign -c -P 16 4`; the padding is extra fields and dummy records, not misalignment, which is
+why the existing verifier did not catch it.) The Gradle output does not contain it, so it was
+added by a post-processing alignment pass, not by the build.
+
+The `tools/verify_android_libs.sh` call now also checks the *entry count* is what Gradle produced;
+the size of the apk against the sum of its compressed entries is the cheap check
+(0.3.5: +81.8 MB; 0.3.6: +81 KB).
+
+### 14.3 Where the 104,545,112 B went (VERIFIED, `llvm-readelf -S` on the stripped library)
+
+| Section | 0.3.5 | 0.3.6 | Note |
+|---|---:|---:|---|
+| `.text` | 74,660,444 | 74,668,476 | +8 KB of adrenotools |
+| `.dynsym` | 7,558,752 | 7,559,256 | 314,947 symbols |
+| `.eh_frame` | 5,641,676 | 5,642,616 | unwind tables |
+| `.dynstr` | 5,250,390 | 5,250,976 | symbol names |
+| `.data` | 2,544,656 | 2,544,656 | incl. `PPCFuncMappings` 2,503,056 |
+| `.gnu.hash` | 2,097,204 | 2,097,288 | |
+| `.eh_frame_hdr` | 1,275,732 | 1,275,876 | |
+| `.rodata` | 840,508 | 840,972 | |
+| `.gnu.version` | 629,896 | 629,938 | |
+| `.rela.dyn` | 3,870,168 | **419,519** | now `SHT_ANDROID_RELA` |
+| `.data.rel.ro` | 125,352 | 125,352 | |
+| `.gcc_except_table` | 27,680 | 28,024 | |
+| `.bss` (not in file) | 5,648,008 | — | |
+| **file** | **104,545,112** | **101,105,552** | |
+
+Attributed from the 611 `ppc_recomp` objects and the 96 runtime objects (`llvm-size -A` per object,
+then summed):
+
+* **73,171,832 B of `.text` is recompiled guest code** — 98.0% of the section, 70% of the library,
+  155,920 `sub_XXXXXXXX` functions averaging 469 B each. The runtime itself is 1,084,368 B of
+  `.text`; the rest is vendored static libraries (ffmpeg-xma, XenonRecomp's patcher, libmspack).
+* 5,492,752 B of `.eh_frame` is the guest code's unwind tables (97.4% of the section).
+* `PPCFuncMappings` is a single 2,503,056 B table in `.data`: guest address → recompiled function.
+* `.dynsym`/`.dynstr`/`.gnu.hash`/`.gnu.version` = 15,537,458 B, for 314,947 symbols, of which
+  155,920 are the guest functions. They are dynamic because `dladdr` in the crash handler resolves
+  addresses through `.dynsym` (`docs`, `runtime/platform.cpp`); a crash report without them is a
+  list of hex addresses.
+
+### 14.4 What was applied, and what was measured and rejected
+
+Applied — **packed dynamic relocations** (`-Wl,--pack-dyn-relocs=android` in `cmake/android.cmake`):
+the 160k `R_AARCH64_RELATIVE` records that `.data.rel.ro` and the guest base pointers need were
+24 B each; the packed form Android's linker has read since API 23 (this app is API 26) is a bitmap
+plus run-length runs of the same relocations. `.rela.dyn` 3,870,168 → 419,519, **−3,450,649 B**,
+and nothing is resolved any differently. This is the whole library change: **−3,439,560 B (−3.29%)**.
+Steady-state performance is untouched — the records are read once, while `dlopen` maps the library.
+
+Measured and rejected:
+
+* **`--gc-sections` / `-ffunction-sections` / `-fdata-sections`** — already on in every compile and
+  link line (the NDK toolchain adds them). Nothing to gain; every recompiled function is reachable
+  through `PPCFuncMappings`, so a section walk cannot drop any of them.
+* **`-Wl,--icf=safe`** (identical-code folding) — built and relinked: **0 bytes saved**, the output
+  is the same size to the byte. Every guest function's address is taken by the mapping table, and
+  `safe` ICF does not fold address-taken functions. `all` would fold them and break guest code that
+  compares function pointers.
+* **Dropping `.eh_frame` from the recompiled tree** (`-fno-unwind-tables`, worth ~6.5 MB) — rejected.
+  `runtime/platform.cpp` and `runtime/crash.cpp` walk frames with `_Unwind_Backtrace`, which needs
+  unwind tables for *every* frame; a guest stack trace would stop at the first guest function. That
+  is the feature crash reports exist for.
+* **Hiding the exported symbols to shrink the dynamic tables** (worth 15,537,458 B in theory) —
+  rejected on measurement. A local `.symtab` + `.strtab` for the same symbols is 11,618,832 +
+  3,376,255 = 14,995,087 B, so the "cheaper" layout saves 542 KB, and `dladdr` no longer works.
+* **LTO/ThinLTO** — not attempted. It is a full recompile of the 611 generated units with no device
+  to check `sub_` code identity or frame times on, `-ffunction-sections` + GC already do the
+  dead-code work, and the guest tree is generated code where cross-unit inlining mostly trades size
+  for size. Nothing here can show a win, so nothing was shipped on a guess.
+* **`-Os` / lower optimization** — rejected: it is the Snapdragon/Mali frame time, and the request
+  was explicitly not to buy size with it.
+
+The honest conclusion: **~78% of the library is the recompiled game and the tables it needs**
+(73.17 MB code + 5.49 MB unwind + 2.50 MB map), which cannot shrink without removing guest code or
+crash diagnostics. The remaining ~22% is symbol and relocation machinery, already the cheaper of
+the two layouts, and now with its relocations packed.
+
+### 14.5 Build 30
+
+* `libpes17.so` unstripped 373,420,696 B; **stripped 101,105,552 B**,
+  sha256 `27077e55c4db8c78e9eb21de069af817819d24e392dff5c243d8d819bcb54b67`;
+  LOAD segments 16 KB aligned; `.dynsym` intact (314,972 symbols), `.symtab` stripped.
+* `libc++_shared.so` 1,253,080 B, sha256 `430f7cde…` (NDK r28c, `--strip-all`).
+* Hooks: `libmain_hook.so` `61888990…`, `libhook_impl.so` `f32d77da…`,
+  `libfile_redirect_hook.so` `33cbb207…` — all four are byte-identical to the ones inside the apk.
+* apk `PES2018-recomp-0.3.6-rc1-30.apk`: versionCode **30**, versionName `0.3.6-rc1 (local)`,
+  **49,623,285 B**, sha256 `1bc40a3ce5885f181b96505e394a4861f1218e92606b068e1fe95bba38318ca3`,
+  md5 `32114a97ec085b9580f32f851cc38e56`. Compressed entries sum to 50,039,214 B and the file is
+  49,623,285 B, i.e. no padding. `libpes17.so` inside compresses to 42,025,958 B.
+* Same debug signing key as 27/28/29 (`0b20eeb499df79d9…`), so it updates 0.3.5 in place.
+* Host tests: **10/10 pass** (`ctest` in the tests tree; `render-scale` 59 checks).
+* `tools/verify_android_libs.sh` — 16 KB LOAD alignment ok, apk native libs 16 KB zip-aligned ok.
+
+### 14.6 Not verified
+
+* No Android device: driver selection with a real Turnip package, the three hooks being dlopened by
+  name at run time, Turbo on a Helio, Mali startup with no driver selected, and every frame time.
+  `adrenotools_open_libvulkan` was never executed here — it is linked, packaged and called from the
+  same code path as before, and that is all that can be said without hardware.
+* `SHT_ANDROID_RELA` is resolved by the system linker; it is verified to be what the linker emitted
+  and the apk is installable, but the relocations were not applied on a device.
+* Download: https://gofile.io/d/0zNjjVw4. The 0.3.5 build (https://gofile.io/d/vlTnwiGb) and the
+  0.3.4 build (https://gofile.io/d/PoXDIC9G) are left in place as rollback references.
