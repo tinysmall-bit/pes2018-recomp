@@ -735,3 +735,6 @@ was copied from that APK.
   §12 (ARMv8.0, Vulkan 1.1 fallback); running it there is the missing evidence.
 * Snapdragon: no regression is claimed or measured -- but nothing Snapdragon-specific
   was changed either (no vendor branch, no MSAA or scale default moved).
+* Download: https://gofile.io/d/vlTnwiGb (GoFile). The server's reply reports
+  `size 131924367`, `md5 71afa57ee042dd471d048cf88f30d221`, which is the APK built
+  and hashed above; the 0.3.4 build (https://gofile.io/d/PoXDIC9G) was left in place.
