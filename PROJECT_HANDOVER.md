@@ -565,3 +565,173 @@ built.
   behaviour and the defaults were not touched by this session's code.
 * Mali: nothing is claimed. The library's requirements are established statically
   (§12.4); loading it on a Mali GPU is the missing evidence.
+
+## 13. Session 3 (branch `fixv8.3`): per-copy scale factors, and the VM GameDroid port
+
+### 13.1 The branch
+
+`fixv8.2` was at `544d3fd736a4f34c2b85997e4f6be1129745b38b` with a clean tree and
+equal to its remote. `fixv8.3` was created from it and pushed before anything else
+was touched; `git ls-remote origin fixv8.3` answered `544d3fd...` at that point.
+Nothing in `fixv8.2` was modified.
+
+### 13.2 The fix: a resolve copy is read back at its own scale
+
+`FitSurfaceScale` (render_scale.h) draws a surface at a smaller scale of its own
+when its scaled image would not fit the device's largest image -- the 3328-row
+crowd atlas at 1.5x is drawn at 0.75, which is 1.125x of the title's. The shader's
+guest-size factor, which turns the bound image's size back into the size the title
+gave the surface, was **one number a draw**, taken from `g.scale` and
+`g.sceneScale`. A draw that bound a fitted copy beside an ordinary one sampled one
+of them at the wrong size: shifted, stretched, or black at the edges.
+
+Now:
+
+* `bindings::kCopyScales` is a sixth uniform block of set 0: one float a texture
+  slot, the reciprocal of the scale that slot's copy was made at (`CopyFactor` in
+  render_scale.h -- surface scale times frame scale, exactly 1 when neither is
+  scaled). It is allocated with the draw's other constants in the frame arena and
+  filled by the draw once the textures are bound, because a slot's copy is not
+  known before its fetch is.
+* The push block keeps the scaled-slot mask and the target's factor, and is now
+  8 bytes instead of 12. A Mali driver gives 128 bytes of push constants and 32
+  floats do not fit beside the rest, which is why the table is a block.
+* The shader reads the table with a **constant** index (the slot is known when the
+  program is translated), so no driver has to cope with a run-time index.
+* `render-scale` covers it: 1x/1.5x/0.5x/0.75-of-1.25x round trips, and the fitted
+  atlas (3328 rows -> a 3744-row copy) which reads back as 3328 through its own
+  factor and not through the frame's alone. **59 checks, 10/10 suites pass.**
+
+Not verified: this is SPIR-V the host cannot run. The translation follows the
+existing constant-array idiom exactly (`LoadConstant`), the pipeline layout change
+is arithmetic, and the build compiled, but a shader that the driver rejects would
+only show on a device -- the log line `renderer: skipped (n so far): ...` and a
+black surface are what to look for.
+
+### 13.3 The comparison APK: what is verified
+
+| | |
+|---|---|
+| Name | PES 2018 PORT ANDROID (VM GAMEDROID) 1.0-06.12.1803.apk |
+| Size | 134,399,798 bytes |
+| SHA-256 | `2825a342abc49ec3cdc280269c559b5ba9f0a38a44894175d441f8716556a088` |
+| MD5 | `50ccb1a8aa80bedcf8bda2a55e239dbf` |
+| Package | `com.pes2018.port`, versionCode `489243`, versionName `1.0-06.12.1803` |
+| SDK | min 28, target 35, compileSdk 37 (`platformBuildVersionName 17`) |
+| ABI | **arm64-v8a only** |
+| Vulkan | `android.hardware.vulkan.version` **required, 0x00403000 = Vulkan 1.3** |
+| Label | "PES 2018", isGame, `extractNativeLibs=true` |
+| Activities | LauncherActivity, PesActivity (`:game` process), ControlsEditor, HudEditor |
+
+Native libraries (aarch64 ELF, NDK r27c note, BIND_NOW):
+
+| Library | Bytes |
+|---|---|
+| libmain100.so | 118,544,552 |
+| libmain105.so | 120,577,816 |
+| libhook_impl.so | 277,648 |
+| libarchive-jni.so | 2,406,200 |
+| libmain_hook.so, libfile_redirect_hook.so, libgsl_alloc_hook.so | 3.7-4.0 KB each |
+
+Assets: `assets/spirv/nr_pipeline_recipes.bin` (15.6 MB),
+`nr_pipeline_recipes_sem_bindless.bin` (11.6 MB), `nr_spirv_seed.bin` (41.7 MB) --
+prebuilt pipeline/spirv caches.
+
+`DT_NEEDED` of libmain100.so is only Android system libraries (`libandroid`,
+`liblog`, `libm`, `libOpenSLES`, `libdl`, `libGLESv1_CM`, `libGLESv2`, `libc`) --
+Vulkan is reached at run time.
+
+**What it is.** Symbols and strings decide it: `Xex2LoadImage`, `XexPatcher`,
+`xe::gpu::xenos::*`, `xe::gpu::SpirvShader`, `xe::gpu::texture_util::*`,
+`nr::xenos::Frontend::{Draw,Resolve,Swap,Shader,Clear,SetWriteWatch}`,
+`nr::PipelineCache::SaveRecipes`, `glslang`, `spv::Builder`, SDL. This is a
+**Xenia-derived Xbox 360 emulator with its own Vulkan backend ("nr")**, which loads
+the guest XEX at run time and translates CPU and GPU state as it goes. It is not a
+static recompilation and it is not a Wine/Winlator container: there is no wine,
+box64, box86, dxvk or vkd3d string in either main library.
+
+**Its own driver handling.** `adrenotools_open_libvulkan`, `adrenotools_set_turbo`,
+`adrenotools_gpu_mapping` are linked in: it can load a user-supplied Vulkan driver
+(Turnip) on Adreno. On Mali it falls back to the system driver, and its own message
+says what it needs: *"Vulkan: o driver nao tem Vulkan 1.3 nem a extensao
+VK_KHR_dynamic_rendering; experimente um driver customizado (Turnip) se a GPU for
+Adreno"*. So it is **stricter** than this port, not looser: Vulkan 1.3 with dynamic
+rendering is a requirement, minSdk 28, arm64 only.
+
+**How it scales.** The shader carries `layout(constant_id = 0) const float
+xe_render_scale = 1.0;` -- a **specialization constant**, with the note *"escala na
+push constant: pipelines valem em qualquer resolucao interna"* (scale is not a push
+constant, so pipelines are valid at any internal resolution). It also has a
+run-time internal resolution controller driven by measured GPU time and thermal
+status (`NativeRender: resolucao dinamica x{..} -> x{..} (GPU .. ms/quadro)`,
+`... (limite de temperatura)`, with a floor and a way back up), environment
+switches `NR_RENDER_SCALE`, `PES_RENDER_SCALE`, `PES_RENDER_SCALE_MIN_PITCH`,
+`PES_AFFINITY` (core pinning, off unless set), plus debug switches
+(`NR_FORCE_VULKAN_11`, `NR_FRAMES_IN_FLIGHT`, `NR_COUNT_MSAA`, `NR_DEPTH_STORE_NONE`,
+`NR_KEEP_OLD_TARGETS`, ...). It reads Mali's utilization node
+(`/sys/class/misc/mali0/device/utilization`).
+
+### 13.4 Why it is said to be smooth on older Mali -- and what that is worth
+
+Established: it lowers the internal resolution while it plays, from measured GPU
+frame time and from the phone's thermal state, and it can hold its pipelines across
+those changes. **Inference** (not measured): reports of "smooth on old Mali" are
+most plausibly that controller plus a low default internal resolution, i.e. a
+visibly softer picture, and they cannot be read as the same workload running
+faster. **Unknown**: its exact default scale, its frame pacing, whether it runs at
+all on the Mali parts in question -- on a driver without Vulkan 1.3 and dynamic
+rendering it refuses by its own message. Treat the reports as user testimony.
+
+The comparison could not be run: no Android device, emulator or GPU is available
+here, so there is no FPS, frame time, 1 % low, thermal or battery number for either
+port. Nothing in this section is a benchmark.
+
+### 13.5 Side by side
+
+| Area | VM GameDroid port | This port | Finding |
+|---|---|---|---|
+| Architecture | Xenia-derived emulator (Xex2 loader, PPC JIT, `nr` Vulkan backend) | Static recompilation of the guest, native renderer | Different kind of program; emulation overhead is its own |
+| CPU requirement | arm64-v8a, minSdk 28 | arm64-v8a, minSdk 26 | Both ARMv8 |
+| ARMv8.0 path | Not established (no LSE scan of its libs was made) | `-march=armv8-a -moutline-atomics`, LSE only inside guarded compiler-rt helpers (§12.4) | Ours is documented |
+| Graphics API | Vulkan 1.3 + `VK_KHR_dynamic_rendering` **required** | Vulkan 1.1 fallback with render passes and 1.3 dynamic rendering | Ours runs on more drivers |
+| Custom driver | adrenotools (Turnip) for Adreno | None; system driver | Not transferable |
+| Texture handling | Xenos formats, spirv seed/recipe caches | BC with Mali hardware path and CPU fallback, shader cache keyed by vendor/driver | Both cache; path differs |
+| Internal resolution | Specialization constant + run-time controller (GPU time, thermal) | `PES17_SCALE`, `PES17_SCENE_SCALE`, `PES17_DYNAMIC_SCALE` (heat and load rules) | Comparable feature; defaults differ |
+| Scale in pipelines | Specialization constant, so a scale change keeps pipelines | Scale is not pipeline state at all (push/arena), so ours also keeps them | Same effect by another route |
+| Threading | JIT + workers, optional core pinning | Recorder thread, frame slots, no pinning by default | Not comparable without measurements |
+| Memory | Emulator arena + guest memory | Frame arena (512 MB target), shadow, caches | Not comparable |
+| Visual quality | Unknown without running it | 1x-3x internal, MSAA, FSR-like present | Unknown |
+
+Transferable ideas: run-time resolution control from measured GPU time and thermal
+status (this port already has both rules in `dynamic_scale.h`), and keeping scale
+out of pipeline state (already the case). Not transferable: the emulator's JIT and
+Xenia's GPU emulation, and adrenotools for Mali. No binary, source or implementation
+was copied from that APK.
+
+### 13.6 This build
+
+* Branch `fixv8.3`; commits `d6ac105` (renderer + test) and `0a30d24` (version).
+* Native: `ninja -C build-android -j4 pes17`, 18 targets relinked, exit 0.
+  Unstripped 376,687,264 B `c89621d4fbfd7578972d4c4c09a7f13c9ec06064124ecc4ebab27a584962d56a`;
+  stripped 104,545,112 B `ecfb838747e4930eca1f136a83ba3948250206eb89182ec8dd6b9eb688e10af3`;
+  first two `LOAD` segments aligned `0x4000` (16 KB).
+* `libc++_shared.so` shipped stripped, 1,253,544 B
+  `cd61762848882a16c8244c964a6f396c0caa0b440588a210ce9cc4ab0e6d9f0c` (same file as 0.3.4).
+* APK `:app:assembleDebug -PprebuiltNative=...`, `com.pes2018.recomp`, versionCode
+  **29**, versionName `0.3.5-rc1 (local)`, 131,924,367 B,
+  sha256 `d33c3bae2d8a26fda225b5bff8b98a9e06c27aa8fc89f69bc70b7f158bb39088`,
+  md5 `71afa57ee042dd471d048cf88f30d221`. Packaged natives are byte-identical to
+  the build outputs above; 1174 resource entries carry `in`/`ar` configurations
+  (587 each), so both translations are in it.
+* Signing: the same debug key as builds 27 and 28, so it updates an installed build
+  in place; app data is kept.
+
+### 13.7 Still not verified
+
+* No device: the nine scales, the BC modes, the black surfaces at 0.5x/1.5x, the
+  translated shader's new table, Indonesian/Arabic layout and RTL mirroring, the
+  Crystal Blue palette, loading on Mali, and every performance number.
+* Helio G85 / Mali-G52: no claim. The library's static requirements are the same as
+  §12 (ARMv8.0, Vulkan 1.1 fallback); running it there is the missing evidence.
+* Snapdragon: no regression is claimed or measured -- but nothing Snapdragon-specific
+  was changed either (no vendor branch, no MSAA or scale default moved).
