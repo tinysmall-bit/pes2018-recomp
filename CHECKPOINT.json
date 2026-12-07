@@ -1,28 +1,26 @@
 {
-  "created": "2026-12-07T02:55:00Z",
+  "created": "2026-12-07T04:20:00Z",
   "git_branch": "fixv8.2",
-  "git_head_at_session_start": "ef2154f0664a5c6aa46c294ae46c0b3d086ff11e",
+  "git_head": "7092f98",
+  "head_before_session_2": "01f48b5d3b60072cce792c640f2699213c5bd984",
   "xex_sha256": "18d1e93ee219bd590b2558b6004b05785a36e3bcb01219ef0bccb4bab3552c5d",
   "checkpoint_parts": {
-    "part-00": { "bytes": 419430400, "md5": "856245cf29f1ea1a9eb6efe429ca2753", "sha256": "24e7c536ef9ea091765fa6cae7e5af73054b8cfced405b41f0382feb06471973" },
-    "part-01": { "bytes": 419430400, "md5": "b45f207a3a66b621d3b4e45328fc01cf", "sha256": "31340eff5a41999bd58b4245c488ea051a153528a83406c8807277e51fe65abc" },
-    "part-02": { "bytes": 419430400, "md5": "09fbefad31eaeb7b59fc9800686cddc6", "sha256": "55e51af67157cb5e83223d09239bc6ec65c17f8b3b36157f9df3efe43c8195b6" },
-    "part-03": { "bytes": 285068020, "md5": "b617cd96b782ece1ed4bf330128498eb", "sha256": "10f8797ccbcf65616b57e996d358bf5e9f3b498085d2425092e21d8928995b3c" }
+    "part-00": { "bytes": 419430400, "md5": "856245cf29f1ea1a9eb6efe429ca2753" },
+    "part-01": { "bytes": 419430400, "md5": "b45f207a3a66b621d3b4e45328fc01cf" },
+    "part-02": { "bytes": 419430400, "md5": "09fbefad31eaeb7b59fc9800686cddc6" },
+    "part-03": { "bytes": 285068020, "md5": "b617cd96b782ece1ed4bf330128498eb" }
   },
   "checkpoint_archive": { "format": "zstd (tar.zst)", "bytes": 1543359220 },
-  "checkpoint_lib_verified": {
-    "path": "prebuilt/arm64-v8a/libpes17.so",
-    "bytes": 375164952,
-    "sha256": "ae13f60707cfbf7193eec3d89678fe90fc095a1fd7892de75dff1dfc3b9528f0"
-  },
-  "rebuild": {
+  "rebuild_session_2": {
+    "targets": 704,
+    "command": "ninja -C build-android -j4 pes17",
     "libpes17_unstripped": {
-      "bytes": 376683848,
-      "sha256": "a932095c83825ba1d6e101db563371406a39037432aebc13f3309ad772be4132"
+      "bytes": 376689440,
+      "sha256": "248cc790431ef1f2a211babcc2828fd032a5384d40951f81beb33bfe3dc32e02"
     },
     "libpes17_stripped": {
-      "bytes": 104544376,
-      "sha256": "301aab9bf249c6843071d36575b200eca4eb2434bc30b9d8efa365fb8f1ca6e4"
+      "bytes": 104545048,
+      "sha256": "ffde71197c1c3fe11e31b729444f89b4bed84e78610d417fc72f5551e70dc682"
     },
     "libcxx_shared_stripped": {
       "bytes": 1253544,
@@ -30,25 +28,33 @@
     }
   },
   "apk": {
-    "name": "PES2018-recomp-0.3.3-rc1-ef2154f.apk",
-    "bytes": 50029527,
-    "sha256": "846476be4fd929b449bb6d3b45c69ed4dc3715c6b408715aec28090775602331",
-    "md5": "f66695879bb27c05b616731c3a642b38",
-    "versionCode": 27,
-    "versionName": "0.3.3-rc1 (local)",
-    "gofile": "https://gofile.io/d/UApOSQqB",
-    "signed": "debug key"
+    "name": "PES2018-recomp-0.3.4-rc1-28.apk",
+    "bytes": 50120671,
+    "sha256": "176e3221c1f6c007f0524eeb2e42dc5c8a55f61f2c4d7fa2be2a83885330a2bc",
+    "md5": "fbda421f4cd300b34ddfc05982393c4a",
+    "versionCode": 28,
+    "versionName": "0.3.4-rc1 (local)",
+    "gofile": "https://gofile.io/d/PoXDIC9G",
+    "signer_sha256": "0b20eeb499df79d938a384dc215fbd102e7a31612f2da324064a63157885a164",
+    "signer_same_as_build_27": true,
+    "install_over_27_keeps_data": true
+  },
+  "localization": { "indonesian_entries": 587, "arabic_entries": 587, "keys_match_values": true },
+  "host_tests": "10/10 pass (durable, log, bc, volume, version, xmp, texture-store, skipped-keys, render-scale, dynamic-scale)",
+  "armv8_baseline": {
+    "flags": "-march=armv8-a -moutline-atomics (PES_ARMV82=OFF)",
+    "lse_instructions_outside_compiler_rt_helpers": 0,
+    "lse_matches_total": 7,
+    "evidence": "llvm-objdump of the shipped stripped lib: all LSE at 0x6120570-0x6120770, inside __aarch64_* helpers below __aarch64_have_lse_atomics"
   },
   "env": {
-    "nproc": "2",
-    "ram": "4 GB",
+    "nproc": "4",
+    "ram": "8 GB",
     "tmp_disk": "10 GB",
-    "workspace_disk": "8 GB",
     "jdk": "/tmp/tools/jdk",
     "sdk": "/tmp/tools/sdk",
     "ndk": "/tmp/tools/android-ndk-r28c (28.2.13676358)",
-    "cmake": "4.5.1 (pip)",
     "gradle": "8.11.1, GRADLE_USER_HOME=<checkpoint>/gradle-home"
   },
-  "host_tests": "8 of 9 pass; `log` fails with the pre-existing 'the line keeps its level marker'"
+  "device_verification": "none (no device, emulator or adb in this workspace)"
 }

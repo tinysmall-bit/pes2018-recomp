@@ -340,3 +340,228 @@ checkpoint's `prebuilt/` had only the latter; take the NDK's
 * The recovered tree lives in `/tmp/ckpt`, which is not archived. It can be rebuilt
   from the repository plus `default.xex`, at the cost of the ~40-minute compile.
 * `versionCode` is still 27 and the APK is debug-signed; see §7.
+
+---
+
+## 12. Session 2 (after `01f48b5`): the black surfaces, translations, Crystal Blue
+
+Starting state verified: branch `freebuff/47aef0d8cfb8e696f32f7ce8` (== `fixv8.2`),
+HEAD `01f48b5d3b60072cce792c640f2699213c5bd984`, clean tree, remote equal. The warm
+tree at `/tmp/ckpt` and the toolchains at `/tmp/tools` were still present, and the
+checkpoint library from §3 still hashed `ae13f607…`.
+
+Commits from this session: **`7092f98`** (renderer, tests, resources, palette,
+versionCode 28) — pushed to `fixv8.2` — and the documentation commit that carries
+this section.
+
+### 12.1 The black-texture root causes (source-level, with the code as evidence)
+
+Two independent defects, one per side of 1x:
+
+1. **Above 1x — a surface that did not fit the device's largest image.**
+   `EnsureTarget` clamped a guest target to 2048 x 4096 of the *title's* pixels and
+   `MakeImage` then created `round(guest * target.scale * g.scale)`. Nothing
+   clamped the product. PES 2018's crowd atlas is 128 x 3328 guest rows
+   (`renderer_draw.cpp`, the comment on `maxAllowedHeight`); at 1.5x that is 4992
+   rows, `vkCreateImage` refuses an extent above `maxImageDimension2D` (4096 on
+   every Mali/Adreno part that reports 4096), the image stays null, `EnsureTarget`
+   returns null and the draw is skipped — a black surface, and every fetch of its
+   resolve copy is black with it. 1x and 2x on a 8192-pixel device stay inside the
+   limit, which is why only some scales showed it.
+   Fixed by `runtime/gpu/vulkan/render_scale.h`:
+   `FitSurfaceScale(width, height, wanted, frameScale, limit)` steps a surface's own
+   scale down by quarter steps until `round(guest * scale * frameScale)` fits. The
+   3328-row atlas at 1.5x on a 4096 device becomes 0.75 (3744 rows), drawn whole at
+   a lower resolution rather than not drawn. `renderer_targets.cpp` applies it and
+   logs a line when it lowers a scale.
+2. **Below 1x — a resolve copy bound without its guest-size factor.**
+   `renderer_draw.cpp` marked a slot "scaled" only when `g.scale > 1 || copy scale
+   != 1`, with the comment "only a copy whose image is not the title's size". Below
+   1x the copies *are* smaller than the title's size (a 640x360 copy at 0.5x), so
+   they were not marked, and `shader_translator.cpp`'s `GuestSize` multiplied their
+   size by 1 instead of `1/(0.5)`. The shader then computed half-texel offsets,
+   clamps and unnormalised coordinates against 640x360 while the title meant
+   1280x720: textures came out wrong, and with clamp addressing, black. Now the
+   condition is `g.scale != 1.0f || copy scale != 1.0f`.
+
+The two failures do **not** share a cause; the first is an allocation limit and the
+second a shader uniform.
+
+Evidence for each is the code path above plus the new `render-scale` check, which
+reproduces the atlas case numerically. **No device was available, so neither fix has
+been seen rendering.** The exact missing evidence is a Vulkan capture on a
+4096-pixel phone: `renderer: a 128x3328 surface at 1.5x is 192x4992, over this
+device's 4096-pixel images; drawing it at 0.75x` in the log at 1.5x, and the crowd
+and pitch textures drawn rather than black. At 0.5x, the same log should show no
+allocation fallback and textures should sample normally.
+
+### 12.2 Fractional resolutions — the path, end to end
+
+| Stage | Where | State |
+| --- | --- | --- |
+| Settings label and slider | `SettingsActivity.kt`, `activity_settings.xml`, `Prefs.RENDER_SCALES` | nine steps, 0.5…3, labels `0.5x…3x` |
+| Saved preference | `Prefs.renderScale` (Float), `renderScaleStep` | persisted; a legacy whole-number key is still read |
+| Pause-menu sheet | `QuickGraphics.kt` | step index, relaunch extras |
+| Native hand-off | `GameActivity.applyOptions()` → `PES17_SCALE=%.2f` | one writer |
+| Parse and fit | `renderer.cpp` → `vk::scale::Snap`, `FitFrameScale` | quarter steps; frame lowered only if the present image would not fit |
+| Present images | `renderer.cpp` (`1280x720` base, `MakeImage` multiplies) → `presentWidth/Height` | exact sizes: 640x360, 960x540, 1280x720, 1600x900, 1920x1080, 2240x1260, 2560x1440, 3200x1800, 3840x2160 |
+| Targets | `EnsureTarget` → `FittedScale` | fits the device's limit per surface |
+| Coordinates | `HostCoord`/`HostOf`/`Scaled` | one rounding of `guest * surface * frame` |
+
+Automated: `tests/render_scale_test.cpp` (45 checks) covers the nine present sizes,
+`Snap` (below/above range, NaN), `FitFrameScale` at 2048/4096/16384, the atlas at 1.5x
+on 4096 (0.75, 3744 rows) and 8192 (kept), a 2048-square at 2.5x, the exact-ratio
+path below 0.5, and the scene-scale product. Unverified on hardware: what the nine
+sizes actually look like.
+
+### 12.3 BC fallback — what the three modes do
+
+Unchanged this session (implemented in `01f48b5`), re-read to confirm the wiring:
+`Prefs.bcFallback` → `GameActivity` → `PES17_BC_FALLBACK=auto|off|on` →
+`vk::bc::FallbackMode()` → `texture_cache.cpp`'s `DecodeInSoftware`.
+
+* **Auto** — the per-format `vkGetPhysicalDeviceFormatProperties` probe
+  (`pipeline.cpp`, `g.bcSampled[]`, plus the Qualcomm workaround) decides: hardware
+  sampling where the driver really supports the format, software decode where not.
+* **On** — always decode BC1–BC5 in software, upload as RGBA8 (or ASTC where the
+  device samples it), lighter on the GPU sampler, heavier in memory.
+* **Off** — hardware sampling for every format the device supports; a format it does
+  not support is still decoded, because there is no other path and binding an
+  unsupported format samples black. This is the "mandatory compatibility path" and
+  is documented in the settings hint (`bc_fallback_hint`), which states that the
+  picture is identical in all three and only speed and memory change.
+
+BC1–BC5 semantics (alpha, channel order, mip levels, upload format, cache keys and
+lifetime) are the decoder's, unchanged by the switch; `bc` and `texture-store` host
+checks pass.
+
+### 12.4 ARMv8.0 / older Mali and Cortex-A53
+
+The report "CPU lacks LSE atomics, ARMv8.2-A is required" is the signature of an
+`-march=armv8.2-a` build emitting unguarded LSE. The current build is not that:
+
+* `CMakeLists.txt`: `PES_ARMV82` defaults **OFF**, and the default is
+  `-march=armv8-a -moutline-atomics` (`docs/RECOMP_RESEARCH.md` had this backwards
+  and is corrected).
+* The linked `libpes17.so` (unstripped) contains compiler-rt's dispatch:
+  `__aarch64_cas1_acq_rel`, `__aarch64_cas4_acq_rel`, `__aarch64_cas4_relax`,
+  `__aarch64_cas8_acq_rel` and the byte `__aarch64_have_lse_atomics` (VERIFIED with
+  `llvm-nm`). Every atomic goes through one of those helpers, which branch on that
+  byte, set once from `AT_HWCAP` at load, between an LSE instruction and the
+  `ldaxr`/`stlxr` loop.
+* A full disassembly of the shipped (stripped) library was searched for every LSE
+  mnemonic (`casal`, `cas`, `swp`, `ldadd`, `ldset`, `ldclr`, `ldeor`, `ldapr`):
+  **seven matches, all at 0x6120570-0x6120770, inside the compiler-rt helper
+  region that starts at 0x6120110 and behind the hwcap byte. Nothing else in the
+  library uses an ARMv8.1 instruction.** (VERIFIED)
+* `NativeBridge.kt` does not gate loading on CPU features; it logs which atomic path
+  the core will take.
+* `libc++_shared.so` from NDK r28c is built the same way: its two LSE instructions
+  sit behind `__aarch64_have_lse_atomics` (`binaries scanned: 2 matches, both
+  guarded`, VERIFIED by disassembly).
+* `libarchive-jni.so` is unchanged from the earlier verified build.
+
+So one library loads on ARMv8.0 and uses LSE on a core that has it, with no second
+variant and no downgrade of the fast path. **Not verified:** an actual cold start on
+a Cortex-A53 or an ARMv8.0 Mali device; the evidence is static.
+
+### 12.5 Indonesian and Arabic
+
+`res/values-in/` and `res/values-ar/` each carry all four string files with **587
+entries, exactly the keys of `values/`** (503 + 30 + 11 + 7; checked by a script that
+compares key sets, and both trees parse as XML). The APK contains 587 `(in)` and 587
+`(ar)` configuration entries (`aapt2 dump resources`). Technical names are kept
+(PES 2018, Turnip, Adreno, Vulkan, FSR, HUD, CPK, DpFileList, default.xex,
+SYSTEM00000000, platform names, the MIT text).
+
+Arabic RTL: `supportsRtl="true"` was already set and all layouts use start/end
+padding and margins, so mirroring is the system's. Not verified: how the mirrored
+launcher, settings tabs and the in-game overlay actually look on a phone; the pause
+menu and pad editor use fixed positions inside a custom view, which is where an RTL
+review should start.
+
+### 12.6 Crystal Blue
+
+The palette is the same set of colour names the layouts already use, re-valued in
+`values/colors.xml`, so every screen, dialog, settings row, badge and in-game overlay
+follows: frosted ice page and panels (#F2FAFF), crystal navy type and band
+(#073B66), crystal blue controls (#0288D1), cyan accent (#00A6C9), gold highlight
+kept (#EDBB00). The hardcoded colours in the fifteen drawables were recoloured with
+the same mapping (navy gradients, section bars, the selected-entry band, the
+cursor), and the two themes' accents now point at `pes_crystal`. Red (#DC0014) is
+now used **only** for danger and warning text and the danger button, so destructive
+actions still read as destructive.
+
+### 12.7 Tests
+
+```
+cmake -S tests -B /tmp/bt2 -G Ninja -DCMAKE_CXX_FLAGS="-I/tmp/vkinc"
+cmake --build /tmp/bt2 -j4 && ctest --test-dir /tmp/bt2 --output-on-failure
+```
+
+**10 of 10 pass** (durable, log, bc, volume, version, xmp, texture-store,
+skipped-keys, render-scale, dynamic-scale).
+
+The `log` failure was real and was the test's own: it asserted a line *begins* with
+`[w] `, while `log.h` has documented the timestamp and boot-time stamps in front of
+the marker since the format was written (`%s%s%s\n` with `Stamp()` first). The check
+now asserts the marker is present and in front of the message — the property the
+line's readers rely on — and is not weakened to "contains". The test file's history
+(`ff297bd`) shows it was written against an earlier format; it is not related to the
+renderer changes.
+
+### 12.8 Build, environment, artifacts (VERIFIED)
+
+This runner: **4 cores, 8 GB RAM, 10 GB `/tmp`**. NDK r28c, JDK 17 and SDK 35 in
+`/tmp/tools` as in §10. The warm tree still needed a full recompile because the
+dependency database had been lost in the path rewrite: 704 targets, `ninja -C
+build-android -j4 pes17`, exit 0.
+
+| Artifact | Bytes | sha256 |
+| --- | --- | --- |
+| `build-android/libpes17.so` (unstripped) | 376,689,440 | `248cc790431ef1f2a211babcc2828fd032a5384d40951f81beb33bfe3dc32e02` |
+| `prebuilt-new/arm64-v8a/libpes17.so` (stripped) | 104,545,048 | `ffde71197c1c3fe11e31b729444f89b4bed84e78610d417fc72f5551e70dc682` |
+| `prebuilt-new/arm64-v8a/libc++_shared.so` | 1,253,544 | `cd61762848882a16c8244c964a6f396c0caa0b440588a210ce9cc4ab0e6d9f0c` |
+
+`tools/verify_android_libs.sh`: LOAD segments 16 KB aligned, exit 0.
+
+APK `PES2018-recomp-0.3.4-rc1-28.apk`:
+
+* 50,120,671 B, sha256 `176e3221c1f6c007f0524eeb2e42dc5c8a55f61f2c4d7fa2be2a83885330a2bc`,
+  md5 `fbda421f4cd300b34ddfc05982393c4a`
+* `com.pes2018.recomp`, **versionCode 28**, versionName `0.3.4-rc1 (local)`, minSdk 26,
+  targetSdk 35, arm64-v8a only
+* packaged `libpes17.so` `ffde7119…`, `libc++_shared.so` `cd617628…`,
+  `libarchive-jni.so` `92332de4…` — read back out of the APK and equal to the build
+* 16 KB zip-aligned native libraries
+* GoFile: **https://gofile.io/d/PoXDIC9G** (receipt size and md5 match the local file)
+* local copy: `release/apk/PES2018-recomp-0.3.4-rc1-28.apk`
+
+**Installation over 0.3.3-rc1 (build 27):** an in-place update keeps the app's data
+and settings, and both halves of the requirement are now satisfied.
+
+* versionCode is **28** (was 27), so the "at or below the installed one" refusal no
+  longer applies.
+* The signing certificates are **identical**: `apksigner verify --print-certs` on
+  both APKs reports `CN=Android Debug`,
+  SHA-256 `0b20eeb499df79d938a384dc215fbd102e7a31612f2da324064a63157885a164`. The
+  debug keystore lives in the build home and survived with the checkpoint, so the
+  two APKs were signed by the same key. (VERIFIED on the files, not on a phone:
+  `adb install -r` itself was not run — no device.)
+
+This holds only while the debug keystore is the same one. An APK built on another
+machine, or after that keystore is lost, needs an uninstall (which deletes app data)
+or a rebuild signed from one keystore. A release-signed APK was neither requested nor
+built.
+
+### 12.9 What is still not done
+
+* Rendering at the nine scales, the BC modes and the crowd at 1.5x have **not been
+  seen** on a device. The diagnostics to look for are quoted in §12.1.
+* Arabic mirroring of the pause menu and the pad editor, and Indonesian/Arabic text
+  fitting in narrow layouts, are unchecked visually.
+* No performance measurements: no device, so no FPS, frame times, 1 % lows, CPU/GPU
+  use, memory, temperature or battery numbers. Frame pacing, the caches, thread
+  behaviour and the defaults were not touched by this session's code.
+* Mali: nothing is claimed. The library's requirements are established statically
+  (§12.4); loading it on a Mali GPU is the missing evidence.

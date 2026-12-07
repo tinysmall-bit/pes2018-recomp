@@ -210,26 +210,48 @@ A resolve does not end the submission unless the slot's arena share is half used
 
 ## Resolution scale
 
-`PES17_SCALE=2` or `3`, read once at start-up, makes every EDRAM surface, every
+`PES17_SCALE=<n>`, read once at start-up, makes every EDRAM surface, every
 resolve copy and the present images that many times wider and taller. The
 title is not told. A `Target`'s and a `Resolved`'s sizes, the keys, and every
 rectangle worked out from the registers stay in the title's pixels, and are
 multiplied where they are handed to Vulkan: image extents, render areas,
 viewport and scissor, and the regions of resolves, copies and blits. So the
-frame is still "a colour resolve of 1280x720". The scale is lowered until
-4096 of the title's pixels fit one of the device's images.
+frame is still "a colour resolve of 1280x720".
 
-The scale is a whole number, so the title's scissors and resolve rectangles
-land on pixel boundaries, and it applies to every surface, since the passes
-read each other's at matching sizes. Three things are not a plain
-multiplication:
+The nine steps the launcher offers are 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5
+and 3, and each is a real size: 0.75x is 960x540, 1.25x is 1600x900, 1.75x is
+2240x1260. A hand-written value is rounded to the nearest quarter step inside
+that range (`render_scale.h`, `Snap`). Every coordinate goes through `HostOf`,
+which rounds the product `guest * surface scale * frame scale` once, so the
+targets, viewports, scissors and resolve rectangles of one frame are derived
+from the same number and cannot drift apart by a pixel.
+
+Two limits decide whether the picture is drawn at all:
+
+- **The frame.** The present images and the full-frame surfaces are
+  `1280*scale` by `720*scale`; if that does not fit the device's largest image
+  the frame scale is stepped down by quarters (`FitFrameScale`). A 2048-pixel
+  device therefore holds 1x and a 4096-pixel one holds all nine steps.
+- **Each surface.** A surface the title asks for can be taller than the frame
+  (the crowd atlas is 3328 rows). Its image is
+  `round(guest * surface scale * frame scale)`, and if that overflows
+  `maxImageDimension2D` the surface scale is stepped down until it fits
+  (`FitSurfaceScale`). At 1.5x on a 4096-pixel device the 3328-row atlas drops
+  a quarter step to 0.75 and is drawn whole at 3744 rows. Before this, the
+  image creation failed, the draw was skipped, and the surface was black.
+
+A surface's own scale is also where the scene render scale lives (1 for
+everything but full-frame surfaces, `SceneScaleFor`). Three things are not a
+plain multiplication:
 
 - **Fetches of a resolve's copy.** The translated shader takes a texture's
   size from the bound image, for half-texel offsets and unnormalised
-  coordinates, and a copy is larger than the surface the title means. Each
-  draw pushes a bit per slot bound to a copy, and a shader built under a scale
-  divides those slots' sizes by it. A shader built without one has no such
-  code ([shaders.md](shaders.md)).
+  coordinates, and a copy is a different size than the surface the title
+  means -- larger above 1x and *smaller* below it (a 640x360 copy at 0.5x).
+  Each draw pushes a bit per slot bound to a copy, and the shader multiplies
+  those slots' sizes by `1/(frame scale * surface scale)`. The bit is set for
+  a copy at any scale but exactly 1 (`renderer_draw.cpp`); a shader built
+  without one has no such code ([shaders.md](shaders.md)).
 - **Occlusion counts** are divided by the scale squared: the title compares
   them with numbers of its own pixels.
 - **Depth bias.** The slope term is multiplied by the scale, as Xenia does: a

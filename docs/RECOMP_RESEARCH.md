@@ -81,11 +81,21 @@ Skate3-Port's equivalent files were maintained by hand.
   `fmul` followed by `fadd` must not be fused by the host compiler, and every
   access goes through one base pointer. Pinyon Shift, UnleashedRecomp and
   Skate3 all do this.
-- `-march=armv8.2-a+fp16+dotprod` (CMake option `PES_ARMV82`, default on): turns
-  every guest `lwarx`/`stwcx.` (a `std::atomic` compare-exchange) into an inline
-  LSE instruction instead of a call into the outline-atomics helpers. The app
-  checks `/proc/cpuinfo` for `atomics`, `asimddp`, `fphp` before loading the
-  library, because a SIGILL inside `loadLibrary` cannot be caught.
+- `-march=armv8-a -moutline-atomics` (the default; `PES_ARMV82=ON` selects the
+  old `-march=armv8.2-a+fp16+dotprod` build instead): every guest
+  `lwarx`/`stwcx.` (a `std::atomic` compare-exchange) becomes a call into
+  compiler-rt's `__aarch64_*` helpers, which read `AT_HWCAP` once at load and
+  use LSE (CAS/LDADD) on a core that has it, and the exclusive-load loop on one
+  that does not. One library therefore loads on a Cortex-A53 (ARMv8.0) and
+  keeps the single-instruction atomics on a Snapdragon 8-series core. The
+  previous `-march=armv8.2-a` build emitted LSE unguarded: the first such
+  instruction was SIGILL inside `System.loadLibrary`, which cannot be caught,
+  and that is the "CPU lacks LSE atomics, ARMv8.2-A is required" report. The
+  app does not refuse to load on any core: `NativeBridge.kt` logs which of the
+  two atomic paths `/proc/cpuinfo` says the core will take. `-march=armv8.2-a`
+  also enables fp16 and dot-product, and those two are the only things the
+  optimized build adds; neither appears in the generated integer/float code
+  this engine runs most.
 - `-Wl,-Bsymbolic-functions`: calls between the generated units never need
   the PLT. Pinyon Shift measured PLT stubs falling from 1.6 % to 0.1 % of
   cycles.
