@@ -113,9 +113,14 @@
                     style="@style/MenuEntry"
                     android:text="@string/view_log" />
 
+                <!-- The update check is gone: this build is not distributed
+                     through a release feed, so there is nothing to check. The
+                     view stays, hidden, for the code that still binds it by
+                     id; removing the id outright is the next cut. -->
                 <Button
                     android:id="@+id/check_update"
                     style="@style/MenuEntry"
+                    android:visibility="gone"
                     android:text="@string/check_for_updates" />
 
                 <Button
