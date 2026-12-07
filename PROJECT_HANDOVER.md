@@ -800,9 +800,9 @@ directory. 81,766,155 B — 62% of the download — was nothing. (Both apks pass
 why the existing verifier did not catch it.) The Gradle output does not contain it, so it was
 added by a post-processing alignment pass, not by the build.
 
-The `tools/verify_android_libs.sh` call now also checks the *entry count* is what Gradle produced;
-the size of the apk against the sum of its compressed entries is the cheap check
-(0.3.5: +81.8 MB; 0.3.6: +81 KB).
+`tools/verify_android_libs.sh` now compares the apk's size against the sum of its own compressed
+entries, and fails above 4 MB of slack, because alignment checks cannot see this:
+0.3.5 reports `+81,885,153 B`, 0.3.6 reports `+82,265 B` and passes.
 
 ### 14.3 Where the 104,545,112 B went (VERIFIED, `llvm-readelf -S` on the stripped library)
 
